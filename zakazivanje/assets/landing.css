@@ -1,0 +1,77 @@
+/* Product page in the MakeSiteFor.me look: light blue-grey paper, Unbounded headings,
+   amber main button, navy frames around the live phone and the live panel. */
+.ld { --paper: #EEF3F5; --fg: #0A1B22; --muted: #4B626B; --navy: #101829; --amber: #FFB43C; --amber-fg: #1B1100;
+  --ln: rgba(12,45,60,.12); --ln-2: rgba(12,45,60,.24); --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --accent: #0f6f78; background: var(--paper); color: var(--fg); }
+.ld h1, .ld h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; }
+.ld ::selection { background: var(--amber); color: var(--amber-fg); }
+
+.ld-hero-band { position: relative; border-bottom: 1px solid var(--ln); overflow: hidden; }
+.ld-top { position: relative; max-width: 1120px; margin: 0 auto; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ld-brand { display: inline-flex; align-items: center; min-height: 44px; }
+.ld-brand img { display: block; width: auto; height: 26px; }
+@media (min-width: 720px) { .ld-brand img { height: 30px; } }
+.ld-seg { background: #fff; border: 1px solid var(--ln-2); }
+.ld-seg button { color: var(--muted); font-weight: 600; }
+.ld-seg button[aria-pressed="true"] { background: var(--fg); color: #fff; }
+
+.ld-hero { position: relative; max-width: 1120px; margin: 0 auto; padding: 28px 16px 44px; display: grid; gap: 32px; align-items: center; }
+.ld-hero h1 { font-size: clamp(1.9rem, 5.2vw, 3.3rem); line-height: 1.1; letter-spacing: -.02em; max-width: 16ch; }
+.ld-sub { font-size: 1.125rem; color: var(--muted); margin-top: 18px; max-width: 52ch; }
+.ld-cta { display: flex; gap: 10px; flex-wrap: wrap; margin: 28px 0 12px; }
+.ld .btn { border-radius: 999px; min-height: 48px; padding: 0 22px; }
+.ld .btn.main { background: var(--amber); color: var(--amber-fg); border-color: transparent; box-shadow: 0 10px 30px -10px rgba(255,180,60,.6); }
+.ld .btn.main:hover { background: #FFAA2B; }
+.ld .btn.line { background: transparent; color: var(--fg); border: 1px solid var(--ln-2); }
+.ld .btn.line:hover { background: #fff; border-color: var(--fg); }
+.ld .btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.ld-note { font-size: .875rem; color: var(--muted); }
+
+/* a real phone with the working demo inside */
+.ld-phone { display: none; }
+@media (min-width: 900px) {
+  .ld-hero { grid-template-columns: minmax(0, 1fr) 340px; padding: 40px 16px 68px; }
+  .ld-phone { display: block; justify-self: center; width: 340px; padding: 12px; border-radius: 46px; background: var(--navy); box-shadow: 0 30px 70px -35px rgba(10,40,55,.6), 0 0 0 1px rgba(255,255,255,.06) inset; }
+  .ld-phone-screen { height: 660px; border-radius: 36px; overflow: hidden; background: var(--base); }
+  .ld-phone iframe { width: 100%; height: 100%; border: 0; display: block; }
+}
+
+.ld-main { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+.ld-main h2 { font-size: clamp(1.4rem, 2.7vw, 2.1rem); line-height: 1.15; letter-spacing: -.01em; }
+.ld-how, .ld-types, .ld-panel { padding: 56px 0 8px; }
+
+.ld-steps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; counter-reset: st; }
+.ld-steps li { counter-increment: st; background: #fff; border: 1px solid var(--ln); border-radius: 16px; padding: 18px 18px 18px 66px; position: relative; }
+.ld-steps li::before { content: counter(st); position: absolute; left: 18px; top: 16px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--amber); color: var(--amber-fg); font-family: var(--display); font-weight: 600; font-size: .95rem; }
+.ld-steps b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.ld-steps p { color: var(--muted); }
+@media (min-width: 820px) { .ld-steps { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+
+.ld-types > p { margin-top: 8px; color: var(--muted); }
+.ld-chips { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ld-chips li { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px 0 12px; border-radius: 999px; background: #fff; border: 1px solid var(--ln); font-weight: 600; }
+.ld-chips .ic { color: var(--chip, var(--fg)); }
+
+.ld-panel { display: grid; gap: 28px; align-items: center; }
+.ld-panel-text > p { color: var(--muted); margin-top: 10px; max-width: 52ch; }
+.ld-points { list-style: none; padding: 0; margin: 20px 0 24px; display: grid; gap: 14px; }
+.ld-points li { display: grid; gap: 2px; padding-left: 20px; position: relative; }
+.ld-points li::before { content: ""; position: absolute; left: 0; top: .5em; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+.ld-points span { color: var(--muted); }
+.ld-laptop { display: none; }
+@media (min-width: 900px) {
+  .ld-panel { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .ld-laptop { display: block; padding: 10px 10px 18px; border-radius: 18px; background: var(--navy); box-shadow: 0 30px 70px -35px rgba(10,40,55,.5); }
+  .ld-laptop-screen { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: var(--base); }
+  /* the panel renders at 1200px wide and is scaled down to the frame */
+  .ld-laptop iframe { position: absolute; top: 0; left: 0; width: 1200px; height: 750px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .5)); }
+}
+
+.ld-contact { position: relative; overflow: hidden; margin-top: 64px; border-radius: 24px; padding: 32px 22px; color: #fff; display: grid; gap: 12px; justify-items: start; background: var(--navy); }
+.ld-contact > * { position: relative; }
+.ld-contact p { color: rgba(255,255,255,.82); max-width: 52ch; }
+@media (min-width: 820px) { .ld-contact { padding: 44px 48px; } }
+.ld .foot { color: var(--muted); }
+.ld .foot a { color: var(--fg); }
+@media (prefers-reduced-motion: reduce) { .ld .btn { transition: none; } }
