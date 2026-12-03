@@ -1,6 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://makesitefor.me/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://makesitefor.me/ai-asistent/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://makesitefor.me/rezervacije-crm/</loc><lastmod>2026-11-24</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://makesitefor.me/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://makesitefor.me/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://makesitefor.me/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://makesitefor.me/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/cijena-izrade-sajta/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/sajt-za-restoran/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/qr-meni/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/sajt-za-apartmane/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/sajt-za-rent-a-car/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/rezervacije-crm/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ai-asistent/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
 </urlset>
