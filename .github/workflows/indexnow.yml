@@ -1,0 +1,25 @@
+name: IndexNow
+# After each push to main, sends the changed public pages to IndexNow (Bing, Yandex, Seznam, Naver).
+# Run it by hand with "all" to send every URL from sitemap.xml once.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every URL from sitemap.xml
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wait for GitHub Pages to publish the push
+        run: sleep 150
+      - name: Send changed URLs
+        run: python3 .github/indexnow.py "${{ github.event.before || '0' }}" "${{ github.sha }}" ${{ inputs.all && '--all' || '' }}
