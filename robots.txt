@@ -6,7 +6,6 @@
 
 User-agent: Googlebot
 User-agent: Bingbot
-Allow: /
 Disallow: /ig/
 Disallow: /montop/
 Disallow: /zakazivanje/app.html
@@ -16,14 +15,12 @@ User-agent: ChatGPT-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Google-Extended
-Allow: /
 Disallow: /demo/
 Disallow: /ig/
 Disallow: /montop/
 Disallow: /zakazivanje/app.html
 
 User-agent: *
-Allow: /
 Disallow: /demo/
 Disallow: /ig/
 Disallow: /montop/
