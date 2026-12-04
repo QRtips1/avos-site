@@ -2,54 +2,366 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://makesitefor.me/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <xhtml:link rel="alternate" hreflang="sr" href="https://makesitefor.me/"/>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/"/>
   </url>
   <url>
     <loc>https://makesitefor.me/en/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <xhtml:link rel="alternate" hreflang="sr" href="https://makesitefor.me/"/>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/"/>
   </url>
   <url>
     <loc>https://makesitefor.me/ru/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <xhtml:link rel="alternate" hreflang="sr" href="https://makesitefor.me/"/>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/"/>
   </url>
   <url>
     <loc>https://makesitefor.me/cijena-izrade-sajta/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/cijena-izrade-sajta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/website-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/stoimost-sajta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/cijena-izrade-sajta/"/>
   </url>
   <url>
-    <loc>https://makesitefor.me/sajt-za-restoran/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://makesitefor.me/en/website-cost/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/cijena-izrade-sajta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/website-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/stoimost-sajta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/cijena-izrade-sajta/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/stoimost-sajta/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/cijena-izrade-sajta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/website-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/stoimost-sajta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/cijena-izrade-sajta/"/>
   </url>
   <url>
     <loc>https://makesitefor.me/qr-meni/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/qr-meni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/qr-menu/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/qr-menyu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/qr-meni/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/qr-menu/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/qr-meni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/qr-menu/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/qr-menyu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/qr-meni/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/qr-menyu/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/qr-meni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/qr-menu/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/qr-menyu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/qr-meni/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/sajt-za-restoran/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-restoran/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/restaurant-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-restorana/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-restoran/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/restaurant-website/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-restoran/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/restaurant-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-restorana/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-restoran/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/sajt-dlya-restorana/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-restoran/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/restaurant-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-restorana/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-restoran/"/>
   </url>
   <url>
     <loc>https://makesitefor.me/sajt-za-apartmane/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-apartmane/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/hotel-apartment-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-oteley-i-apartamentov/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-apartmane/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/hotel-apartment-website/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-apartmane/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/hotel-apartment-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-oteley-i-apartamentov/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-apartmane/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/sajt-dlya-oteley-i-apartamentov/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-apartmane/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/hotel-apartment-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-oteley-i-apartamentov/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-apartmane/"/>
   </url>
   <url>
     <loc>https://makesitefor.me/sajt-za-rent-a-car/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-rent-a-car/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/rent-a-car-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-rent-a-car/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-rent-a-car/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/rent-a-car-website/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-rent-a-car/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/rent-a-car-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-rent-a-car/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-rent-a-car/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/sajt-dlya-rent-a-car/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-rent-a-car/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/rent-a-car-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-rent-a-car/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-rent-a-car/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/sajt-za-salon-ljepote/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-salon-ljepote/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/beauty-salon-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-salona-krasoty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-salon-ljepote/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/beauty-salon-website/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-salon-ljepote/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/beauty-salon-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-salona-krasoty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-salon-ljepote/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/sajt-dlya-salona-krasoty/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-salon-ljepote/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/beauty-salon-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-salona-krasoty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-salon-ljepote/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/sajt-za-ordinaciju/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-ordinaciju/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/clinic-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-kliniki/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-ordinaciju/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/clinic-website/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-ordinaciju/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/clinic-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-kliniki/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-ordinaciju/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/sajt-dlya-kliniki/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-ordinaciju/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/clinic-website/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-kliniki/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/sajt-za-ordinaciju/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/radovi/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/radovi/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/portfolio/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/radovi/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/portfolio/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/radovi/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/radovi/mte-luxury-mobility/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/mte-luxury-mobility/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/mte-luxury-mobility/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/mte-luxury-mobility/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/radovi/mte-luxury-mobility/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/portfolio/mte-luxury-mobility/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/mte-luxury-mobility/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/mte-luxury-mobility/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/mte-luxury-mobility/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/radovi/mte-luxury-mobility/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/portfolio/mte-luxury-mobility/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/mte-luxury-mobility/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/mte-luxury-mobility/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/mte-luxury-mobility/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/radovi/mte-luxury-mobility/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/radovi/mr-invest/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/mr-invest/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/mr-invest/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/mr-invest/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/radovi/mr-invest/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/portfolio/mr-invest/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/mr-invest/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/mr-invest/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/mr-invest/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/radovi/mr-invest/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/portfolio/mr-invest/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/mr-invest/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/mr-invest/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/mr-invest/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/radovi/mr-invest/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/o-nama/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/o-nama/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/o-nas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/o-nama/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/about/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/o-nama/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/o-nas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/o-nama/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/o-nas/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/o-nama/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/o-nas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/o-nama/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/pitanja/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/pitanja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/voprosy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/pitanja/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/faq/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/pitanja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/voprosy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/pitanja/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/voprosy/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/pitanja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/voprosy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/pitanja/"/>
   </url>
   <url>
     <loc>https://makesitefor.me/rezervacije-crm/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/rezervacije-crm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/online-booking-crm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/onlayn-zapis-crm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/rezervacije-crm/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/online-booking-crm/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/rezervacije-crm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/online-booking-crm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/onlayn-zapis-crm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/rezervacije-crm/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/onlayn-zapis-crm/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/rezervacije-crm/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/online-booking-crm/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/onlayn-zapis-crm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/rezervacije-crm/"/>
   </url>
   <url>
     <loc>https://makesitefor.me/ai-asistent/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/ai-asistent/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/ai-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/ai-assistent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/ai-asistent/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/ai-assistant/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/ai-asistent/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/ai-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/ai-assistent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/ai-asistent/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/ai-assistent/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/ai-asistent/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/ai-assistant/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/ai-assistent/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/ai-asistent/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/zakazivanje/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>

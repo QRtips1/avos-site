@@ -1,0 +1,77 @@
+# MakeSiteFor.me
+
+> MakeSiteFor.me is a web design and development studio in Montenegro specializing in business websites, online booking systems, CRM integration and digital automation for small and medium-sized businesses.
+
+MakeSiteFor.me builds websites, online booking and appointment systems, CRM and business email for small and medium-sized businesses in Montenegro: restaurants and cafés, apartments and hotels, car rental and transfers, beauty salons, medical practices, construction companies and local services. Service area: all of Montenegro (Bar, Podgorica, Budva, Tivat, Kotor, Herceg Novi, Ulcinj, Nikšić, Cetinje). Languages: Montenegrin, English, Russian. Work is agreed over WhatsApp or email; the client owns the domain, hosting, email and CRM.
+
+## Contact
+
+- WhatsApp: +382 67 065 707 (https://wa.me/38267065707)
+- Email: hello@makesitefor.me
+- Instagram: https://www.instagram.com/makesitefor.me/
+- Request form: https://makesitefor.me/en/#order
+
+## Prices (EUR, one-time payment)
+
+- Start, one-page website: €99
+- Business, up to 6 pages in 3 languages with business email and Google profile: €249
+- Pro, up to 10 pages with online booking or catalogue: from €490
+- QR menu in 3 languages: €79
+- For an existing website: form + CRM €79, online booking from €149, both from €199
+- Optional support: €15 a month. Domain and email are paid directly to the providers.
+- A free demo comes first; the first part is paid only after the client approves it.
+
+## Main pages (English)
+
+- [Home](https://makesitefor.me/en/)
+- [Website cost](https://makesitefor.me/en/website-cost/): packages, what is included, market prices in Montenegro
+- [Portfolio](https://makesitefor.me/en/portfolio/): client websites
+- [About and contact](https://makesitefor.me/en/about/): company facts and contact
+- [Questions and answers](https://makesitefor.me/en/faq/): 12 answers about getting a website in Montenegro
+- [Restaurant website](https://makesitefor.me/en/restaurant-website/)
+- [Hotel and apartment website](https://makesitefor.me/en/hotel-apartment-website/)
+- [Rent a car website](https://makesitefor.me/en/rent-a-car-website/)
+- [Beauty salon website](https://makesitefor.me/en/beauty-salon-website/)
+- [Clinic website](https://makesitefor.me/en/clinic-website/)
+- [QR menu](https://makesitefor.me/en/qr-menu/)
+- [Online booking and CRM](https://makesitefor.me/en/online-booking-crm/)
+
+## Portfolio
+
+- [MTE Luxury Mobility](https://makesitefor.me/en/portfolio/mte-luxury-mobility/): limo service, transfers and car rental, Montenegro. Live site: https://mteluxurymobility.me (launched November 2026, 4 days).
+- [MR Invest Miljanić](https://makesitefor.me/en/portfolio/mr-invest/): construction company, Nikšić. Live site: https://mr-invest.me (launched 19 November 2026, 9 days).
+
+## Montenegrin pages (crnogorski)
+
+- [Početna](https://makesitefor.me/)
+- [Cijena izrade sajta](https://makesitefor.me/cijena-izrade-sajta/)
+- [Radovi](https://makesitefor.me/radovi/)
+- [O nama i kontakt](https://makesitefor.me/o-nama/)
+- [Pitanja i odgovori](https://makesitefor.me/pitanja/)
+- [Sajt za restoran](https://makesitefor.me/sajt-za-restoran/)
+- [Sajt za apartmane i hotele](https://makesitefor.me/sajt-za-apartmane/)
+- [Sajt za rent a car](https://makesitefor.me/sajt-za-rent-a-car/)
+- [Sajt za salon ljepote](https://makesitefor.me/sajt-za-salon-ljepote/)
+- [Sajt za ordinaciju](https://makesitefor.me/sajt-za-ordinaciju/)
+- [QR meni](https://makesitefor.me/qr-meni/)
+- [Online rezervacije i CRM](https://makesitefor.me/rezervacije-crm/)
+
+## Russian pages (русский)
+
+- [Главная](https://makesitefor.me/ru/)
+- [Стоимость сайта](https://makesitefor.me/ru/stoimost-sajta/)
+- [Портфолио](https://makesitefor.me/ru/portfolio/)
+- [О нас и контакты](https://makesitefor.me/ru/o-nas/)
+- [Вопросы и ответы](https://makesitefor.me/ru/voprosy/)
+- [Сайт для ресторана](https://makesitefor.me/ru/sajt-dlya-restorana/)
+- [Сайт для отелей и апартаментов](https://makesitefor.me/ru/sajt-dlya-oteley-i-apartamentov/)
+- [Сайт для проката авто](https://makesitefor.me/ru/sajt-dlya-rent-a-car/)
+- [Сайт для салона красоты](https://makesitefor.me/ru/sajt-dlya-salona-krasoty/)
+- [Сайт для клиники](https://makesitefor.me/ru/sajt-dlya-kliniki/)
+- [QR-меню](https://makesitefor.me/ru/qr-menyu/)
+- [Онлайн-запись и CRM](https://makesitefor.me/ru/onlayn-zapis-crm/)
+
+## Optional
+
+- [Full text of the English pages](https://makesitefor.me/llms-full.txt)
+- [Sitemap](https://makesitefor.me/sitemap.xml)
