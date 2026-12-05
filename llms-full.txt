@@ -303,14 +303,18 @@ Let guests choose a ride with a driver, a transfer or a rental car and see the p
 
 ### What we built
 
-- Car booking with or without a driver
+- Logo and business card
+- Website in 4 languages
+- Online booking of a car with or without a driver
 - The price shows instantly, before the request is sent
 - Transfers from 4 airports
-- Requests reach the owner by email
-- Admin panel: cars, prices and requests
-- 4 languages
+- Availability calendar for every car
+- CRM: requests, clients and a booking calendar
+- Admin panel on the phone: cars and prices
+- An email to the owner for every booking
 - Map location and Instagram
-- Help with the Google profile and Search Console
+- Google profile and Search Console
+- Domain and hosting
 
 ### Result
 

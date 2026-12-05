@@ -225,6 +225,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .work-tag{color:var(--muted)}
 .work-b h3{font-family:var(--f-display);font-weight:500;font-size:1.2rem;letter-spacing:-.01em;line-height:1.2}
 .work-b p{color:var(--muted);line-height:1.5;margin-bottom:6px}
+.work-l{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:var(--t-sm);line-height:1.35}
+.work-l li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start}
+.work-l li::before{content:"";width:16px;height:16px;margin-top:1px;background:var(--ok);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+@media (max-width:420px){.work-l{grid-template-columns:minmax(0,1fr)}}
 .work-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line-2)}
 .work-t{color:var(--fg)}
 .work-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent-text);font-weight:600;text-decoration:none}
@@ -764,7 +768,8 @@ html:not([lang="ru"]) .ru-only{display:none}
           <div class="work-b">
             <span class="mono work-tag" data-i18n="w1_tag">Limo service and car rental · Montenegro</span>
             <h3>MTE Luxury Mobility</h3>
-            <p data-i18n="w1_d">Book a car with or without a driver and see the price straight away. 4 languages and 4 airports. Requests reach the owner by email, and he edits cars and prices himself in the admin panel.</p>
+            <p data-i18n="w1_d">A complete online setup for the business, from logo to CRM:</p>
+            <ul class="work-l" data-i18n="w1_l"><li>Logo and business card</li><li>Website in 4 languages</li><li>Online booking, instant price</li><li>Transfers from 4 airports</li><li>Availability calendar per car</li><li>CRM: requests and clients</li><li>Admin panel on the phone</li><li>Email for every booking</li><li>Google profile and Search Console</li><li>Domain and hosting</li></ul>
             <div class="work-f"><span class="mono work-t" data-i18n="w1_t">From first message to launch: 4&nbsp;days</span><a class="work-link" href="https://mteluxurymobility.me" target="_blank" rel="noopener">mteluxurymobility.me <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"></path></svg></a></div>
           </div>
         </article>
@@ -1429,7 +1434,8 @@ en: {
   w_t:"Websites already working for our clients",
   w_s:"Real websites, not mock-ups. Open them and try them yourself.",
   w1_tag:"Limo service and car rental · Montenegro",
-  w1_d:"Book a car with or without a driver and see the price straight away. 4 languages and 4 airports. Requests reach the owner by email, and he edits cars and prices himself in the admin panel.",
+  w1_d:"A complete online setup for the business, from logo to CRM:",
+  w1_l:"<li>Logo and business card</li><li>Website in 4 languages</li><li>Online booking, instant price</li><li>Transfers from 4 airports</li><li>Availability calendar per car</li><li>CRM: requests and clients</li><li>Admin panel on the phone</li><li>Email for every booking</li><li>Google profile and Search Console</li><li>Domain and hosting</li>",
   w1_t:"From first message to launch: 4\u00a0days",
   w2_tag:"Construction company · Nikšić",
   w2_d:"Services and prices, projects with photos and video, and a quote form that reaches the owner by email. 4 languages and an admin panel for projects.",
@@ -1641,7 +1647,8 @@ ru: {
   w_t:"Сайты, которые уже работают на наших клиентов",
   w_s:"Настоящие сайты, а не макеты. Откройте и попробуйте сами.",
   w1_tag:"Лимо-сервис и прокат авто · Черногория",
-  w1_d:"Бронирование машины с водителем и без, цена видна сразу. 4 языка и 4 аэропорта. Заявки приходят владельцу на почту, а машины и цены он меняет сам в админке.",
+  w1_d:"Полная онлайн-настройка бизнеса, от логотипа до CRM:",
+  w1_l:"<li>Логотип и визитка</li><li>Сайт на 4 языках</li><li>Онлайн-бронирование, цена сразу</li><li>Трансферы из 4 аэропортов</li><li>Календарь занятости машин</li><li>CRM: заявки и клиенты</li><li>Админка в телефоне</li><li>Письмо о каждой брони</li><li>Google-профиль и Search Console</li><li>Домен и хостинг</li>",
   w1_t:"От первого сообщения до запуска: 4\u00a0дня",
   w2_tag:"Строительная компания · Никшич",
   w2_d:"Услуги и цены, проекты с фото и видео и форма запроса цены, которая приходит владельцу на почту. 4 языка и админка для проектов.",
