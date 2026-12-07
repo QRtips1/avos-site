@@ -26,6 +26,16 @@
 
   var root = document.documentElement;
   var themeBtn = $('.theme-btn');
+  function nightPics() {
+    [].forEach.call(document.querySelectorAll('.scene-photo [data-srcset]'), function (e) { e.srcset = e.dataset.srcset; e.removeAttribute('data-srcset'); });
+    [].forEach.call(document.querySelectorAll('.scene-photo [data-src]'), function (e) { e.src = e.dataset.src; e.removeAttribute('data-src'); });
+    [].forEach.call(document.querySelectorAll('.hp-dark img,.hp-lit img'), function (e) {
+      if (e.complete && e.naturalWidth) e.classList.add('on');
+      else e.addEventListener('load', function () { e.classList.add('on'); });
+    });
+  }
+  if (root.getAttribute('data-theme') === 'night') nightPics();
+  else window.addEventListener('load', function () { setTimeout(nightPics, 1200); });
   function setThemeUI() {
     var night = root.getAttribute('data-theme') === 'night';
     if (themeBtn) themeBtn.setAttribute('aria-label', night ? themeBtn.dataset.day : themeBtn.dataset.night);
@@ -34,6 +44,7 @@
   setThemeUI();
   if (themeBtn) themeBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'night' ? 'day' : 'night';
+    nightPics();
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('rc-theme', next); } catch (e) {}
     setThemeUI();
