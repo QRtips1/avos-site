@@ -84,6 +84,7 @@
   function head(title, actions) { return '<header class="v-head"><h1>' + esc(title) + '</h1><div class="v-act">' + (actions || '') + '</div></header>'; }
 
   function render() {
+    var ctp = $('#cal-tip'); if (ctp) ctp.hidden = true;
     S = R.load();
     $$('.side-nav a').forEach(function (a) { if (a.dataset.v === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var v = $('#view');
@@ -115,20 +116,18 @@
       var r = S.bookings.filter(function (b) { return live(b) && sameDay(b.rd, d); }).sort(function (a, b) { return a.rd < b.rd ? -1 : 1; });
       return '<section class="card"><h2>' + esc(label) + ', ' + esc(fd(d, { weekday: 'long', day: 'numeric', month: 'long' })) + '</h2><div class="two"><div><h3>' + esc(t('pickups')) + ' (' + p.length + ')</h3>' + list(p, 'pd') + '</div><div><h3>' + esc(t('returns')) + ' (' + r.length + ')</h3>' + list(r, 'rd') + '</div></div></section>';
     };
-    var months = [];
-    for (var i = 5; i >= 0; i--) { var dd = new Date(y, m - i, 1); months.push([dd.getFullYear(), dd.getMonth()]); }
-    var revs = months.map(function (x) { return S.bookings.filter(function (b) { return live(b) && inMonth(b.pd, x[0], x[1]); }).reduce(function (a, b) { return a + b.total; }, 0); });
     v.innerHTML = head(t('nav_dash')) +
       '<div class="kpis">' + kp(t('k_rev'), M(rev), esc(monthName(m))) + kp(t('k_out'), out + ' / ' + activeCars) + kp(t('k_new'), String(nw.length)) + kp(t('k_due'), M(due)) + '</div>' +
       (nw.length ? '<section class="card"><h2>' + esc(t('new_list')) + '</h2><ul class="rows">' + nw.map(function (b) {
         return '<li><button type="button" class="row-main" data-b="' + b.id + '"><b>' + esc(cust(b.customer).name) + '</b><span>' + esc(carName(b.car)) + ', ' + esc(fdt(b.pd)) + ' – ' + esc(fdt(b.rd)) + '</span><span>' + M(b.total) + '</span></button><button type="button" class="btn btn-sea" data-ok="' + b.id + '">' + esc(t('confirm')) + '</button></li>';
       }).join('') + '</ul></section>' : '') +
       remCard() + day(td, t('today')) + day(tm, t('tomorrow')) +
-      '<section class="card"><h2>' + esc(t('rev6')) + '</h2>' + bars(months.map(function (x) { return monthName(x[1], 'short'); }), [revs]) + '</section>' +
+      chCard() +
       '<p class="muted small">' + esc(t('install')) + '</p>';
     $$('[data-b]', v).forEach(function (b) { b.addEventListener('click', function () { editBooking(b.dataset.b); }); });
     $$('[data-ok]', v).forEach(function (b) { b.addEventListener('click', function () { var k = findB(b.dataset.ok); k.status = 'confirmed'; save(); toast(t('saved')); render(); }); });
     bindRem(v);
+    bindChart($('.ch-card', v));
   }
 
   function remList() {
@@ -181,6 +180,96 @@
     return out;
   }
 
+  var chMode = 'all', CH_KEYS = ['inc', 'cost', 'prof', 'bk'];
+  var CMP = new Intl.NumberFormat(LOCALE, { notation: 'compact', maximumFractionDigits: 1 });
+  function chLbl() { return { inc: t('income'), cost: t('costs'), prof: t('profit'), bk: t('ch_bk') }; }
+  function chData() {
+    var n = new Date(), out = { m: [], inc: [], cost: [], prof: [], bk: [] };
+    for (var i = 5; i >= 0; i--) {
+      var d = new Date(n.getFullYear(), n.getMonth() - i, 1), y = d.getFullYear(), m = d.getMonth();
+      var bs = S.bookings.filter(function (b) { return live(b) && inMonth(b.pd, y, m); });
+      var inc = bs.reduce(function (a, b) { return a + b.total; }, 0);
+      var cost = S.costs.filter(function (k) { return inMonth(k.date, y, m); }).reduce(function (a, k) { return a + k.amount; }, 0);
+      out.m.push([y, m]); out.inc.push(inc); out.cost.push(cost); out.prof.push(inc - cost); out.bk.push(bs.length);
+    }
+    return out;
+  }
+  function chFmt(k, v) { return k === 'bk' ? String(v) : M(v); }
+  function chMonth(d, i) { var s = monthName(d.m[i][1]); return s.charAt(0).toUpperCase() + s.slice(1) + ' ' + d.m[i][0]; }
+  function chAria(d, i) { var l = chLbl(); return chMonth(d, i) + ': ' + CH_KEYS.map(function (k) { return l[k] + ' ' + chFmt(k, d[k][i]); }).join(', '); }
+  function niceStep(x) { var e = Math.pow(10, Math.floor(Math.log(x) / Math.LN10)), f = x / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; }
+  function chPlot(d, keys, h, o) {
+    var vals = []; keys.forEach(function (k) { vals = vals.concat(d[k]); });
+    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(1, Math.max.apply(null, vals)), tk = [];
+    if (o.ticks) { var st = niceStep((hi - lo) / 4); lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st; for (var x = lo; x <= hi + st / 2; x += st) tk.push(x); }
+    else { hi = hi * 1.16; if (lo < 0) lo = lo * 1.3; tk = [0]; }
+    var sp = hi - lo, pc = function (v) { return 100 * (v - lo) / sp; };
+    var grid = tk.map(function (x) { return '<span class="ch-tk' + (x === 0 ? ' z' : '') + '" style="bottom:' + pc(x).toFixed(2) + '%">' + (o.ticks ? '<em>' + esc(CMP.format(x)) + '</em>' : '') + '</span>'; }).join('');
+    var cols = d.m.map(function (mm, i) {
+      return '<div class="ch-col" data-i="' + i + '"' + (o.focus ? ' role="listitem" tabindex="0" aria-label="' + esc(chAria(d, i)) + '"' : '') + '><div class="ch-bars">' + keys.map(function (k) {
+        var v = d[k][i], neg = v < 0, b = pc(Math.min(v, 0)), ht = 100 * Math.abs(v) / sp;
+        var lab = o.labels && v ? '<b class="ch-v" style="' + (neg ? 'top:' + (100 - b).toFixed(2) + '%;margin-top:4px' : 'bottom:' + (b + ht).toFixed(2) + '%;margin-bottom:4px') + '">' + esc(chFmt(k, v)) + '</b>' : '';
+        return '<span class="ch-slot"><i class="cs' + CH_KEYS.indexOf(k) + (neg ? ' neg' : '') + '" style="bottom:' + b.toFixed(2) + '%;height:' + ht.toFixed(2) + '%"></i>' + lab + '</span>';
+      }).join('') + '</div></div>';
+    }).join('');
+    return '<div class="ch-plot' + (o.gut ? ' gut' : '') + '" style="height:' + h + 'px"><div class="ch-grid" aria-hidden="true">' + grid + '</div><div class="ch-cols"' + (o.focus ? ' role="list" aria-label="' + esc(t('ch_h')) + '"' : ' aria-hidden="true"') + '>' + cols + '</div></div>';
+  }
+  function chCard() {
+    var d = chData(), l = chLbl(), all = chMode === 'all';
+    var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+    var xr = '<div class="ch-x' + (all ? ' gut' : '') + '" aria-hidden="true">' + d.m.map(function (x) { return '<span>' + esc(monthName(x[1], 'short')) + '</span>'; }).join('') + '</div>';
+    var body = all ? chPlot(d, ['inc', 'cost', 'prof'], 220, { ticks: true, gut: true, focus: true }) + '<p class="ch-sub">' + esc(t('ch_bk_n')) + '</p>' + chPlot(d, ['bk'], 70, { labels: true, gut: true }) + xr
+      : chPlot(d, [chMode], 220, { labels: true, focus: true }) + xr;
+    var nm = monthName(d.m[5][1]);
+    return '<section class="card ch-card"><h2>' + esc(t('ch_h')) + '</h2>' +
+      '<div class="chips ch-f" role="group" aria-label="' + esc(t('ch_show')) + '">' + ['all'].concat(CH_KEYS).map(function (k) {
+        return '<button type="button" class="chip" data-ch="' + k + '" aria-pressed="' + (chMode === k) + '">' + (k === 'all' ? '' : '<i class="sw cs' + CH_KEYS.indexOf(k) + '"></i>') + esc(k === 'all' ? t('ch_all') : l[k]) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="ch-body">' + body + '<div class="ch-tip" hidden></div></div>' +
+      (all ? '<p class="legend ch-lg">' + CH_KEYS.map(function (k, i) { return '<span><i class="cs' + i + '"></i>' + esc(l[k]) + '</span>'; }).join('') + '</p>' : '') +
+      '<p class="muted small ch-note">' + esc(t('ch_tot', { inc: M(sum(d.inc)), cost: M(sum(d.cost)), prof: M(sum(d.prof)), n: sum(d.bk), m: nm })) + '</p>' +
+      '<details class="ch-tbl"><summary>' + esc(t('ch_table')) + '</summary><div class="table-wrap"><table class="tbl mini"><thead><tr><th>' + esc(t('ch_month')) + '</th>' + CH_KEYS.map(function (k) { return '<th class="num">' + esc(l[k]) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      d.m.map(function (x, i) { return '<tr><td>' + esc(chMonth(d, i)) + '</td>' + CH_KEYS.map(function (k) { return '<td class="num' + (d[k][i] < 0 ? ' due' : '') + '">' + esc(chFmt(k, d[k][i])) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div></details></section>';
+  }
+  function bindChart(card) {
+    if (!card) return;
+    var d = chData(), l = chLbl(), tip = $('.ch-tip', card), body = $('.ch-body', card), cur = null;
+    $$('[data-ch]', card).forEach(function (b) {
+      b.addEventListener('click', function () {
+        chMode = b.dataset.ch;
+        var w = document.createElement('div'); w.innerHTML = chCard();
+        var nc = w.firstChild; card.replaceWith(nc); bindChart(nc);
+        var nb = $('[data-ch="' + chMode + '"]', nc); if (nb) nb.focus();
+      });
+    });
+    var hide = function () { tip.hidden = true; if (cur) cur.classList.remove('on'); cur = null; };
+    var show = function (col) {
+      var i = +col.dataset.i;
+      tip.textContent = '';
+      var h = document.createElement('b'); h.textContent = chMonth(d, i); tip.appendChild(h);
+      CH_KEYS.forEach(function (k, s) {
+        var p = document.createElement('p'), ic = document.createElement('i'), st = document.createElement('strong'), sp = document.createElement('span');
+        ic.className = 'cs' + s; st.textContent = chFmt(k, d[k][i]); sp.textContent = l[k];
+        if (d[k][i] < 0) st.className = 'due';
+        p.appendChild(ic); p.appendChild(st); p.appendChild(sp); tip.appendChild(p);
+      });
+      if (cur) cur.classList.remove('on');
+      cur = col; col.classList.add('on'); tip.hidden = false;
+      var br = body.getBoundingClientRect(), cr = col.getBoundingClientRect(), tw = tip.offsetWidth;
+      var x = cr.right - br.left + 6;
+      if (x + tw > br.width) x = cr.left - br.left - 6 - tw;
+      if (x < 0) x = Math.max(0, Math.min(br.width - tw, cr.left - br.left + cr.width / 2 - tw / 2));
+      tip.style.left = x + 'px'; tip.style.top = Math.max(0, cr.top - br.top) + 'px';
+    };
+    $$('.ch-col', card).forEach(function (c) {
+      c.addEventListener('pointerenter', function () { show(c); });
+      c.addEventListener('focus', function () { show(c); });
+      c.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); });
+      c.addEventListener('blur', hide);
+    });
+  }
+
   var calStart = R.addDays(today(), -2);
   function vCal(v) {
     var span = window.innerWidth < 700 ? 10 : 21, colW = window.innerWidth < 700 ? 40 : 46;
@@ -195,13 +284,13 @@
         var a = R.parse(b.pd), z = R.parse(b.rd);
         if (z <= calStart || a >= end) return '';
         var l = Math.max(0, (a - calStart) / 864e5), r = Math.min(span, (z - calStart) / 864e5);
-        return '<button type="button" class="bk st-' + b.status + '" style="left:' + (l * colW).toFixed(1) + 'px;width:' + Math.max(18, (r - l) * colW - 2).toFixed(1) + 'px" data-b="' + b.id + '" title="' + esc(cust(b.customer).name + ', ' + fdt(b.pd) + ' – ' + fdt(b.rd)) + '"><span>' + esc(cust(b.customer).name) + '</span></button>';
+        return '<button type="button" class="bk st-' + b.status + '" style="left:' + (l * colW).toFixed(1) + 'px;width:' + Math.max(18, (r - l) * colW - 2).toFixed(1) + 'px" data-b="' + b.id + '" aria-label="' + esc(cust(b.customer).name + ', ' + t('st_' + b.status) + ', ' + fdt(b.pd) + ' – ' + fdt(b.rd)) + '"><span>' + esc(cust(b.customer).name) + '</span></button>';
       }).join('');
       var blocks = (S.blocks || []).filter(function (x) { return x.car === c.id; }).map(function (x) {
         var a = R.parse(x.from), z = R.addDays(R.parse(x.to), 1);
         if (z <= calStart || a >= end) return '';
         var l = Math.max(0, (a - calStart) / 864e5), r = Math.min(span, (z - calStart) / 864e5);
-        return '<span class="bk blk" style="left:' + (l * colW).toFixed(1) + 'px;width:' + ((r - l) * colW - 2).toFixed(1) + 'px"><span>' + esc(x.note || t('block')) + '</span></span>';
+        return '<span class="bk blk" tabindex="0" data-blk="' + esc(x.id) + '" style="left:' + (l * colW).toFixed(1) + 'px;width:' + ((r - l) * colW - 2).toFixed(1) + 'px"><span>' + esc(x.note || t('block')) + '</span></span>';
       }).join('');
       return '<div class="c-row"><div class="c-car"><b>' + esc(c.name) + '</b><small>' + esc(c.plate || t('c_' + c.cls)) + '</small></div><div class="c-track" data-car="' + c.id + '" style="width:' + (span * colW) + 'px">' + blocks + items + '</div></div>';
     }).join('');
@@ -213,7 +302,8 @@
     $('#c-next').addEventListener('click', function () { calStart = R.addDays(calStart, 7); render(); });
     $('#c-today').addEventListener('click', function () { calStart = R.addDays(today(), -2); render(); });
     $('#c-new').addEventListener('click', function () { editBooking(null); });
-    $$('.bk[data-b]', v).forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); editBooking(b.dataset.b); }); });
+    $$('.bk[data-b]', v).forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); calTip().hidden = true; editBooking(b.dataset.b); }); });
+    bindCalTip(v);
     $$('.c-track', v).forEach(function (tr) {
       tr.addEventListener('click', function (e) {
         if (e.target !== tr) return;
@@ -222,6 +312,52 @@
         editBooking(null, { car: tr.dataset.car, pd: R.isoDT(a), rd: R.isoDT(z) });
       });
     });
+  }
+
+  function calTip() {
+    var el = $('#cal-tip');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'cal-tip'; el.className = 'cal-tip'; el.hidden = true; el.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(el);
+      window.addEventListener('scroll', function () { el.hidden = true; }, { passive: true });
+    }
+    return el;
+  }
+  function calTipHtml(el) {
+    var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+    if (el.dataset.blk) {
+      var x = (S.blocks || []).filter(function (k) { return k.id === el.dataset.blk; })[0]; if (!x) return '';
+      return '<div class="ct-top"><span class="pill ct-blk">' + esc(t('block')) + '</span></div><b class="ct-name">' + esc(carName(x.car)) + '</b>' + (x.note && x.note !== t('block') ? '<span class="ct-sub">' + esc(x.note) + '</span>' : '') + '<p class="ct-when">' + esc(t('tip_free')) + '</p>' +
+        '<dl><dt>' + esc(t('tip_dates')) + '</dt><dd>' + esc(fd(R.parse(x.from))) + ' – ' + esc(fd(R.parse(x.to))) + '</dd></dl>';
+    }
+    var b = findB(el.dataset.b); if (!b) return '';
+    var c = cust(b.customer), n = Math.max(1, Math.round((R.parse(b.rd) - R.parse(b.pd)) / 864e5)), left = Math.max(0, b.total - b.paid), when = '';
+    if (b.status === 'out') { var dr = dayDiff(b.rd); when = dr < 0 ? t('tip_late') : cap(whenTxt(dr)); }
+    else if (b.status === 'new' || b.status === 'confirmed') { var dp = dayDiff(b.pd); if (dp >= 0) when = dp === 0 ? t('tip_pick0') : (dp === 1 ? t('tip_pick1') : t('tip_pickn', { d: daysTxt(dp) })); }
+    return '<div class="ct-top">' + pill(b.status) + (b.months ? '<span class="tag mon">' + esc(t('mon_badge')) + '</span>' : '') + '<small>' + esc(b.code) + '</small></div>' +
+      '<b class="ct-name">' + esc(c.name) + '</b>' + (c.phone ? '<span class="ct-sub">' + esc(c.phone) + '</span>' : '') +
+      '<span class="ct-sub">' + esc(carName(b.car)) + '</span>' + (when ? '<p class="ct-when">' + esc(when) + '</p>' : '') +
+      '<dl><dt>' + esc(t('f_pd')) + '</dt><dd>' + esc(fdt(b.pd)) + '<small>' + esc(locName(b.pl)) + '</small></dd><dt>' + esc(t('f_rd')) + '</dt><dd>' + esc(fdt(b.rd)) + '<small>' + esc(locName(b.rl)) + '</small></dd>' +
+      '<dt>' + esc(t('total')) + '</dt><dd>' + M(b.total) + ', ' + esc(daysTxt(n)) + '</dd><dt>' + esc(t('tip_paid')) + '</dt><dd>' + M(b.paid) + (left && b.status !== 'cancelled' ? ', <span class="due">' + esc(t('tip_left', { s: M(left) })) + '</span>' : '') + '</dd></dl>';
+  }
+  function bindCalTip(v) {
+    var tip = calTip(), hide = function () { tip.hidden = true; };
+    hide();
+    var place = function (el, px) {
+      var h = calTipHtml(el); if (!h) return;
+      tip.innerHTML = h; tip.hidden = false; tip.dataset.k = el.dataset.b || el.dataset.blk;
+      var r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+      var x = Math.min(Math.max(8, px != null ? px - 24 : r.left), innerWidth - tw - 8), y = r.bottom + 8;
+      if (y + th > innerHeight - 8) y = r.top - th - 8;
+      tip.style.left = x + 'px'; tip.style.top = Math.max(8, y) + 'px';
+    };
+    $$('.bk', v).forEach(function (el) {
+      el.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && (tip.hidden || tip.dataset.k !== (el.dataset.b || el.dataset.blk))) place(el, e.clientX); });
+      el.addEventListener('pointerleave', hide);
+      el.addEventListener('focus', function () { if (el.matches(':focus-visible')) place(el); });
+      el.addEventListener('blur', hide);
+    });
+    var cal = $('.cal', v); if (cal) cal.addEventListener('scroll', hide, { passive: true });
   }
 
   function findB(id) { for (var i = 0; i < S.bookings.length; i++) if (S.bookings[i].id === id) return S.bookings[i]; return null; }
@@ -590,10 +726,8 @@
       return { c: c, inc: inc, cost: cost, prof: inc - cost, pct: pct, left: left };
     });
     var tot = rows.reduce(function (a, r) { a.inc += r.inc; a.cost += r.cost; return a; }, { inc: 0, cost: 0 });
-    var y = nowM.getFullYear(), m = nowM.getMonth(), months = [];
-    for (var i = 5; i >= 0; i--) { var dd = new Date(y, m - i, 1); months.push([dd.getFullYear(), dd.getMonth()]); }
-    var incS = months.map(function (x) { return S.bookings.filter(function (b) { return live(b) && inMonth(b.pd, x[0], x[1]); }).reduce(function (a, b) { return a + b.total; }, 0); });
-    var cosS = months.map(function (x) { return S.costs.filter(function (k) { return inMonth(k.date, x[0], x[1]); }).reduce(function (a, k) { return a + k.amount; }, 0); });
+    var gen = S.costs.filter(function (k) { return !k.car && inP(k.date); }).reduce(function (a, k) { return a + k.amount; }, 0);
+    tot.cost += gen;
     var pers = [['month', t('p_month')], ['prev', t('p_prev')], ['3m', t('p_3m')], ['all', t('p_all')]];
     rows.sort(function (a, b) { return b.prof - a.prof; });
     var recent = S.costs.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 8);
@@ -605,16 +739,17 @@
         var pc = Math.max(0, Math.min(100, r.pct));
         return '<tr><td><b>' + esc(r.c.name) + '</b><small>' + M(r.c.purchase || 0) + '</small></td><td class="num" data-l="' + esc(t('income')) + ': ">' + M(r.inc) + '</td><td class="num" data-l="' + esc(t('costs')) + ': ">' + M(r.cost) + '</td><td class="num' + (r.prof < 0 ? ' due' : '') + '">' + M(r.prof) + '</td>' +
           '<td><div class="pay"><span class="pay-bar"><i style="width:' + pc + '%"></i></span><span>' + r.pct + '%' + (r.pct >= 100 ? ', ' + esc(t('paid_off')) : (r.left ? ', ' + esc(t('months_left', { n: r.left })) : '')) + '</span></div></td></tr>';
-      }).join('') + '</tbody><tfoot><tr><th>' + esc(t('total')) + '</th><th class="num">' + M(tot.inc) + '</th><th class="num">' + M(tot.cost) + '</th><th class="num">' + M(tot.inc - tot.cost) + '</th><th></th></tr></tfoot></table></div></section>' +
-      '<div class="cards2"><section class="card"><h2>' + esc(t('fin_chart')) + '</h2>' + bars(months.map(function (x) { return monthName(x[1], 'short'); }), [incS, cosS], [t('income'), t('costs')]) + '</section>' +
-      '<section class="card"><h2>' + esc(t('recent_costs')) + '</h2><ul class="mini-list">' + recent.map(function (k) { return '<li><span class="ml-row"><b>' + esc(fd(R.parse(k.date))) + '</b><span>' + esc(carName(k.car)) + '<small>' + esc(t('cat_' + k.cat)) + (k.note ? ', ' + esc(k.note) : '') + '</small></span><b>' + M(k.amount) + '</b></span></li>'; }).join('') + '</ul></section></div>';
+      }).join('') + (gen ? '<tr class="gen"><td><b>' + esc(t('gen_cost')) + '</b><small>' + esc(t('gen_sub')) + '</small></td><td></td><td class="num" data-l="' + esc(t('costs')) + ': ">' + M(gen) + '</td><td class="num due">' + M(-gen) + '</td><td></td></tr>' : '') + '</tbody><tfoot><tr><th>' + esc(t('total')) + '</th><th class="num">' + M(tot.inc) + '</th><th class="num">' + M(tot.cost) + '</th><th class="num">' + M(tot.inc - tot.cost) + '</th><th></th></tr></tfoot></table></div></section>' +
+      '<div class="cards2">' + chCard() +
+      '<section class="card"><h2>' + esc(t('recent_costs')) + '</h2><ul class="mini-list">' + recent.map(function (k) { return '<li><span class="ml-row"><b>' + esc(fd(R.parse(k.date))) + '</b><span>' + esc(k.car ? carName(k.car) : t('gen_cost')) + '<small>' + esc(t('cat_' + k.cat)) + (k.note ? ', ' + esc(k.note) : '') + '</small></span><b>' + M(k.amount) + '</b></span></li>'; }).join('') + '</ul></section></div>';
     $$('.chip[data-p]', v).forEach(function (c) { c.addEventListener('click', function () { fPer = c.dataset.p; render(); }); });
     $('#cost-new').addEventListener('click', addCost);
+    bindChart($('.ch-card', v));
   }
   function addCost() {
-    var cats = ['fuel', 'service', 'tyres', 'insurance', 'wash', 'repair', 'other'];
+    var cats = ['fuel', 'service', 'tyres', 'insurance', 'wash', 'repair', 'salary', 'rent', 'ads', 'fees', 'acct', 'other'];
     var html = '<div class="sh-head"><h2 id="sheet-h">' + esc(t('add_cost')) + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + icon('x') + '</button></div>' +
-      '<form class="sh-body" id="co-form" novalidate><div class="grid2">' + fld(t('f_car'), '<select name="car">' + opts(S.cars.map(function (x) { return [x.id, x.name]; }), S.cars[0].id) + '</select>', 'span2') +
+      '<form class="sh-body" id="co-form" novalidate><div class="grid2">' + fld(t('f_car'), '<select name="car">' + opts([['', t('gen_cost')]].concat(S.cars.map(function (x) { return [x.id, x.name]; })), S.cars[0].id) + '</select>', 'span2') +
       fld(t('cost_cat'), '<select name="cat">' + opts(cats.map(function (k) { return [k, t('cat_' + k)]; }), 'service') + '</select>') + fld(t('date'), '<input name="date" type="date" value="' + R.iso(new Date()) + '">') +
       fld(t('amount'), '<input name="amount" type="number" min="1" step="1" required>') + fld(t('f_note'), '<input name="note">') + '</div><p class="warn" id="co-w"></p>' +
       '<div class="sh-foot"><button class="btn btn-sun" type="submit">' + esc(t('save')) + '</button><button class="btn btn-line" type="button" data-x>' + esc(t('close')) + '</button></div></form>';

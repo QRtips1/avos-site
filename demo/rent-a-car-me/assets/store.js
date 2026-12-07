@@ -44,7 +44,7 @@
 
   function seed() {
     var s = clone(D);
-    s.v = 3;
+    s.v = 4;
     s.bookings = [];
     s.customers = {};
     s.costs = [];
@@ -154,6 +154,14 @@
     s.customers.c299.ref = 'c2';
     var ab = s.bookings.filter(function (b) { return b.customer === 'c2' && b.status === 'returned'; });
     if (ab.length > 1) { var lastA = ab[ab.length - 1]; lastA.credit = 10; lastA.disc = Math.round(lastA.total * 0.05); lastA.total -= lastA.credit + lastA.disc; lastA.paid = lastA.total; }
+    var gi = 0, g0 = addDays(today, -200);
+    for (var gm = new Date(g0.getFullYear(), g0.getMonth(), 5); gm <= today; gm = new Date(gm.getFullYear(), gm.getMonth() + 1, 5)) {
+      var hiS = gm.getMonth() >= 4 && gm.getMonth() <= 8, pm = new Date(gm.getFullYear(), gm.getMonth() - 1, 1);
+      var pInc = s.bookings.filter(function (b) { var x = parse(b.pd); return b.status !== 'cancelled' && x.getFullYear() === pm.getFullYear() && x.getMonth() === pm.getMonth(); }).reduce(function (a, b) { return a + b.total; }, 0);
+      [['salary', hiS ? 6400 : 3900, hiS ? 'Pet zaposlenih' : 'Tri zaposlena'], ['rent', 1200, 'Parking i kancelarija'], ['ads', hiS ? 450 : 200, 'Google i Instagram'], ['acct', 150, ''], ['fees', Math.round(pInc * 0.018), 'Kartice, prethodni mjesec']].forEach(function (g) {
+        if (g[1] > 0) s.costs.push({ id: 'g' + (gi++), car: '', date: iso(gm), cat: g[0], amount: g[1], note: g[2] });
+      });
+    }
     s.blocks.push({ id: 'x1', car: 'renault-megane', from: iso(addDays(today, 3)), to: iso(addDays(today, 6)), note: 'Servis' });
     s.bookings.sort(function (a, b) { return a.pd < b.pd ? -1 : 1; });
     return s;
@@ -162,7 +170,7 @@
   function load() {
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { raw = null; }
-    if (!raw || raw.v !== 3 || !raw.cars) { raw = seed(); save(raw); }
+    if (!raw || raw.v !== 4 || !raw.cars) { raw = seed(); save(raw); }
     return raw;
   }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
