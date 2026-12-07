@@ -228,3 +228,105 @@ Object.assign(window.AT.ru, {
 Object.assign(window.AT.me, { cf_label: 'Filter vozila', cf_free: 'Slobodna', cf_out: 'U najmu', cf_svc: 'Na servisu', cf_off: 'Skrivena', cf_out1: 'U najmu', cf_off1: 'Skriveno sa sajta', c_until: 'do {d}', c_booked: 'rezervisano od {d}', cf_none: 'Nema vozila za ovaj filter.' });
 Object.assign(window.AT.en, { cf_label: 'Car filter', cf_free: 'Available', cf_out: 'Rented out', cf_svc: 'In service', cf_off: 'Hidden', cf_out1: 'Rented out', cf_off1: 'Hidden from website', c_until: 'until {d}', c_booked: 'booked from {d}', cf_none: 'No cars match this filter.' });
 Object.assign(window.AT.ru, { cf_label: 'Фильтр машин', cf_free: 'Свободные', cf_out: 'В аренде', cf_svc: 'На сервисе', cf_off: 'Скрытые', cf_out1: 'В аренде', cf_off1: 'Скрыта с сайта', c_until: 'до {d}', c_booked: 'занята с {d}', cf_none: 'Нет машин по этому фильтру.' });
+Object.assign(window.AT.me, {
+  add_inc: 'Dodaj prihod', col_no: 'Br.', cust_search: 'Pretraga: ime, telefon, broj ili kod',
+  crm_label: 'Pretraga CRM', crm_ph: 'Ime, telefon, vozilo, tablice, broj klijenta, kod rezervacije ili datum (12.12)', crm_none: 'Ništa nije pronađeno.',
+  crm_c: 'Klijenti', crm_b: 'Rezervacije', crm_b_on: 'Vozila u najmu {d}', crm_cars: 'Vozila', crm_rent: 'najmova: {n}', crm_last: 'posljednji {d}',
+  crm_left: 'za naplatu {s}', crm_paid: 'plaćeno', crm_all_c: 'Svi klijenti ({n})', crm_all_b: 'Sve rezervacije ({n})', crm_all_cal: 'Otvori kalendar',
+  cu_add: 'Dodaj klijenta', cu_scan: 'Skeniraj QR', cu_status: 'Status', cu_help_h: 'Kako rade statusi i odakle dolaze klijenti',
+  cu_help1: 'Klijent se dodaje sam: iz rezervacije na sajtu i iz rezervacije u administraciji („Novi klijent”). Ručno: dugme „Dodaj klijenta”.',
+  cu_help2: 'Status „Stalni” dodjeljuje se sam nakon {n} najmova. Broj mijenjate u Podešavanjima.',
+  cu_help3: 'VIP i Crnu listu stavljate ručno: otvorite klijenta i izaberite polje „Status”. Ručni status ima prednost nad automatskim.',
+  cu_help4: 'Svaki klijent ima svoj broj (#1042) i kod za preporuku. Kod i QR su u kartici klijenta.',
+  cu_help5: 'Klijent pokaže QR iz svog naloga na sajtu: skenirajte ga kamerom telefona ili dugmetom „Skeniraj QR” i otvoriće se njegova kartica. Prijatelj koji skenira QR dobija popust na prvi najam.',
+  tag_auto: 'auto', tag_autoopt: 'Automatski: {now}', tag_none: 'Bez statusa',
+  cu_qr_h: 'Kod i QR za preporuku', cu_qr_p: 'Menadžer skenira ovaj QR i otvara karticu klijenta. Prijatelj koji ga skenira dobija popust, a klijent bonus.', cu_qr_link: 'Link:',
+  cu_qr_send: 'Pošalji link klijentu', cu_qr_wa: 'Zdravo {name}, ovo je Vaš lični link za preporuku: {url} Prijatelji dobijaju popust na prvi najam, a Vi bonus.',
+  cu_refby: 'Kod prijatelja (ako je došao po preporuci)', cu_need: 'Upišite ime.', cu_dup: 'Klijent s ovim kontaktom već postoji: {name}, #{no}.',
+  cu_add_note: 'Broj klijenta i kod za preporuku dodjeljuju se sami.', mc_none_a: 'Ne postoji klijent s tim kodom.',
+  scan_h: 'Skeniraj QR klijenta', scan_p: 'Usmjerite kameru na QR klijenta.',
+  scan_no: 'Na ovom uređaju pretraživač ne može da skenira. Otvorite kameru telefona i usmjerite je na QR: otvoriće se kartica klijenta. Ili upišite broj ili kod ispod.',
+  scan_denied: 'Kamera nije dozvoljena. Upišite broj ili kod ispod.', scan_manual: 'Broj klijenta, kod ili telefon', scan_find: 'Pronađi', scan_none: 'Klijent nije pronađen.',
+  sort_by: 'Sortiranje', sort_def: 'Podrazumijevano', sort_up: 'rastuće', sort_dn: 'opadajuće', delete: 'Obriši', del_sure: 'Pritisnite još jednom za brisanje',
+  f_regn: 'Status „Stalni” od broja najmova', inc_nocar: 'Nije vezano za vozilo',
+  ic_transfer: 'Transfer', ic_damage: 'Naknada štete', ic_fine: 'Kazna naplaćena od klijenta', ic_sale: 'Prodaja', ic_other: 'Ostalo',
+  oth_inc: 'Ostali prihodi', oth_sub: 'Nisu vezani za vozilo', rec_in: 'od toga stalna plaćanja {s} mjesečno',
+  rec_h: 'Stalna plaćanja', rec_add: 'Dodaj plaćanje', rec_lead: 'Plate, knjigovođa, zakup, oglasi. Nisu vezani za vozilo. Svakog mjeseca, na svoj dan, sami se upisuju u troškove.',
+  rec_day: '{d}. u mj.', rec_dayl: 'Dan u mjesecu (1–28)', rec_next: 'sljedeće {d}', rec_off: 'pauzirano', rec_tot: 'Ukupno mjesečno', rec_name: 'Naziv', rec_name_ph: 'Npr. Knjigovođa',
+  rec_nocar: 'Nije vezano za vozilo', rec_on: 'Aktivno', rec_need: 'Upišite naziv.',
+  rec_note: 'Trošak se upisuje sam na izabrani dan svakog mjeseca. Za plaćanje vezano za vozilo (npr. lizing) izaberite vozilo.',
+  cat_leasing: 'Lizing', recent_ops: 'Posljednje stavke',
+  p_today: 'Danas', p_season: 'Sezona: {s}', p_half: 'Pola godine', p_year: 'Godina {y}', p_custom: 'Svoji datumi', p_from: 'Od', p_to: 'Do', p_label: 'Period',
+  season_winter: 'zima', season_spring: 'proljeće', season_summer: 'ljeto', season_autumn: 'jesen'
+});
+Object.assign(window.AT.en, {
+  add_inc: 'Add income', col_no: 'No.', cust_search: 'Search: name, phone, number or code',
+  crm_label: 'CRM search', crm_ph: 'Name, phone, car, plate, customer no., booking code or date (12.12)', crm_none: 'Nothing found.',
+  crm_c: 'Customers', crm_b: 'Bookings', crm_b_on: 'Rentals on {d}', crm_cars: 'Cars', crm_rent: 'rentals: {n}', crm_last: 'last {d}',
+  crm_left: '{s} to pay', crm_paid: 'paid', crm_all_c: 'All customers ({n})', crm_all_b: 'All bookings ({n})', crm_all_cal: 'Open calendar',
+  cu_add: 'Add customer', cu_scan: 'Scan QR', cu_status: 'Status', cu_help_h: 'How statuses work and where customers come from',
+  cu_help1: 'Customers are added automatically from website bookings and from admin bookings ("New customer"). By hand: the "Add customer" button.',
+  cu_help2: '"Regular" is set automatically after {n} rentals. Change the number in Settings.',
+  cu_help3: 'VIP and Blacklist are set by hand: open the customer and pick "Status". A manual status overrides the automatic one.',
+  cu_help4: 'Every customer has a number (#1042) and a referral code. The code and QR are in the customer card.',
+  cu_help5: 'The customer shows the QR from their account on the website: scan it with the phone camera or the "Scan QR" button and their card opens. A friend who scans it gets a discount on the first rental.',
+  tag_auto: 'auto', tag_autoopt: 'Automatic: {now}', tag_none: 'No status',
+  cu_qr_h: 'Referral code and QR', cu_qr_p: 'A manager scans this QR to open the customer card. A friend who scans it gets a discount and the customer gets a bonus.', cu_qr_link: 'Link:',
+  cu_qr_send: 'Send the link to the customer', cu_qr_wa: 'Hello {name}, here is your personal referral link: {url} Friends get a discount on their first rental and you get a bonus.',
+  cu_refby: 'Friend code (if referred)', cu_need: 'Enter a name.', cu_dup: 'A customer with this contact already exists: {name}, #{no}.',
+  cu_add_note: 'The customer number and referral code are assigned automatically.', mc_none_a: 'No customer has this code.',
+  scan_h: 'Scan customer QR', scan_p: 'Point the camera at the customer QR.',
+  scan_no: 'This browser cannot scan on this device. Open the phone camera and point it at the QR: the customer card opens. Or type the number or code below.',
+  scan_denied: 'Camera access was not allowed. Type the number or code below.', scan_manual: 'Customer no., code or phone', scan_find: 'Find', scan_none: 'Customer not found.',
+  sort_by: 'Sort', sort_def: 'Default', sort_up: 'ascending', sort_dn: 'descending', delete: 'Delete', del_sure: 'Press again to delete',
+  f_regn: '"Regular" status from rentals', inc_nocar: 'Not tied to a car',
+  ic_transfer: 'Transfer', ic_damage: 'Damage compensation', ic_fine: 'Fine charged to customer', ic_sale: 'Sale', ic_other: 'Other',
+  oth_inc: 'Other income', oth_sub: 'Not tied to a car', rec_in: 'including fixed payments {s} a month',
+  rec_h: 'Fixed payments', rec_add: 'Add payment', rec_lead: 'Salaries, accountant, rent, ads. Not tied to a car. Each month, on their day, they are added to costs automatically.',
+  rec_day: 'day {d}', rec_dayl: 'Day of month (1–28)', rec_next: 'next {d}', rec_off: 'paused', rec_tot: 'Total per month', rec_name: 'Name', rec_name_ph: 'E.g. Accountant',
+  rec_nocar: 'Not tied to a car', rec_on: 'Active', rec_need: 'Enter a name.',
+  rec_note: 'The cost is added automatically on the chosen day each month. For a payment tied to a car (for example leasing), pick the car.',
+  cat_leasing: 'Leasing', recent_ops: 'Latest entries',
+  p_today: 'Today', p_season: 'Season: {s}', p_half: 'Half a year', p_year: 'Year {y}', p_custom: 'Custom dates', p_from: 'From', p_to: 'To', p_label: 'Period',
+  season_winter: 'winter', season_spring: 'spring', season_summer: 'summer', season_autumn: 'autumn'
+});
+Object.assign(window.AT.ru, {
+  add_inc: 'Добавить доход', col_no: '№', cust_search: 'Поиск: имя, телефон, номер или код',
+  crm_label: 'Поиск по CRM', crm_ph: 'Имя, телефон, машина, госномер, № клиента, код брони или дата (12.12)', crm_none: 'Ничего не найдено.',
+  crm_c: 'Клиенты', crm_b: 'Брони', crm_b_on: 'Аренды на {d}', crm_cars: 'Машины', crm_rent: 'аренд: {n}', crm_last: 'последняя {d}',
+  crm_left: 'к оплате {s}', crm_paid: 'оплачено', crm_all_c: 'Все клиенты ({n})', crm_all_b: 'Все брони ({n})', crm_all_cal: 'Открыть календарь',
+  cu_add: 'Добавить клиента', cu_scan: 'Сканировать QR', cu_status: 'Статус', cu_help_h: 'Как работают статусы и откуда берутся клиенты',
+  cu_help1: 'Клиент появляется сам: из брони на сайте и из брони в админке («Новый клиент»). Вручную: кнопка «Добавить клиента».',
+  cu_help2: 'Статус «Постоянный» ставится сам после {n} аренд. Число меняется в Настройках.',
+  cu_help3: 'VIP и Чёрный список ставятся вручную: откройте клиента и выберите поле «Статус». Ручной статус важнее автоматического.',
+  cu_help4: 'У каждого клиента есть номер (#1042) и реферальный код. Код и QR есть в карточке клиента.',
+  cu_help5: 'Клиент показывает QR из своего кабинета на сайте: отсканируйте его камерой телефона или кнопкой «Сканировать QR», и откроется его карточка. Друг, который отсканирует QR, получит скидку на первую аренду.',
+  tag_auto: 'авто', tag_autoopt: 'Автоматически: {now}', tag_none: 'Без статуса',
+  cu_qr_h: 'Реферальный код и QR', cu_qr_p: 'Менеджер сканирует этот QR и открывает карточку клиента. Друг, который его отсканирует, получит скидку, а клиент бонус.', cu_qr_link: 'Ссылка:',
+  cu_qr_send: 'Отправить ссылку клиенту', cu_qr_wa: 'Здравствуйте, {name}! Ваша личная ссылка для друзей: {url} Друзья получат скидку на первую аренду, а вы бонус.',
+  cu_refby: 'Код друга (если пришёл по рекомендации)', cu_need: 'Укажите имя.', cu_dup: 'Клиент с таким контактом уже есть: {name}, #{no}.',
+  cu_add_note: 'Номер клиента и реферальный код присваиваются сами.', mc_none_a: 'Клиента с таким кодом нет.',
+  scan_h: 'Сканировать QR клиента', scan_p: 'Наведите камеру на QR клиента.',
+  scan_no: 'На этом устройстве браузер не умеет сканировать. Откройте камеру телефона и наведите на QR: откроется карточка клиента. Или введите номер или код ниже.',
+  scan_denied: 'Доступ к камере не разрешён. Введите номер или код ниже.', scan_manual: '№ клиента, код или телефон', scan_find: 'Найти', scan_none: 'Клиент не найден.',
+  sort_by: 'Сортировка', sort_def: 'По умолчанию', sort_up: 'по возрастанию', sort_dn: 'по убыванию', delete: 'Удалить', del_sure: 'Нажмите ещё раз, чтобы удалить',
+  f_regn: 'Статус «Постоянный» от числа аренд', inc_nocar: 'Не к машине',
+  ic_transfer: 'Трансфер', ic_damage: 'Возмещение ущерба', ic_fine: 'Штраф, оплаченный клиентом', ic_sale: 'Продажа', ic_other: 'Прочее',
+  oth_inc: 'Другие доходы', oth_sub: 'Не привязаны к машине', rec_in: 'из них постоянные платежи {s} в месяц',
+  rec_h: 'Постоянные платежи', rec_add: 'Добавить платёж', rec_lead: 'Зарплаты, бухгалтер, аренда, реклама. Не привязаны к машине. Каждый месяц в свой день они сами попадают в расходы.',
+  rec_day: '{d} числа', rec_dayl: 'День месяца (1–28)', rec_next: 'следующий {d}', rec_off: 'на паузе', rec_tot: 'Итого в месяц', rec_name: 'Название', rec_name_ph: 'Например, Бухгалтер',
+  rec_nocar: 'Не к машине', rec_on: 'Активен', rec_need: 'Укажите название.',
+  rec_note: 'Расход записывается сам в выбранный день каждого месяца. Для платежа по машине (например, лизинг) выберите машину.',
+  cat_leasing: 'Лизинг', recent_ops: 'Последние операции',
+  p_today: 'Сегодня', p_season: 'Сезон: {s}', p_half: 'Полгода', p_year: '{y} год', p_custom: 'Свои даты', p_from: 'С', p_to: 'По', p_label: 'Период',
+  season_winter: 'зима', season_spring: 'весна', season_summer: 'лето', season_autumn: 'осень'
+});
+Object.assign(window.AT.me, {"mt_h": "Servis, dokumenta i kazne", "mt_none": "Ništa hitno u narednih 14 dana.", "mt_svc": "Tehnički servis", "mt_reg": "Ističu registracija i tehnički pregled", "mt_tw": "Prebaciti na zimske gume", "mt_ts": "Prebaciti na ljetnje gume", "mt_fine": "Platiti kaznu {s}", "mt_late": "kasni {d}", "mt_done_ty": "Gume promijenjene", "mt_open": "Otvori", "mt_car_h": "Servis i dokumenta", "f_svc_last": "Posljednji servis", "f_svc_next": "Sljedeći servis", "f_reg": "Registracija i tehnički pregled do", "f_tyres": "Gume na vozilu", "ty_summer": "Ljetnje", "ty_winter": "Zimske", "ty_all": "Cjelogodišnje", "mt_car_note": "Podsjetnici se pojavljuju na Pregledu, a datumi su označeni u Kalendaru. Kad upišete novi servis, sljedeći se postavlja za godinu dana.", "ty_set_h": "Zimske i ljetnje gume", "ty_w_from": "Zimske od (dan.mjesec)", "ty_s_from": "Ljetnje od (dan.mjesec)", "ty_before": "Podsjetnik toliko dana ranije", "ty_note": "Za svako vozilo s pogrešnim gumama pojavljuje se podsjetnik na Pregledu i oznaka u Kalendaru.", "ty_bad": "Upišite datum kao 15.11", "fn_h": "Saobraćajne kazne", "fn_add": "Dodaj kaznu", "fn_edit": "Kazna", "fn_lead": "Unesite kaznu: vozač se sam pronalazi po rezervaciji za to vozilo i vrijeme. Rok plaćanja stiže u podsjetnike na Pregledu.", "fn_at": "Datum i vrijeme prekršaja", "fn_due_l": "Platiti do", "fn_what": "Prekršaj i mjesto", "fn_driver": "Vozač u to vrijeme", "fn_by_b": "Rezervacija {code}, {d}", "fn_nodrv": "Za to vrijeme nema rezervacije za ovo vozilo.", "fn_wa": "Pošalji vozaču na WhatsApp ({lang})", "fn_paid_l": "Kazna je plaćena (upisuje se u troškove)", "fn_back_l": "Klijent je nadoknadio (upisuje se u prihode)", "fn_paid": "plaćena", "fn_due": "platiti do {d}", "fn_driver_s": "vozač {name}", "fn_need": "Upišite prekršaj i iznos.", "cat_fine": "Kazne", "cost_photo": "Fotografija računa", "cost_photo_v": "Pogledaj fotografiju računa", "lg_svc": "Servis", "lg_reg": "Registracija", "lg_ty": "Gume", "lg_fine": "Kazna"});
+Object.assign(window.AT.en, {"mt_h": "Service, documents and fines", "mt_none": "Nothing due in the next 14 days.", "mt_svc": "Service", "mt_reg": "Registration and inspection expire", "mt_tw": "Switch to winter tyres", "mt_ts": "Switch to summer tyres", "mt_fine": "Pay fine {s}", "mt_late": "{d} overdue", "mt_done_ty": "Tyres changed", "mt_open": "Open", "mt_car_h": "Service and documents", "f_svc_last": "Last service", "f_svc_next": "Next service", "f_reg": "Registration and inspection until", "f_tyres": "Tyres on the car", "ty_summer": "Summer", "ty_winter": "Winter", "ty_all": "All-season", "mt_car_note": "Reminders appear on the Overview and the dates are marked in the Calendar. When you enter a new service date, the next one is set a year later.", "ty_set_h": "Winter and summer tyres", "ty_w_from": "Winter from (day.month)", "ty_s_from": "Summer from (day.month)", "ty_before": "Remind this many days before", "ty_note": "Each car on the wrong tyres gets a reminder on the Overview and a mark in the Calendar.", "ty_bad": "Enter the date as 15.11", "fn_h": "Traffic fines", "fn_add": "Add fine", "fn_edit": "Fine", "fn_lead": "Enter a fine: the driver is found from the booking for that car and time. The payment deadline goes to the reminders on the Overview.", "fn_at": "Date and time of offence", "fn_due_l": "Pay by", "fn_what": "Offence and place", "fn_driver": "Driver at that time", "fn_by_b": "Booking {code}, {d}", "fn_nodrv": "No booking for this car at that time.", "fn_wa": "Send to the driver on WhatsApp ({lang})", "fn_paid_l": "Fine paid (added to costs)", "fn_back_l": "Customer reimbursed (added to income)", "fn_paid": "paid", "fn_due": "pay by {d}", "fn_driver_s": "driver {name}", "fn_need": "Enter the offence and the amount.", "cat_fine": "Fines", "cost_photo": "Receipt photo", "cost_photo_v": "View receipt photo", "lg_svc": "Service", "lg_reg": "Registration", "lg_ty": "Tyres", "lg_fine": "Fine"});
+Object.assign(window.AT.ru, {"mt_h": "Сервис, документы и штрафы", "mt_none": "Ничего срочного в ближайшие 14 дней.", "mt_svc": "Техобслуживание", "mt_reg": "Истекают регистрация и техосмотр", "mt_tw": "Переобуть на зимнюю резину", "mt_ts": "Переобуть на летнюю резину", "mt_fine": "Оплатить штраф {s}", "mt_late": "просрочено на {d}", "mt_done_ty": "Переобута", "mt_open": "Открыть", "mt_car_h": "Обслуживание и документы", "f_svc_last": "Последнее ТО", "f_svc_next": "Следующее ТО", "f_reg": "Регистрация и техосмотр до", "f_tyres": "Резина на машине", "ty_summer": "Летняя", "ty_winter": "Зимняя", "ty_all": "Всесезонная", "mt_car_note": "Напоминания появятся на Обзоре, а даты отмечены в Календаре. Когда вносите новое ТО, следующее ставится через год.", "ty_set_h": "Зимняя и летняя резина", "ty_w_from": "Зимняя с (день.месяц)", "ty_s_from": "Летняя с (день.месяц)", "ty_before": "Напомнить за столько дней", "ty_note": "Для каждой машины не на той резине появится напоминание на Обзоре и отметка в Календаре.", "ty_bad": "Введите дату как 15.11", "fn_h": "Штрафы", "fn_add": "Добавить штраф", "fn_edit": "Штраф", "fn_lead": "Внесите штраф: водитель найдётся сам по брони на эту машину и время. Срок оплаты попадёт в напоминания на Обзоре.", "fn_at": "Дата и время нарушения", "fn_due_l": "Оплатить до", "fn_what": "Нарушение и место", "fn_driver": "Водитель в это время", "fn_by_b": "Бронь {code}, {d}", "fn_nodrv": "На это время брони на эту машину нет.", "fn_wa": "Отправить водителю в WhatsApp ({lang})", "fn_paid_l": "Штраф оплачен (попадёт в расходы)", "fn_back_l": "Клиент возместил (попадёт в доходы)", "fn_paid": "оплачен", "fn_due": "оплатить до {d}", "fn_driver_s": "водитель {name}", "fn_need": "Укажите нарушение и сумму.", "cat_fine": "Штрафы", "cost_photo": "Фото чека", "cost_photo_v": "Посмотреть фото чека", "lg_svc": "ТО", "lg_reg": "Регистрация", "lg_ty": "Резина", "lg_fine": "Штраф"});
+Object.assign(window.AT.me, {"mt_d0":"danas","mt_d1":"sjutra","mt_dn":"za {d}"});
+Object.assign(window.AT.en, {"mt_d0":"today","mt_d1":"tomorrow","mt_dn":"in {d}"});
+Object.assign(window.AT.ru, {"mt_d0":"сегодня","mt_d1":"завтра","mt_dn":"через {d}"});
+Object.assign(window.AT.me, {"mt_all":"Prikaži sve ({n})","mt_less":"Prikaži manje"});
+Object.assign(window.AT.en, {"mt_all":"Show all ({n})","mt_less":"Show less"});
+Object.assign(window.AT.ru, {"mt_all":"Показать все ({n})","mt_less":"Свернуть"});

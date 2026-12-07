@@ -137,7 +137,7 @@
   $('#chat-new').addEventListener('click', function () { cur = { id: 'h' + Date.now(), lang: lang, started: new Date().toISOString(), msgs: [] }; saveCur(); chips.innerHTML = ''; render(); input.focus(); });
   box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
   form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; send(v); });
-  window.addEventListener('storage', function (e) { if (e.key === R.KEY && !box.hidden) render(); });
+  window.addEventListener('storage', function (e) { if (!box.hidden && R.fromOtherTab(e)) render(); });
   if (cur.msgs.length && sessionStorage.getItem('rc-chat-open') === '1') open();
   window.addEventListener('pagehide', function () { try { sessionStorage.setItem('rc-chat-open', box.hidden ? '0' : '1'); } catch (e) {} });
 })();
