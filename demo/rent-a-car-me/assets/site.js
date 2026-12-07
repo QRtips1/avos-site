@@ -1,6 +1,11 @@
 (function () {
   var T = window.T, R = window.RC;
   var B = document.body, lang = B.dataset.lang, page = B.dataset.page;
+  var refQ = /[?&]ref=([A-Za-z0-9-]{2,20})/.exec(location.search), refAdm = false;
+  if (refQ) {
+    try { refAdm = localStorage.getItem('rc-admin-dev') === '1'; if (!refAdm) sessionStorage.setItem('rc-ref', refQ[1].toUpperCase()); } catch (e) {}
+    if (refAdm) { location.replace(B.dataset.admin + '#c=' + refQ[1].toUpperCase()); return; }
+  }
   var HL = page === 'fleet' ? 'h2' : 'h3';
   var S = R.load();
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -517,8 +522,7 @@
     var cust = mi ? S.customers[mi.c.id] : (R.byContact(S, email) || R.byContact(S, phone));
     if (!cust) {
       var sel = $('#cc').selectedOptions[0];
-      cust = { id: 'c' + Date.now(), name: name, phone: phone, email: email, country: sel ? sel.textContent.split(' ')[0] : '', tag: '', note: '', created: R.iso(new Date()), ref: opt.ref || '' };
-      cust.code = newCode(cust); S.customers[cust.id] = cust;
+      cust = R.newCustomer(S, { name: name, phone: phone, email: email, country: sel ? sel.textContent.split(' ')[0] : '', ref: opt.ref || '', lang: lang });
     } else { cust.email = cust.email || email; if (!cust.code) cust.code = newCode(cust); }
     var code = R.code();
     S.bookings.push({ id: 'b' + Date.now(), code: code, car: carId, customer: cust.id, pd: trip.pd, rd: trip.rd, pl: trip.pl, rl: trip.rl, months: q.months, disc: q.disc, credit: q.credit,
@@ -586,6 +590,11 @@
       return '<li class="lv-' + k + (i === cur ? ' cur' : '') + (cur != null && i < cur ? ' past' : '') + '"' + (i === cur ? ' aria-current="step"' : '') + '><b>' + esc(lvName(k)) + '</b><span>' + esc(sub) + '</span><em>' + esc(disc) + '</em></li>';
     }).join('');
   }
+  function withQr(cb) {
+    if (window.qrcode) return cb();
+    var me = $('script[src*="store.js"]'), sc = document.createElement('script');
+    sc.src = me.src.replace(/store\.js(\?.*)?$/, 'qr.js'); sc.onload = cb; document.head.appendChild(sc);
+  }
   function renderAccount() {
     var view = $('#acc-view'), login = $('#acc-login'), id = getMe();
     var mi = id && S.customers[id] ? R.member(S, id) : null;
@@ -593,7 +602,8 @@
     login.hidden = true; view.hidden = false;
     var c = mi.c, nx = mi.next, prev = LY.levels[mi.level][0];
     var pct = nx ? Math.round(100 * (mi.days - prev) / Math.max(1, nx.days - prev)) : 100;
-    var share = fmt(T.acc_share_t, { p: LY.friendPct, code: c.code, url: location.origin + B.dataset.root });
+    var refLink = location.origin + B.dataset.root + '?ref=' + encodeURIComponent(c.code);
+    var share = fmt(T.acc_share_t, { p: LY.friendPct, code: c.code, url: refLink });
     var stName = function (b) { return b.status === 'cancelled' ? 'cancel' : (b.status === 'returned' ? 'done' : (b.status === 'out' ? 'now' : 'up')); };
     var hist = mi.bookings.map(function (b) {
       var car = R.carById(S, b.car), n = R.days(b.pd, b.rd), stn = stName(b);
@@ -611,8 +621,9 @@
       '<div class="lvl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + esc(nx ? fmt(T.acc_next, { days: daysTxt(nx.left), level: lvName(nx.key), p: nx.pct }) : T.acc_top) + '"><i style="width:' + pct + '%"></i></div>' +
       '<p class="lvl-txt">' + esc(nx ? fmt(T.acc_next, { days: daysTxt(nx.left), level: lvName(nx.key), p: nx.pct }) : T.acc_top) + '</p><ol class="ladder ladder-s">' + ladderHtml(mi.level) + '</ol></section>' +
       '<section class="panel"><h2>' + esc(T.acc_sum) + '</h2><ul class="acc-sum">' + sum.map(function (x) { return '<li><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></li>'; }).join('') + '</ul></section></div>' +
-      '<section class="contact acc-ref"><h2>' + esc(T.lp_ref_h) + '</h2><p>' + esc(fmt(T.lp_ref_p, { p: LY.friendPct, sum: M(LY.bonus) })) + '</p><div class="row"><a class="btn btn-sun" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(share) + '">' + icon('wa') + esc(T.acc_share) + '</a></div></section>' +
+      '<section class="contact acc-ref"><div class="acc-qr" id="acc-qr"></div><div><h2>' + esc(T.lp_ref_h) + '</h2><p>' + esc(fmt(T.lp_ref_p, { p: LY.friendPct, sum: M(LY.bonus) })) + '</p><h3>' + esc(T.acc_qr_h) + '</h3><p>' + esc(fmt(T.acc_qr_p, { p: LY.friendPct })) + '</p><div class="row"><a class="btn btn-sun" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(share) + '">' + icon('wa') + esc(T.acc_share) + '</a></div></div></section>' +
       '<section class="acc-hist"><h2>' + esc(T.acc_hist) + '</h2>' + (hist ? '<ul class="bh">' + hist + '</ul>' : '<p class="muted">' + esc(T.acc_none) + '</p>') + '</section>';
+    withQr(function () { var q = $('#acc-qr'); if (q) q.innerHTML = R.qrSvg(refLink, 176); });
     $('#a-out').addEventListener('click', function () { setMe(null); aStep = 0; renderAccount(); $('#aid').value = ''; $('#w-acode').hidden = true; $('#a-go').textContent = T.acc_send; $('#aid').focus(); });
     $('#a-copy').addEventListener('click', function () {
       var b = this, done = function () { $('span', b).textContent = T.acc_copied; setTimeout(function () { $('span', b).textContent = T.acc_copy; }, 1600); };
@@ -651,6 +662,14 @@
   if (page === 'home') { renderHome(); }
   if (page === 'loyalty') { $('#ladder').innerHTML = ladderHtml(null); }
   if (page === 'account') { renderAccount(); bindAccount(); }
+  if (refQ) {
+    var rc = R.byCode(S, refQ[1]), mainEl = $('main');
+    if (rc && mainEl) { var rn = document.createElement('p'); rn.className = 'ref-note wrap'; rn.setAttribute('role', 'status'); rn.textContent = fmt(T.ref_saved, { code: rc.code, p: LY.friendPct }); mainEl.insertBefore(rn, mainEl.firstChild); }
+  }
+  if (page === 'book') {
+    var rr = null; try { rr = sessionStorage.getItem('rc-ref'); } catch (e) {}
+    if (rr && !$('#mcode').value && !meInfo()) { $('#mcode').value = rr; applyCode(); }
+  }
   if (page === 'fleet') {
     var c0 = new URLSearchParams(location.search).get('cls'); if (c0 && S.classes.indexOf(c0) > -1) filt.cls = c0;
     renderFilters(); renderFleet();

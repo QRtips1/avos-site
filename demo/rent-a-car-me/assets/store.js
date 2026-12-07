@@ -179,8 +179,59 @@
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { raw = null; }
     if (!raw || raw.v !== VER || !raw.cars) { raw = seed(); save(raw); }
+    if (migrate(raw)) save(raw);
     return raw;
   }
+  function custNo(s) { var n = 1000; for (var k in s.customers) n = Math.max(n, s.customers[k].no || 0); return n + 1; }
+  function newCustomer(s, d) {
+    var c = { id: 'c' + Date.now() + Math.floor(Math.random() * 100), name: d.name || '', phone: d.phone || '', email: d.email || '', country: d.country || '', tag: d.tag || '', note: d.note || '', lang: d.lang || '', created: iso(new Date()), ref: d.ref || '' };
+    c.no = custNo(s);
+    var base = memberCode(c), cd = base, i = 1;
+    while (byCode(s, cd)) cd = base + (i++);
+    c.code = cd; s.customers[c.id] = c;
+    return c;
+  }
+  function nextMonthDay(d, day) { return new Date(d.getFullYear(), d.getMonth() + 1, Math.min(28, day)); }
+  function migrate(s) {
+    var ch = false, list = Object.keys(s.customers).map(function (k) { return s.customers[k]; });
+    if (list.some(function (c) { return !c.no || !c.code; })) {
+      var n = custNo(s) - 1;
+      list.sort(function (a, b) { return (a.created || '') < (b.created || '') ? -1 : ((a.created || '') > (b.created || '') ? 1 : 0); }).forEach(function (c) {
+        if (!c.no) c.no = ++n;
+        if (!c.code) { var base = memberCode(c), cd = base, i = 1; while (byCode(s, cd)) cd = base + (i++); c.code = cd; }
+      });
+      ch = true;
+    }
+    if (s.settings.regN == null) { s.settings.regN = 3; ch = true; }
+    var td = new Date(); td.setHours(0, 0, 0, 0);
+    if (!s.income) {
+      s.income = [[-75, 'damage', 180, 'Ogrebotina na braniku, naplaćeno od klijenta'], [-48, 'transfer', 40, 'Transfer aerodrom Tivat'], [-20, 'transfer', 35, 'Transfer Budva'], [-9, 'other', 60, 'Pranje i dostava van radnog vremena']]
+        .map(function (x, i) { return { id: 'in' + i, car: '', date: iso(addDays(td, x[0])), cat: x[1], amount: x[2], note: x[3] }; });
+      ch = true;
+    }
+    if (!s.recurring) {
+      var nx = iso(nextMonthDay(td, 5)), hi = td.getMonth() >= 4 && td.getMonth() <= 8;
+      s.recurring = [['Plate zaposlenih', 'salary', hi ? 6400 : 3900], ['Zakup parkinga i kancelarije', 'rent', 1200], ['Knjigovođa', 'acct', 150], ['Google i Instagram oglasi', 'ads', hi ? 450 : 200]]
+        .map(function (x, i) { return { id: 'rp' + i, name: x[0], cat: x[1], amount: x[2], day: 5, car: '', next: nx, on: true }; });
+      ch = true;
+    }
+    s.recurring.forEach(function (r) {
+      var d = parse(r.next), guard = 0;
+      while (r.on && d && d <= td && guard++ < 24) {
+        s.costs.push({ id: 'k' + r.id + iso(d), car: r.car || '', date: iso(d), cat: r.cat, amount: r.amount, note: r.name, rec: r.id });
+        d = nextMonthDay(d, r.day); r.next = iso(d); ch = true;
+      }
+    });
+    return ch;
+  }
+  function qrSvg(text, px) {
+    if (!window.qrcode) return '';
+    var q = window.qrcode(0, 'M'); q.addData(text); q.make();
+    var n = q.getModuleCount(), d = '', w = n + 8;
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+    return '<svg class="qr-svg" viewBox="-4 -4 ' + w + ' ' + w + '" width="' + px + '" height="' + px + '" aria-hidden="true" shape-rendering="crispEdges"><rect x="-4" y="-4" width="' + w + '" height="' + w + '" fill="#fff"/><path d="' + d + '" fill="#0F1A22"/></svg>';
+  }
+  function refUrl(c, base) { var lp = { me: 'me/', ru: 'ru/', de: 'de/' }[c.lang] || ''; return base + lp + '?ref=' + encodeURIComponent(c.code); }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function reset() { var s = seed(); save(s); return s; }
 
@@ -391,7 +442,7 @@
     };
   }
 
-  window.RC = { KEY: KEY, VER: VER, fromOtherTab: fromOtherTab, load: load, save: save, reset: reset, seed: seed, carById: carById, locById: locById,
+  window.RC = { KEY: KEY, VER: VER, fromOtherTab: fromOtherTab, newCustomer: newCustomer, nextMonthDay: nextMonthDay, qrSvg: qrSvg, refUrl: refUrl, load: load, save: save, reset: reset, seed: seed, carById: carById, locById: locById,
     days: days, rent: rent, fromPrice: fromPrice, quote: quote, busy: busy, money: money, fmtDate: fmtDate,
     plural: plural, carArt: carArt, iso: iso, isoDT: isoDT, parse: parse, addDays: addDays, code: code, pad: pad, tier: tier,
     addMonths: addMonths, monthlyOk: monthlyOk, chatCtx: chatCtx, member: member, byCode: byCode, byContact: byContact, memberCode: memberCode, LEVELS: LEVELS, COUNTRIES: COUNTRIES, custLang: custLang };
