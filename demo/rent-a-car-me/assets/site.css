@@ -160,6 +160,7 @@ main section{padding:64px 0}
 .car{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .car-pic{position:relative;aspect-ratio:16/9;background:linear-gradient(180deg,var(--surface-2),var(--surface));display:grid;place-items:center;padding:14px 18px 6px}
 .car-pic .car-art{width:100%;height:100%;object-fit:contain}
+.car-pic:has(img){padding:0}
 .car-pic img{width:100%;height:100%;object-fit:cover}
 .car-pic .cls{position:absolute;left:12px;top:12px;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
 .car-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
