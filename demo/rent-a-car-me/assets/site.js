@@ -294,7 +294,7 @@
     var p = c.spec; if (!p) return '';
     var rows = [[T.sp_engine, esc(p.engine) + ', ' + p.hp + ' ' + esc(T.sp_hp) + ' (' + Math.round(p.hp * 0.7355) + ' kW)'], [T.sp_cons, num1(p.cons) + ' l/100 km'],
       [T.sp_gear, esc(T['gear_' + c.gear])], [T.sp_fuel, esc(T['fuel_' + c.fuel])], [T.sp_boot, p.boot + ' l'], [T.sp_sd, c.seats + ' / ' + c.doors], [T.sp_year, c.year]];
-    var eq = [[true, p.ac === 'a' ? T.sp_ac_a : T.sp_ac_m], [p.cp, 'Apple CarPlay'], [p.aa, 'Android Auto'], [p.nav, T.sp_nav], [p.cam, T.sp_cam], [p.pdc, T.sp_pdc], [p.cc, T.sp_cc],
+    var eq = [[p.ac !== 'n', p.ac === 'a' ? T.sp_ac_a : T.sp_ac_m], [p.cp, 'Apple CarPlay'], [p.aa, 'Android Auto'], [p.nav, T.sp_nav], [p.cam, T.sp_cam], [p.pdc, T.sp_pdc], [p.cc, T.sp_cc],
       [p.abg > 0, p.abg + ' ' + R.plural(p.abg, T._plural.airbag, lang)], [p.isofix, T.sp_isofix], [p.abs, T.sp_abs]];
     if (p.awd) eq.push([true, T.sp_awd]);
     return '<details class="sp"' + (open ? ' open' : '') + '><summary>' + esc(T.sp_all) + icon('down') + '</summary><div class="sp-in"><dl class="sp-dl">' +

@@ -370,7 +370,7 @@
         var p = c.spec || {};
         return { id: c.id, name: cut(c.name, 60), cls: c.cls, seats: +c.seats, bags: +c.bags, gear: c.gear, fuel: c.fuel, price: Math.round(c.prices[m]), busy: t ? busy(s, c.id, t.pd, t.rd) : false,
           year: +c.year || 0, doors: +c.doors || 0, monthly: monthlyOk(c) ? Math.round(c.monthly.price) : 0,
-          spec: c.spec ? { engine: cut(p.engine, 30), hp: Math.round(+p.hp || 0), cons: Math.round((+p.cons || 0) * 10) / 10, boot: Math.round(+p.boot || 0), abg: Math.round(+p.abg || 0), ac: p.ac === 'a' ? 'a' : 'm', isofix: !!p.isofix,
+          spec: c.spec ? { engine: cut(p.engine, 30), hp: Math.round(+p.hp || 0), cons: Math.round((+p.cons || 0) * 10) / 10, boot: Math.round(+p.boot || 0), abg: Math.round(+p.abg || 0), ac: ['a', 'm', 'n'].indexOf(p.ac) > -1 ? p.ac : 'm', isofix: !!p.isofix,
             eq: EQ.filter(function (k) { return p[k]; }) } : null };
       }),
       locs: s.locations.slice(0, 20).map(function (l) { return { id: l.id, name: cut(l.name[lang] || l.name.en, 60), fee: Math.round(+l.fee || 0), info: cut(l.info, 300) }; }),
