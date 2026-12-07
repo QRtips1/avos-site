@@ -168,17 +168,7 @@
     $$('[data-rem]', v).forEach(function (a) { a.addEventListener('click', function () { markRem(a.dataset.rem, +a.dataset.n); setTimeout(render, 80); }); });
   }
 
-  function bars(labels, series, legend) {
-    var max = 1; series.forEach(function (x) { x.forEach(function (y) { if (y > max) max = y; }); });
-    var desc = labels.map(function (l, i) { return l + ': ' + series.map(function (x) { return M(x[i]); }).join(' / '); }).join(', ');
-    var out = '<div class="hbars' + (series.length > 1 ? ' multi' : '') + '" role="img" aria-label="' + esc(desc) + '">' + labels.map(function (l, i) {
-      return '<div class="hb-col">' + (series.length === 1 ? '<span class="hb-v">' + esc(M(series[0][i])) + '</span>' : '') + '<span class="hb-track">' +
-        series.map(function (x, k) { return '<i class="b' + k + '" style="height:' + Math.max(x[i] ? 2 : 0, Math.round(100 * x[i] / max)) + '%" title="' + esc(M(x[i])) + '"></i>'; }).join('') +
-        '</span><span class="hb-l">' + esc(l) + '</span></div>';
-    }).join('') + '</div>';
-    if (legend) out += '<p class="legend">' + legend.map(function (l, k) { return '<span><i class="b' + k + '"></i>' + esc(l) + '</span>'; }).join('') + '</p>';
-    return out;
-  }
+
 
   var chMode = 'all', CH_KEYS = ['inc', 'cost', 'prof', 'bk'];
   var CMP = new Intl.NumberFormat(LOCALE, { notation: 'compact', maximumFractionDigits: 1 });
@@ -202,22 +192,42 @@
     var vals = []; keys.forEach(function (k) { vals = vals.concat(d[k]); });
     var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(1, Math.max.apply(null, vals)), tk = [];
     if (o.ticks) { var st = niceStep((hi - lo) / 4); lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st; for (var x = lo; x <= hi + st / 2; x += st) tk.push(x); }
-    else { hi = hi * 1.16; if (lo < 0) lo = lo * 1.3; tk = [0]; }
+    else { hi = hi * 1.2; if (lo < 0) lo = lo * 1.3; tk = [0]; }
     var sp = hi - lo, pc = function (v) { return 100 * (v - lo) / sp; };
     var grid = tk.map(function (x) { return '<span class="ch-tk' + (x === 0 ? ' z' : '') + '" style="bottom:' + pc(x).toFixed(2) + '%">' + (o.ticks ? '<em>' + esc(CMP.format(x)) + '</em>' : '') + '</span>'; }).join('');
     var cols = d.m.map(function (mm, i) {
       return '<div class="ch-col" data-i="' + i + '"' + (o.focus ? ' role="listitem" tabindex="0" aria-label="' + esc(chAria(d, i)) + '"' : '') + '><div class="ch-bars">' + keys.map(function (k) {
         var v = d[k][i], neg = v < 0, b = pc(Math.min(v, 0)), ht = 100 * Math.abs(v) / sp;
-        var lab = o.labels && v ? '<b class="ch-v" style="' + (neg ? 'top:' + (100 - b).toFixed(2) + '%;margin-top:4px' : 'bottom:' + (b + ht).toFixed(2) + '%;margin-bottom:4px') + '">' + esc(chFmt(k, v)) + '</b>' : '';
-        return '<span class="ch-slot"><i class="cs' + CH_KEYS.indexOf(k) + (neg ? ' neg' : '') + '" style="bottom:' + b.toFixed(2) + '%;height:' + ht.toFixed(2) + '%"></i>' + lab + '</span>';
+        var lab = o.labels ? '<b class="ch-v" style="' + (neg ? 'top:' + (100 - b).toFixed(2) + '%;margin-top:10px' : 'bottom:' + (b + ht).toFixed(2) + '%;margin-bottom:10px') + '">' + esc(chFmt(k, v)) + '</b>' : '';
+        return '<span class="ch-slot"><i class="cs' + (o.cls != null ? o.cls : CH_KEYS.indexOf(k)) + (neg ? ' neg' : '') + '" style="bottom:' + b.toFixed(2) + '%;height:' + ht.toFixed(2) + '%"></i>' + lab + '</span>';
       }).join('') + '</div></div>';
     }).join('');
     return '<div class="ch-plot' + (o.gut ? ' gut' : '') + '" style="height:' + h + 'px"><div class="ch-grid" aria-hidden="true">' + grid + '</div><div class="ch-cols"' + (o.focus ? ' role="list" aria-label="' + esc(t('ch_h')) + '"' : ' aria-hidden="true"') + '>' + cols + '</div></div>';
   }
+  function chX(ms, gut) { return '<div class="ch-x' + (gut ? ' gut' : '') + '" aria-hidden="true">' + ms.map(function (x) { return '<span>' + esc(monthName(x[1], 'short')) + '</span>'; }).join('') + '</div>'; }
+  function trend(root) {
+    $$('.ch-plot', root).forEach(function (plot) {
+      var old = $('.ch-trend', plot); if (old) old.remove();
+      var pr = plot.getBoundingClientRect(); if (!pr.width) return;
+      var ser = {};
+      $$('.ch-slot i', plot).forEach(function (bar) {
+        var k = (bar.className.match(/cs(\d)/) || [])[1]; if (k == null) return;
+        var r = bar.getBoundingClientRect(), neg = bar.classList.contains('neg');
+        (ser[k] = ser[k] || []).push([(r.left + r.width / 2 - pr.left).toFixed(1), ((neg ? r.bottom : r.top) - pr.top).toFixed(1)]);
+      });
+      var svg = '<svg class="ch-trend" width="' + pr.width + '" height="' + pr.height + '" aria-hidden="true">' + Object.keys(ser).map(function (k) {
+        var pts = ser[k]; if (pts.length < 2) return '';
+        return '<polyline class="tl' + k + '" points="' + pts.map(function (q) { return q.join(','); }).join(' ') + '"/>' + pts.map(function (q) { return '<circle class="tl' + k + '" cx="' + q[0] + '" cy="' + q[1] + '" r="4"/>'; }).join('');
+      }).join('') + '</svg>';
+      plot.insertAdjacentHTML('beforeend', svg);
+    });
+  }
+  var trendT = 0;
+  window.addEventListener('resize', function () { clearTimeout(trendT); trendT = setTimeout(function () { trend(document); }, 120); });
   function chCard() {
     var d = chData(), l = chLbl(), all = chMode === 'all';
     var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
-    var xr = '<div class="ch-x' + (all ? ' gut' : '') + '" aria-hidden="true">' + d.m.map(function (x) { return '<span>' + esc(monthName(x[1], 'short')) + '</span>'; }).join('') + '</div>';
+    var xr = chX(d.m, all);
     var body = all ? chPlot(d, ['inc', 'cost', 'prof'], 220, { ticks: true, gut: true, focus: true }) + '<p class="ch-sub">' + esc(t('ch_bk_n')) + '</p>' + chPlot(d, ['bk'], 70, { labels: true, gut: true }) + xr
       : chPlot(d, [chMode], 220, { labels: true, focus: true }) + xr;
     var nm = monthName(d.m[5][1]);
@@ -262,6 +272,7 @@
       if (x < 0) x = Math.max(0, Math.min(br.width - tw, cr.left - br.left + cr.width / 2 - tw / 2));
       tip.style.left = x + 'px'; tip.style.top = Math.max(0, cr.top - br.top) + 'px';
     };
+    trend(card);
     $$('.ch-col', card).forEach(function (c) {
       c.addEventListener('pointerenter', function () { show(c); });
       c.addEventListener('focus', function () { show(c); });
@@ -504,16 +515,43 @@
     var cur = S.bookings.filter(function (b) { return b.car === c.id && b.status !== 'cancelled' && R.parse(b.pd) <= now && R.parse(b.rd) > now; })[0];
     return cur ? t('rented_until', { d: fdt(cur.rd) }) : t('free');
   }
+  function carSt(c) {
+    var now = new Date(), next = null;
+    if (c.active === false) return { k: 'off' };
+    var blk = (S.blocks || []).filter(function (x) { return x.car === c.id && R.parse(x.from) <= now && R.addDays(R.parse(x.to), 1) > now; })[0];
+    if (blk) return { k: 'svc', until: R.addDays(R.parse(blk.to), 1) };
+    var mine = S.bookings.filter(function (b) { return b.car === c.id && b.status !== 'cancelled' && b.status !== 'returned'; });
+    var cur = mine.filter(function (b) { return R.parse(b.pd) <= now && R.parse(b.rd) > now; })[0];
+    if (cur) return { k: 'out', until: cur.rd };
+    mine.forEach(function (b) { var d = R.parse(b.pd); if (d > now && (!next || d < next)) next = d; });
+    (S.blocks || []).forEach(function (x) { var d = R.parse(x.from); if (x.car === c.id && d > now && (!next || d < next)) next = d; });
+    return { k: 'free', next: next && next - now < 30 * 864e5 ? next : null };
+  }
+  var carF = 'all';
   function vCars(v) {
-    var m = new Date().getMonth();
+    var m = new Date().getMonth(), sts = {};
+    S.cars.forEach(function (c) { sts[c.id] = carSt(c); });
+    var cnt = function (k) { return S.cars.filter(function (c) { return k === 'all' || sts[c.id].k === k; }).length; };
+    var fl = [['all', t('all')], ['free', t('cf_free')], ['out', t('cf_out')], ['svc', t('cf_svc')], ['off', t('cf_off')]].filter(function (x) { return x[0] === 'all' || x[0] === 'free' || x[0] === 'out' || cnt(x[0]) > 0; });
+    if (!fl.some(function (x) { return x[0] === carF; })) carF = 'all';
+    var list = S.cars.filter(function (c) { return carF === 'all' || sts[c.id].k === carF; });
+    var short = { day: 'numeric', month: 'short' };
+    var tagOf = function (st) {
+      if (st.k === 'off') return '<span class="tag">' + esc(t('cf_off1')) + '</span>';
+      if (st.k === 'svc') return '<span class="tag busy">' + esc(t('block')) + '</span><small>' + esc(t('c_until', { d: fd(st.until, short) })) + '</small>';
+      if (st.k === 'out') return '<span class="tag busy">' + esc(t('cf_out1')) + '</span><small>' + esc(t('c_until', { d: fdt(st.until) })) + '</small>';
+      return '<span class="tag ok">' + esc(t('free')) + '</span>' + (st.next ? '<small>' + esc(t('c_booked', { d: fd(st.next, short) })) + '</small>' : '');
+    };
     v.innerHTML = head(t('nav_cars'), '<button class="btn btn-sun" type="button" id="car-new">' + icon('plus') + esc(t('add_car')) + '</button>') +
-      '<div class="car-grid">' + S.cars.map(function (c) {
-        var st = carState(c);
+      '<div class="chips car-f" role="group" aria-label="' + esc(t('cf_label')) + '">' + fl.map(function (x) { return '<button type="button" class="chip" data-cf="' + x[0] + '" aria-pressed="' + (carF === x[0]) + '">' + esc(x[1]) + ' <small>' + cnt(x[0]) + '</small></button>'; }).join('') + '</div>' +
+      (list.length ? '<div class="car-grid">' + list.map(function (c) {
         return '<button type="button" class="car-tile' + (c.active === false ? ' off' : '') + '" data-c="' + c.id + '"><span class="ct-pic">' + (c.photo ? '<img src="' + esc(c.photo) + '" alt="" width="240" height="135">' : art(c)) + '</span>' +
           '<b>' + esc(c.name) + '</b><span class="muted">' + esc(t('c_' + c.cls)) + (c.plate ? ', ' + esc(c.plate) : '') + '</span>' +
-          '<span class="ct-row"><span class="tag ' + (st === t('free') ? 'ok' : 'busy') + '">' + esc(c.active === false ? t('hidden') : st) + '</span><span>' + M(c.prices[m]) + ' <small>' + esc(t('per_day')) + '</small></span></span>' +
-          (R.monthlyOk(c) ? '<span class="tag mon">' + esc(t('mon_tag', { p: M(c.monthly.price) })) + '</span>' : '') + '</button>';
-      }).join('') + '</div>';
+          '<span class="ct-st">' + tagOf(sts[c.id]) + '</span>' +
+          '<span class="ct-row"><span>' + M(c.prices[m]) + ' <small>' + esc(t('per_day')) + '</small></span>' +
+          (R.monthlyOk(c) ? '<span class="tag mon">' + esc(t('mon_tag', { p: M(c.monthly.price) })) + '</span>' : '') + '</span></button>';
+      }).join('') + '</div>' : '<p class="muted">' + esc(t('cf_none')) + '</p>');
+    $$('[data-cf]', v).forEach(function (b) { b.addEventListener('click', function () { carF = b.dataset.cf; render(); var nb = $('[data-cf="' + carF + '"]'); if (nb) nb.focus(); }); });
     $$('[data-c]', v).forEach(function (b) { b.addEventListener('click', function () { editCar(b.dataset.c); }); });
     $('#car-new').addEventListener('click', function () { editCar(null); });
   }
@@ -540,7 +578,7 @@
       '<h3>' + esc(t('spec_h')) + '</h3><div class="grid2">' + fld(t('sp_engine'), '<input name="engine" value="' + esc(sp.engine || '') + '" placeholder="1.5 dCi">') + fld(t('sp_hp'), '<input name="hp" type="number" min="0" max="900" value="' + (sp.hp || '') + '">') +
       fld(t('sp_cons'), '<input name="cons" type="number" min="0" max="30" step="0.1" value="' + (sp.cons || '') + '">') + fld(t('sp_boot'), '<input name="boot" type="number" min="0" max="5000" value="' + (sp.boot || '') + '">') +
       fld(t('sp_abg'), '<input name="abg" type="number" min="0" max="12" value="' + (sp.abg || 0) + '">') + fld(t('sp_doors'), '<input name="doors" type="number" min="2" max="5" value="' + (c.doors || 5) + '">') +
-      fld(t('sp_ac'), '<select name="ac">' + opts([['a', t('ac_a')], ['m', t('ac_m')]], sp.ac || 'm') + '</select>', 'span2') + '</div>' +
+      fld(t('sp_ac'), '<select name="ac">' + opts([['a', t('ac_a')], ['m', t('ac_m')], ['n', t('ac_n')]], sp.ac || 'm') + '</select>', 'span2') + '</div>' +
       '<fieldset class="chk-grid"><legend class="sr">' + esc(t('spec_h')) + '</legend>' + EQK.map(function (k) { return '<label class="check"><input type="checkbox" name="eq_' + k + '"' + (sp[k] ? ' checked' : '') + '> ' + esc(t('eq_' + k)) + '</label>'; }).join('') + '</fieldset>' +
       '<div class="sh-foot"><button class="btn btn-sun" type="submit">' + esc(t('save')) + '</button><button class="btn btn-line" type="button" data-x>' + esc(t('close')) + '</button>' + (id ? '<button class="link-btn danger" type="button" id="del">' + esc(t('del')) + '</button>' : '') + '</div></form>';
     openSheet(html, function (inn) {
@@ -583,7 +621,7 @@
         Object.assign(rec, { name: f.name.value.trim(), cls: f.cls.value, body: f.body.value, seats: +f.seats.value, bags: +f.bags.value, gear: f.gear.value, fuel: f.fuel.value, color: f.color.value,
           year: +f.year.value, plate: f.plate.value.trim(), bought: f.bought.value, purchase: +f.purchase.value || 0, incomeBefore: +f.incomeBefore.value || 0, costsBefore: +f.costsBefore.value || 0, active: f.active.checked, photo: photo,
           doors: Math.max(2, Math.min(5, +f.doors.value || 5)), monthly: { on: f.mon_on.checked && +f.mon_price.value > 0, price: Math.max(0, Math.round(+f.mon_price.value || 0)) } });
-        var ns = { engine: f.engine.value.trim().slice(0, 30), hp: Math.max(0, Math.round(+f.hp.value || 0)), cons: Math.max(0, Math.round((+f.cons.value || 0) * 10) / 10), boot: Math.max(0, Math.round(+f.boot.value || 0)), abg: Math.max(0, Math.round(+f.abg.value || 0)), ac: f.ac.value === 'a' ? 'a' : 'm' };
+        var ns = { engine: f.engine.value.trim().slice(0, 30), hp: Math.max(0, Math.round(+f.hp.value || 0)), cons: Math.max(0, Math.round((+f.cons.value || 0) * 10) / 10), boot: Math.max(0, Math.round(+f.boot.value || 0)), abg: Math.max(0, Math.round(+f.abg.value || 0)), ac: ['a', 'm', 'n'].indexOf(f.ac.value) > -1 ? f.ac.value : 'm' };
         EQK.forEach(function (k) { ns[k] = f['eq_' + k].checked; });
         rec.spec = ns;
         if (!id) S.cars.push(rec);
@@ -600,7 +638,7 @@
     var tbl = '<div class="table-wrap prices-wrap"><table class="tbl prices"><thead><tr><th class="stick">' + esc(t('col_car')) + '</th>' + months.map(function (m) { return '<th class="num' + (m === cm ? ' cur' : '') + '">' + esc(monthName(m, 'short')) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       S.cars.map(function (c) { return '<tr><th class="stick" scope="row">' + esc(c.name) + '<small>' + esc(t('c_' + c.cls)) + '</small></th>' + months.map(function (m) { return '<td class="' + (m === cm ? 'cur' : '') + '"><input type="number" min="1" step="1" inputmode="numeric" data-car="' + c.id + '" data-m="' + m + '" value="' + c.prices[m] + '" aria-label="' + esc(c.name + ', ' + monthName(m)) + '"></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
     var st = S.settings;
-    var num = function (key, val, label) { return fld(label, '<input type="number" min="0" step="1" data-set="' + key + '" value="' + val + '">'); };
+    var num = function (key, val, label) { return fld(label, '<input type="number" min="0" step="1" data-set="' + key + '" value="' + val + '"><em>€</em>', 'pct'); };
     var tiers = st.tiers.map(function (tr, i) { return fld(t('tier_row', { n: tr[0] }), '<input type="number" step="1" data-tier="' + i + '" value="' + Math.round((tr[1] - 1) * 100) + '"><em>%</em>', 'pct'); }).join('');
     v.innerHTML = head(t('nav_prices')) + '<p class="muted">' + esc(t('prices_lead')) + '</p>' +
       '<section class="card"><h2>' + esc(t('bulk_h')) + '</h2><div class="bulk">' + fld(t('bulk_month'), '<select id="bk-m">' + opts(months.map(function (m) { return [m, monthName(m)]; }), pState.m) + '</select>') +
@@ -818,11 +856,13 @@
       return '<li><button type="button" class="row-main" data-b="' + b.id + '"><b>' + esc(cust(b.customer).name) + '</b><span>' + esc(carName(b.car)) + '<small>' + esc(fd(R.parse(b.pd)) + ' – ' + fd(R.parse(b.rd)) + ', ' + monTxt(b.months)) + ', ' + M(b.total) + '</small></span><span>' + esc(started ? t('mon_left', { d: daysTxt(n) }) : t('mon_starts', { d: fd(R.parse(b.pd)) })) + '</span></button></li>';
     }).join('');
     var months = []; for (var i = -4; i <= 1; i++) { var dd = new Date(y, cm + i, 1); months.push([dd.getFullYear(), dd.getMonth()]); }
+    var mv = months.map(function (x) { return inc(x[0], x[1]); });
     v.innerHTML = head(t('nav_mon')) + '<p class="muted">' + esc(t('mon_lead')) + '</p>' +
       '<div class="kpis">' + kpi(t('mk_cars'), on.length + ' / ' + S.cars.length) + kpi(t('mk_out'), String(out.length), soon.length ? esc(t('mk_soon', { n: soon.length })) : '') + kpi(t('mk_inc'), M(inc(y, cm)), esc(monthName(cm))) + kpi(t('mk_avg'), M(avg)) + '</div>' +
       '<section class="card"><h2>' + esc(t('mon_act_h')) + ' (' + act.length + ')</h2>' + (act.length ? '<ul class="rows">' + li + '</ul>' : '<p class="muted">' + esc(t('none')) + '</p>') + '</section>' +
       '<section class="card flush"><h2 class="flush-h">' + esc(t('mon_cars_h')) + '</h2><div class="table-wrap"><table class="tbl rows-m tb-mon"><thead><tr><th>' + esc(t('col_car')) + '</th><th>' + esc(t('col_mon_on')) + '</th><th>' + esc(t('col_mon_price')) + ', €</th><th class="num">' + esc(t('col_vs')) + '</th><th>' + esc(t('col_status')) + '</th><th class="num">' + esc(t('col_mon_inc')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
-      '<section class="card"><h2>' + esc(t('mon_chart')) + '</h2>' + bars(months.map(function (x) { return monthName(x[1], 'short'); }), [months.map(function (x) { return inc(x[0], x[1]); })]) + '<p class="muted small">' + esc(t('mon_chart_note')) + '</p></section>';
+      '<section class="card mon-ch"><h2>' + esc(t('mon_chart')) + '</h2><div role="img" aria-label="' + esc(months.map(function (x, i) { return monthName(x[1]) + ' ' + M(mv[i]); }).join(', ')) + '">' + chPlot({ m: months, v: mv }, ['v'], 200, { labels: true, cls: 0 }) + chX(months) + '</div><p class="muted small">' + esc(t('mon_chart_note')) + '</p></section>';
+    trend($('.mon-ch', v));
     $$('[data-b]', v).forEach(function (b) { b.addEventListener('click', function () { editBooking(b.dataset.b); }); });
     $$('[data-mon-on]', v).forEach(function (i) {
       i.addEventListener('change', function () {
