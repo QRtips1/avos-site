@@ -302,6 +302,148 @@
     document.addEventListener('pointerdown', function (e) { if (cur && !card.contains(e.target)) hide(); });
   }
 
+  var MK_IC = { svc: 'wrench', reg: 'doc', tw: 'snow', ts: 'sun', fine: 'ticket' };
+  function mmdd(x, y) { var q = String(x || '').split('-'); return new Date(y, (+q[0] || 1) - 1, +q[1] || 1); }
+  function tySet() { return S.settings.tyres || { w: '11-15', s: '04-01', before: 7 }; }
+  function tyreNeed(d) { var ty = tySet(), y = d.getFullYear(); return d >= mmdd(ty.w, y) || d < mmdd(ty.s, y) ? 'winter' : 'summer'; }
+  function seasonFrom(need, d, next) {
+    var ty = tySet(), y = d.getFullYear(), k = need === 'winter' ? ty.w : ty.s, x = mmdd(k, y);
+    if (next) return x > d ? x : mmdd(k, y + 1);
+    return x <= d ? x : mmdd(k, y - 1);
+  }
+  function carEvents(c, from, to) {
+    var ev = [], ty = tySet();
+    var add = function (k, d, x) { if (d && d >= from && d < to) ev.push({ k: k, d: d, c: c, f: x }); };
+    add('svc', R.parse(c.svcNext)); add('reg', R.parse(c.regUntil));
+    if (c.tyres && c.tyres !== 'all' && c.active !== false) for (var y = from.getFullYear(); y <= to.getFullYear(); y++) { if (c.tyres !== 'winter') add('tw', mmdd(ty.w, y)); if (c.tyres !== 'summer') add('ts', mmdd(ty.s, y)); }
+    (S.fines || []).forEach(function (f) { if (f.car === c.id && !f.paid) add('fine', R.parse(f.due), f); });
+    return ev;
+  }
+  function mtList() {
+    var td = today(), out = [];
+    S.cars.forEach(function (c) {
+      if (c.active === false) return;
+      if (c.svcNext && dayDiff(c.svcNext) <= 14) out.push({ k: 'svc', d: R.parse(c.svcNext), c: c });
+      if (c.regUntil && dayDiff(c.regUntil) <= 30) out.push({ k: 'reg', d: R.parse(c.regUntil), c: c });
+      if (c.tyres && c.tyres !== 'all') {
+        var need = tyreNeed(td), soon = tyreNeed(R.addDays(td, tySet().before || 7));
+        if (c.tyres !== need) out.push({ k: need === 'winter' ? 'tw' : 'ts', d: seasonFrom(need, td), c: c, need: need });
+        else if (c.tyres !== soon) out.push({ k: soon === 'winter' ? 'tw' : 'ts', d: seasonFrom(soon, td, true), c: c, need: soon });
+      }
+    });
+    (S.fines || []).forEach(function (f) { if (!f.paid && dayDiff(f.due) <= 7) out.push({ k: 'fine', d: R.parse(f.due), c: R.carById(S, f.car) || { id: f.car, name: f.car }, f: f }); });
+    return out.sort(function (a, b) { return a.d - b.d; });
+  }
+  function mtTitle(x) { return x.k === 'fine' ? t('mt_fine', { s: M(x.f.amount) }) : t('mt_' + x.k); }
+  function mtWhen(d) { var n = dayDiff(R.iso(d)); return n < 0 ? t('mt_late', { d: daysTxt(-n) }) : (n === 0 ? t('mt_d0') : (n === 1 ? t('mt_d1') : t('mt_dn', { d: daysTxt(n) }))); }
+  function mtCard() {
+    var list = mtList();
+    return '<section class="card mt-card"><div class="card-h"><h2>' + icon('wrench') + esc(t('mt_h')) + ' (' + list.length + ')</h2><span class="mt-acts"><button type="button" class="link-btn" id="mt-fine">' + esc(t('fn_add')) + '</button><a class="link-btn" href="#set">' + esc(t('rem_set')) + '</a></span></div>' +
+      (list.length ? '<ul class="mt-list' + (mtAll ? ' all' : '') + '" id="mt-list">' + list.map(function (x) {
+        var late = dayDiff(R.iso(x.d)) < 0;
+        var btn = x.k === 'tw' || x.k === 'ts' ? '<button type="button" class="btn btn-line btn-s" data-ty="' + esc(x.c.id) + '" data-need="' + x.need + '">' + esc(t('mt_done_ty')) + '</button>'
+          : (x.k === 'fine' ? '<button type="button" class="btn btn-line btn-s" data-fine="' + esc(x.f.id) + '">' + esc(t('mt_open')) + '</button>' : '<button type="button" class="btn btn-line btn-s" data-mc="' + esc(x.c.id) + '">' + esc(t('mt_open')) + '</button>');
+        return '<li><span class="mt-ic mk-' + x.k + '">' + icon(MK_IC[x.k]) + '</span><span class="mt-t"><b>' + esc(mtTitle(x)) + '</b><small>' + esc(x.c.name + (x.c.plate ? ', ' + x.c.plate : '') + ', ' + fd(x.d) + (x.f ? ', ' + x.f.what : '')) + '</small></span>' +
+          '<span class="tag ' + (late ? 't-bad' : 'busy') + '">' + esc(mtWhen(x.d)) + '</span>' + btn + '</li>';
+      }).join('') + '</ul>' + (list.length > MT_N ? '<button type="button" class="btn btn-line btn-s mt-more" id="mt-more" aria-controls="mt-list" aria-expanded="' + mtAll + '">' + esc(mtAll ? t('mt_less') : t('mt_all', { n: list.length })) + '</button>' : '') : '<p class="muted">' + esc(t('mt_none')) + '</p>') + '</section>';
+  }
+  var MT_N = 5, mtAll = false;
+  function bindMt(v) {
+    var mf = $('#mt-fine', v); if (mf) mf.addEventListener('click', function () { editFine(null); });
+    var mm = $('#mt-more', v); if (mm) mm.addEventListener('click', function () { mtAll = !mtAll; $('#mt-list', v).classList.toggle('all', mtAll); mm.setAttribute('aria-expanded', String(mtAll)); mm.textContent = mtAll ? t('mt_less') : t('mt_all', { n: $$('#mt-list li', v).length }); });
+    $$('[data-ty]', v).forEach(function (b) { b.addEventListener('click', function () { var c = R.carById(S, b.dataset.ty); if (!c) return; c.tyres = b.dataset.need; save(); toast(t('saved')); render(); }); });
+    $$('[data-mc]', v).forEach(function (b) { b.addEventListener('click', function () { editCar(b.dataset.mc, 'mt'); }); });
+    $$('[data-fine]', v).forEach(function (b) { b.addEventListener('click', function () { editFine(b.dataset.fine); }); });
+  }
+  var FINE_TPL = {
+    en: 'Hello {name}, we received a traffic fine for the {car} you rented: {date}, {what}, {amount}. Please contact us to settle it. {company}',
+    me: 'Poštovani {name}, stigla nam je saobraćajna kazna za vozilo {car} koje ste iznajmili: {date}, {what}, {amount}. Molimo Vas da nas kontaktirate radi plaćanja. {company}',
+    ru: 'Здравствуйте, {name}! Пришёл штраф за нарушение ПДД на машине {car}, которую вы арендовали: {date}, {what}, {amount}. Пожалуйста, свяжитесь с нами, чтобы его оплатить. {company}',
+    de: 'Hallo {name}, wir haben ein Bußgeld für den von Ihnen gemieteten {car} erhalten: {date}, {what}, {amount}. Bitte melden Sie sich bei uns, um es zu begleichen. {company}'
+  };
+  function fineDriver(f) {
+    var at = R.parse(f.at); if (!at) return null;
+    return S.bookings.filter(function (b) { return b.car === f.car && b.status !== 'cancelled' && R.parse(b.pd) <= at && R.parse(b.rd) >= at; })[0] || null;
+  }
+  function fineMsg(f, b) {
+    var c = cust(b.customer), lg = R.custLang(c, b), at = R.parse(f.at);
+    var o = { name: (c.name || '').split(' ')[0], car: carName(f.car), date: R.fmtDate(at, lg, { day: 'numeric', month: 'long' }) + ' ' + pad(at.getHours()) + ':' + pad(at.getMinutes()), what: f.what, amount: R.money(f.amount, lg === 'en' ? 'en' : 'me'), company: S.settings.company };
+    return { lang: lg, text: (FINE_TPL[lg] || FINE_TPL.en).replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }) };
+  }
+  function finesCard() {
+    var fs = (S.fines || []).slice().sort(function (a, b) { return (a.paid ? 1 : 0) - (b.paid ? 1 : 0) || (a.due < b.due ? -1 : 1); });
+    return '<section class="card"><div class="card-h"><h2>' + icon('ticket') + esc(t('fn_h')) + '</h2><button class="btn btn-line" type="button" id="fine-new">' + icon('plus') + esc(t('fn_add')) + '</button></div><p class="muted small">' + esc(t('fn_lead')) + '</p>' +
+      (fs.length ? '<ul class="mini-list">' + fs.map(function (f) {
+        var b = fineDriver(f), c = b ? cust(b.customer) : null, n = dayDiff(f.due);
+        return '<li><button type="button" data-fine="' + esc(f.id) + '"><b>' + M(f.amount) + '</b><span>' + esc(carName(f.car)) + ', ' + esc(fdt(f.at)) + '<small>' + esc(f.what) + (c ? ', ' + esc(t('fn_driver_s', { name: c.name })) : '') + '</small></span>' +
+          (f.paid ? '<span class="tag ok">' + esc(t('fn_paid')) + '</span>' : '<span class="tag ' + (n < 0 ? 't-bad' : 'busy') + '">' + esc(t('fn_due', { d: fd(R.parse(f.due)) })) + '</span>') + '</button></li>';
+      }).join('') + '</ul>' : '<p class="muted">' + esc(t('none')) + '</p>') + '</section>';
+  }
+  function editFine(id) {
+    S.fines = S.fines || [];
+    var f = id ? S.fines.filter(function (x) { return x.id === id; })[0] : { car: S.cars[0].id, at: R.isoDT(new Date()).slice(0, 14) + '00', amount: '', what: '', due: R.iso(R.addDays(today(), 8)), paid: false, back: false };
+    if (!f) return;
+    var html = '<div class="sh-head"><h2 id="sheet-h">' + esc(id ? t('fn_edit') + ', ' + carName(f.car) : t('fn_add')) + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + icon('x') + '</button></div>' +
+      '<form class="sh-body" id="fn-form" novalidate><div class="grid2">' + fld(t('f_car'), '<select name="car">' + opts(S.cars.map(function (x) { return [x.id, x.name + (x.plate ? ', ' + x.plate : '')]; }), f.car) + '</select>', 'span2') +
+      fld(t('fn_at'), '<input name="at" type="datetime-local" value="' + esc(f.at) + '">') + fld(t('fn_due_l'), '<input name="due" type="date" value="' + esc(f.due) + '">') +
+      fld(t('amount'), '<input name="amount" type="number" min="1" step="1" inputmode="numeric" value="' + esc(f.amount) + '"><em>€</em>', 'pct') + fld(t('fn_what'), '<input name="what" value="' + esc(f.what) + '">') + '</div>' +
+      '<div class="fn-drv" id="fn-drv" aria-live="polite"></div>' +
+      '<label class="check"><input type="checkbox" name="paid"' + (f.paid ? ' checked' : '') + '> ' + esc(t('fn_paid_l')) + '</label><label class="check"><input type="checkbox" name="back"' + (f.back ? ' checked' : '') + '> ' + esc(t('fn_back_l')) + '</label><p class="warn" id="fn-w"></p>' +
+      '<div class="sh-foot"><button class="btn btn-sun" type="submit">' + esc(t('save')) + '</button><button class="btn btn-line" type="button" data-x>' + esc(t('close')) + '</button>' + (id ? '<button class="link-btn danger" type="button" id="fn-del">' + esc(t('delete')) + '</button>' : '') + '</div></form>';
+    openSheet(html, function (inn) {
+      var fm = $('#fn-form', inn), box = $('#fn-drv', inn);
+      var drv = function () {
+        var tmp = { car: fm.car.value, at: fm.at.value, what: fm.what.value.trim() || '…', amount: Math.round(+fm.amount.value || 0) }, b = fineDriver(tmp);
+        if (!b) { box.innerHTML = '<p class="muted small">' + esc(t('fn_nodrv')) + '</p>'; return; }
+        var c = cust(b.customer), m = fineMsg(tmp, b);
+        box.innerHTML = '<h3>' + esc(t('fn_driver')) + '</h3><p><b>' + esc(c.name) + '</b> <span class="code">#' + c.no + '</span>' + (c.phone ? ', ' + esc(c.phone) : '') + '<br><span class="muted small">' + esc(t('fn_by_b', { code: b.code, d: fdt(b.pd) + ' – ' + fdt(b.rd) })) + '</span></p>' +
+          '<details><summary>' + esc(t('rem_msg', { lang: m.lang.toUpperCase() })) + '</summary><p class="rem-msg">' + esc(m.text) + '</p></details>' +
+          (c.phone ? '<a class="btn btn-sea" target="_blank" rel="noopener" href="' + esc(waHref(c.phone, m.text)) + '">' + icon('wa') + esc(t('fn_wa', { lang: m.lang.toUpperCase() })) + '</a>' : '');
+      };
+      drv();
+      ['car', 'at', 'what', 'amount'].forEach(function (n) { fm[n].addEventListener('change', drv); });
+      $$('[data-x]', inn).forEach(function (x) { x.addEventListener('click', closeSheet); });
+      var del = $('#fn-del', inn);
+      if (del) del.addEventListener('click', function () {
+        if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = t('del_sure'); return; }
+        S.fines = S.fines.filter(function (x) { return x.id !== id; }); save(); closeSheet(); toast(t('saved')); render();
+      });
+      fm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var a = Math.round(+fm.amount.value || 0);
+        if (a <= 0 || !fm.what.value.trim()) { $('#fn-w', inn).textContent = t('fn_need'); return; }
+        Object.assign(f, { car: fm.car.value, at: fm.at.value || f.at, due: fm.due.value || f.due, amount: a, what: fm.what.value.trim(), paid: fm.paid.checked, back: fm.back.checked });
+        if (!id) { f.id = 'f' + Date.now(); S.fines.push(f); }
+        var td = R.iso(new Date());
+        S.costs = S.costs.filter(function (k) { return k.fine !== f.id; });
+        S.income = (S.income || []).filter(function (k) { return k.fine !== f.id; });
+        if (f.paid) S.costs.push({ id: 'kf' + f.id, car: f.car, date: f.paidOn || (f.paidOn = td), cat: 'fine', amount: a, note: f.what, fine: f.id });
+        if (f.back) S.income.push({ id: 'if' + f.id, car: f.car, date: f.backOn || (f.backOn = td), cat: 'fine', amount: a, note: f.what, fine: f.id });
+        save(); closeSheet(); toast(t('saved')); render();
+      });
+    });
+  }
+  function ddmm(x) { var q = String(x || '').split('-'); return q.length === 2 ? q[1] + '.' + q[0] : ''; }
+  function tyreSet() {
+    var ty = tySet();
+    return '<section class="card"><h2>' + esc(t('ty_set_h')) + '</h2><div class="grid2">' + fld(t('ty_w_from'), '<input data-ty-set="w" value="' + ddmm(ty.w) + '" placeholder="15.11" inputmode="decimal">') + fld(t('ty_s_from'), '<input data-ty-set="s" value="' + ddmm(ty.s) + '" placeholder="01.04" inputmode="decimal">') +
+      fld(t('ty_before'), '<input data-ty-set="before" type="number" min="0" max="30" value="' + (ty.before || 0) + '">') + '</div><p class="warn" id="ty-w"></p><p class="muted small">' + esc(t('ty_note')) + '</p></section>';
+  }
+  function bindTyreSet(v) {
+    $$('[data-ty-set]', v).forEach(function (i) {
+      i.addEventListener('change', function () {
+        var ty = S.settings.tyres = tySet(), k = i.dataset.tySet, w = $('#ty-w', v);
+        if (k === 'before') ty.before = Math.max(0, Math.min(30, Math.round(+i.value || 0)));
+        else {
+          var m = /^(\d{1,2})[.\/-](\d{1,2})\.?$/.exec(i.value.trim());
+          if (!m || +m[2] < 1 || +m[2] > 12 || +m[1] < 1 || +m[1] > 31) { w.textContent = t('ty_bad'); return; }
+          ty[k] = pad(+m[2]) + '-' + pad(+m[1]); i.value = ddmm(ty[k]);
+        }
+        w.textContent = ''; save(); toast(t('saved'));
+      });
+    });
+  }
+
   function vDash(v) {
     var n = new Date(), y = n.getFullYear(), m = n.getMonth(), td = today(), tm = R.addDays(td, 1);
     var rev = S.bookings.filter(function (b) { return live(b) && inMonth(b.pd, y, m); }).reduce(function (a, b) { return a + b.total; }, 0);
@@ -327,12 +469,13 @@
       (nw.length ? '<section class="card"><h2>' + esc(t('new_list')) + '</h2><ul class="rows">' + nw.map(function (b) {
         return '<li><button type="button" class="row-main" data-b="' + b.id + '"><b>' + esc(cust(b.customer).name) + '</b><span>' + esc(carName(b.car)) + ', ' + esc(fdt(b.pd)) + ' – ' + esc(fdt(b.rd)) + '</span><span>' + M(b.total) + '</span></button><button type="button" class="btn btn-sea" data-ok="' + b.id + '">' + esc(t('confirm')) + '</button></li>';
       }).join('') + '</ul></section>' : '') +
-      remCard() + day(td, t('today')) + day(tm, t('tomorrow')) +
+      remCard() + mtCard() + day(td, t('today')) + day(tm, t('tomorrow')) +
       chCard() +
       '<p class="muted small">' + esc(t('install')) + '</p>';
     $$('[data-b]', v).forEach(function (b) { b.addEventListener('click', function () { editBooking(b.dataset.b); }); });
     $$('[data-ok]', v).forEach(function (b) { b.addEventListener('click', function () { var k = findB(b.dataset.ok); k.status = 'confirmed'; save(); toast(t('saved')); render(); }); });
     bindRem(v);
+    bindMt(v);
     bindChart($('.ch-card', v));
     bindCrm(v);
   }
@@ -487,9 +630,14 @@
         var l = Math.max(0, (a - calStart) / 864e5), r = Math.min(span, (z - calStart) / 864e5);
         return '<span class="bk blk" tabindex="0" data-blk="' + esc(x.id) + '" style="left:' + (l * colW).toFixed(1) + 'px;width:' + ((r - l) * colW - 2).toFixed(1) + 'px"><span>' + esc(x.note || t('block')) + '</span></span>';
       }).join('');
-      return '<div class="c-row"><div class="c-car"><b>' + esc(c.name) + '</b><small>' + esc(c.plate || t('c_' + c.cls)) + '</small></div><div class="c-track" data-car="' + c.id + '" style="width:' + (span * colW) + 'px">' + blocks + items + '</div></div>';
+      var used = {};
+      var mks = carEvents(c, calStart, end).map(function (x) {
+        var l = Math.floor((x.d - calStart) / 864e5), n = used[l] = (used[l] || 0) + 1;
+        return '<button type="button" class="c-mk mk-' + x.k + '" style="left:' + (l * colW + colW - 27 - (n - 1) * 19) + 'px" data-mk="' + x.k + '|' + c.id + '|' + R.iso(x.d) + (x.f ? '|' + x.f.id : '') + '" aria-label="' + esc(mtTitle(x) + ': ' + c.name + ', ' + fd(x.d)) + '">' + icon(MK_IC[x.k]) + '</button>';
+      }).join('');
+      return '<div class="c-row"><div class="c-car"><b>' + esc(c.name) + '</b><small>' + esc(c.plate || t('c_' + c.cls)) + '</small></div><div class="c-track" data-car="' + c.id + '" style="width:' + (span * colW) + 'px">' + blocks + items + mks + '</div></div>';
     }).join('');
-    var lg = STAT.slice(0, 4).map(function (s) { return '<span><i class="st-' + s + '"></i>' + esc(t('st_' + s)) + '</span>'; }).join('') + '<span><i class="blk"></i>' + esc(t('block')) + '</span>';
+    var lg = STAT.slice(0, 4).map(function (s) { return '<span><i class="st-' + s + '"></i>' + esc(t('st_' + s)) + '</span>'; }).join('') + '<span><i class="blk"></i>' + esc(t('block')) + '</span>' + [['svc', 'lg_svc'], ['reg', 'lg_reg'], ['tw', 'lg_ty'], ['fine', 'lg_fine']].map(function (x) { return '<span><b class="lg-mk mk-' + x[0] + '">' + icon(MK_IC[x[0]]) + '</b>' + esc(t(x[1])) + '</span>'; }).join('');
     v.innerHTML = head(t('nav_cal'), '<button class="btn btn-line" type="button" id="c-prev" aria-label="' + esc(t('prev')) + '">' + icon('back') + '</button><button class="btn btn-line" type="button" id="c-today">' + esc(t('today')) + '</button><button class="btn btn-line" type="button" id="c-next" aria-label="' + esc(t('next')) + '">' + icon('fwd') + '</button><button class="btn btn-sun" type="button" id="c-new">' + icon('plus') + esc(t('new_booking')) + '</button>') +
       '<p class="muted">' + esc((fd(calStart, { day: 'numeric', month: 'long' }) + ' – ' + fd(R.addDays(end, -1), { day: 'numeric', month: 'long', year: 'numeric' })).replace(/\.$/, '')) + '. ' + esc(t('cal_hint')) + '</p>' +
       '<div class="cal" style="--cw:' + colW + 'px"><div class="c-row c-hdr"><div class="c-car"></div><div class="c-days">' + hdr + '</div></div>' + rows + '</div><p class="legend">' + lg + '</p>';
@@ -498,6 +646,7 @@
     $('#c-today').addEventListener('click', function () { calStart = R.addDays(today(), -2); render(); });
     $('#c-new').addEventListener('click', function () { editBooking(null); });
     $$('.bk[data-b]', v).forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); calTip().hidden = true; editBooking(b.dataset.b); }); });
+    $$('.c-mk', v).forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); calTip().hidden = true; var q = b.dataset.mk.split('|'); if (q[0] === 'fine') editFine(q[3]); else editCar(q[1], 'mt'); }); });
     bindCalTip(v);
     $$('.c-track', v).forEach(function (tr) {
       tr.addEventListener('click', function (e) {
@@ -520,6 +669,12 @@
   }
   function calTipHtml(el) {
     var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+    if (el.dataset.mk) {
+      var q = el.dataset.mk.split('|'), car = R.carById(S, q[1]), fn = q[3] ? (S.fines || []).filter(function (k) { return k.id === q[3]; })[0] : null, x = { k: q[0], d: R.parse(q[2]), c: car, f: fn };
+      if (!car) return '';
+      return '<div class="ct-top"><span class="pill ct-mk mk-' + x.k + '">' + esc(mtTitle(x)) + '</span></div><b class="ct-name">' + esc(car.name) + '</b>' + (car.plate ? '<span class="ct-sub">' + esc(car.plate) + '</span>' : '') + (fn ? '<span class="ct-sub">' + esc(fn.what) + '</span>' : '') +
+        '<p class="ct-when">' + esc(cap(mtWhen(x.d))) + '</p><dl><dt>' + esc(t('date')) + '</dt><dd>' + esc(fd(x.d, { day: 'numeric', month: 'long', year: 'numeric' })) + '</dd></dl>';
+    }
     if (el.dataset.blk) {
       var x = (S.blocks || []).filter(function (k) { return k.id === el.dataset.blk; })[0]; if (!x) return '';
       return '<div class="ct-top"><span class="pill ct-blk">' + esc(t('block')) + '</span></div><b class="ct-name">' + esc(carName(x.car)) + '</b>' + (x.note && x.note !== t('block') ? '<span class="ct-sub">' + esc(x.note) + '</span>' : '') + '<p class="ct-when">' + esc(t('tip_free')) + '</p>' +
@@ -540,14 +695,14 @@
     hide();
     var place = function (el, px) {
       var h = calTipHtml(el); if (!h) return;
-      tip.innerHTML = h; tip.hidden = false; tip.dataset.k = el.dataset.b || el.dataset.blk;
+      tip.innerHTML = h; tip.hidden = false; tip.dataset.k = el.dataset.b || el.dataset.blk || el.dataset.mk;
       var r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
       var x = Math.min(Math.max(8, px != null ? px - 24 : r.left), innerWidth - tw - 8), y = r.bottom + 8;
       if (y + th > innerHeight - 8) y = r.top - th - 8;
       tip.style.left = x + 'px'; tip.style.top = Math.max(8, y) + 'px';
     };
-    $$('.bk', v).forEach(function (el) {
-      el.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && (tip.hidden || tip.dataset.k !== (el.dataset.b || el.dataset.blk))) place(el, e.clientX); });
+    $$('.bk, .c-mk', v).forEach(function (el) {
+      el.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && (tip.hidden || tip.dataset.k !== (el.dataset.b || el.dataset.blk || el.dataset.mk))) place(el, e.clientX); });
       el.addEventListener('pointerleave', hide);
       el.addEventListener('focus', function () { if (el.matches(':focus-visible')) place(el); });
       el.addEventListener('blur', hide);
@@ -739,12 +894,14 @@
           '<span class="ct-st">' + tagOf(sts[c.id]) + '</span>' +
           '<span class="ct-row"><span>' + M(c.prices[m]) + ' <small>' + esc(t('per_day')) + '</small></span>' +
           (R.monthlyOk(c) ? '<span class="tag mon">' + esc(t('mon_tag', { p: M(c.monthly.price) })) + '</span>' : '') + '</span></button>';
-      }).join('') + '</div>' : '<p class="muted">' + esc(t('cf_none')) + '</p>');
+      }).join('') + '</div>' : '<p class="muted">' + esc(t('cf_none')) + '</p>') + finesCard();
+    $('#fine-new', v).addEventListener('click', function () { editFine(null); });
+    $$('[data-fine]', v).forEach(function (b) { b.addEventListener('click', function () { editFine(b.dataset.fine); }); });
     $$('[data-cf]', v).forEach(function (b) { b.addEventListener('click', function () { carF = b.dataset.cf; render(); var nb = $('[data-cf="' + carF + '"]'); if (nb) nb.focus(); }); });
     $$('[data-c]', v).forEach(function (b) { b.addEventListener('click', function () { editCar(b.dataset.c); }); });
     $('#car-new').addEventListener('click', function () { editCar(null); });
   }
-  function editCar(id) {
+  function editCar(id, focus) {
     var c = id ? R.carById(S, id) : { id: '', name: '', cls: 'economy', body: 'hatch', seats: 5, doors: 5, bags: 2, gear: 'M', fuel: 'p', color: '#9AA3A8', year: new Date().getFullYear(), prices: [25, 25, 26, 30, 35, 45, 57, 60, 44, 32, 25, 28], active: true, photo: '', purchase: 15000, bought: R.iso(new Date()), incomeBefore: 0, costsBefore: 0, plate: '',
       spec: { engine: '', hp: 0, cons: 0, boot: 0, abg: 6, ac: 'a', isofix: true, abs: true }, monthly: { on: false, price: 0 } };
     var photo = c.photo || '', sp = c.spec || {}, mo = c.monthly || { on: false, price: 0 };
@@ -762,6 +919,8 @@
       fld(t('f_purchase'), '<input name="purchase" type="number" min="0" value="' + (c.purchase || 0) + '">') + fld(t('f_inc0'), '<input name="incomeBefore" type="number" min="0" value="' + (c.incomeBefore || 0) + '">') +
       fld(t('f_cost0'), '<input name="costsBefore" type="number" min="0" value="' + (c.costsBefore || 0) + '">') + '</div>' +
       '<label class="check"><input type="checkbox" name="active"' + (c.active !== false ? ' checked' : '') + '> ' + esc(t('f_active')) + '</label>' +
+      '<h3 id="car-mt">' + esc(t('mt_car_h')) + '</h3><div class="grid2">' + fld(t('f_svc_last'), '<input name="svcLast" type="date" value="' + esc(c.svcLast || '') + '">') + fld(t('f_svc_next'), '<input name="svcNext" type="date" value="' + esc(c.svcNext || '') + '">') +
+      fld(t('f_reg'), '<input name="regUntil" type="date" value="' + esc(c.regUntil || '') + '">') + fld(t('f_tyres'), '<select name="tyres">' + opts([['summer', t('ty_summer')], ['winter', t('ty_winter')], ['all', t('ty_all')]], c.tyres || 'summer') + '</select>') + '</div><p class="muted small">' + esc(t('mt_car_note')) + '</p>' +
       '<h3>' + esc(t('mon_h')) + '</h3><label class="check"><input type="checkbox" name="mon_on"' + (mo.on ? ' checked' : '') + '> ' + esc(t('mon_on')) + '</label>' +
       fld(t('mon_price'), '<input name="mon_price" type="number" min="0" step="10" inputmode="numeric" value="' + (mo.price || '') + '">') + '<p class="muted small" id="mon-hint"></p>' +
       '<h3>' + esc(t('spec_h')) + '</h3><div class="grid2">' + fld(t('sp_engine'), '<input name="engine" value="' + esc(sp.engine || '') + '" placeholder="1.5 dCi">') + fld(t('sp_hp'), '<input name="hp" type="number" min="0" max="900" value="' + (sp.hp || '') + '">') +
@@ -777,6 +936,7 @@
         $('#car-prev', inn).innerHTML = photo ? '<img src="' + esc(photo) + '" alt="" width="480" height="270">' : art(tmp);
       };
       prev();
+      if (focus === 'mt') { var mh0 = $('#car-mt', inn); if (mh0) { mh0.scrollIntoView({ block: 'start' }); f.svcLast.focus({ preventScroll: true }); } }
       ['body', 'color', 'name'].forEach(function (n) { f[n].addEventListener('input', prev); });
       var mh = function () { $('#mon-hint', inn).textContent = t('mon_hint', { p: M(c.prices[cm] * 30) }); };
       mh();
@@ -813,6 +973,9 @@
         var ns = { engine: f.engine.value.trim().slice(0, 30), hp: Math.max(0, Math.round(+f.hp.value || 0)), cons: Math.max(0, Math.round((+f.cons.value || 0) * 10) / 10), boot: Math.max(0, Math.round(+f.boot.value || 0)), abg: Math.max(0, Math.round(+f.abg.value || 0)), ac: ['a', 'm', 'n'].indexOf(f.ac.value) > -1 ? f.ac.value : 'm' };
         EQK.forEach(function (k) { ns[k] = f['eq_' + k].checked; });
         rec.spec = ns;
+        var nl = f.svcLast.value, nn = f.svcNext.value;
+        if (nl && nl !== (c.svcLast || '') && (!nn || nn <= nl)) { var dn = R.parse(nl); dn.setFullYear(dn.getFullYear() + 1); nn = R.iso(dn); }
+        Object.assign(rec, { svcLast: nl, svcNext: nn, regUntil: f.regUntil.value, tyres: f.tyres.value });
         if (!id) S.cars.push(rec);
         try { localStorage.setItem(R.KEY, JSON.stringify(S)); } catch (er) { rec.photo = c.photo || ''; S = R.load(); $('#ph-w', inn).textContent = t('photo_big'); return; }
         closeSheet(); toast(t('saved')); render();
@@ -1067,30 +1230,56 @@
       }).join('') + (oth ? '<tr class="gen"><td><b>' + esc(t('oth_inc')) + '</b><small>' + esc(t('oth_sub')) + '</small></td><td class="num" data-l="' + esc(t('income')) + ': ">' + M(oth) + '</td><td></td><td class="num">' + M(oth) + '</td><td></td></tr>' : '') + (gen ? '<tr class="gen"><td><b>' + esc(t('gen_cost')) + '</b><small>' + esc(t('gen_sub')) + (recM ? ', ' + esc(t('rec_in', { s: M(recM) })) : '') + '</small></td><td></td><td class="num" data-l="' + esc(t('costs')) + ': ">' + M(gen) + '</td><td class="num due">' + M(-gen) + '</td><td></td></tr>' : '') + '</tbody><tfoot><tr><th>' + esc(t('total')) + '</th><th class="num">' + M(tot.inc) + '</th><th class="num">' + M(tot.cost) + '</th><th class="num">' + M(tot.inc - tot.cost) + '</th><th></th></tr></tfoot></table></div></section>' +
       recCard() +
       '<div class="cards2">' + chCard() +
-      '<section class="card"><h2>' + esc(t('recent_ops')) + '</h2><ul class="mini-list">' + recent.map(function (x) { var k = x.k; return '<li><span class="ml-row"><b>' + esc(fd(R.parse(k.date))) + '</b><span>' + esc(k.car ? carName(k.car) : (x.inc ? t('oth_inc') : t('gen_cost'))) + '<small>' + esc(x.inc ? t('ic_' + k.cat) : t('cat_' + k.cat)) + (k.note && k.note !== t('cat_' + k.cat) ? ', ' + esc(k.note) : '') + '</small></span><b class="' + (x.inc ? 'pos' : 'neg') + '">' + (x.inc ? '+' : '−') + M(k.amount) + '</b></span></li>'; }).join('') + '</ul></section></div>';
+      '<section class="card"><h2>' + esc(t('recent_ops')) + '</h2><ul class="mini-list">' + recent.map(function (x) { var k = x.k; return '<li><span class="ml-row"><b>' + esc(fd(R.parse(k.date))) + '</b><span>' + esc(k.car ? carName(k.car) : (x.inc ? t('oth_inc') : t('gen_cost'))) + '<small>' + esc(x.inc ? t('ic_' + k.cat) : t('cat_' + k.cat)) + (k.note && k.note !== t('cat_' + k.cat) ? ', ' + esc(k.note) : '') + '</small></span>' + (k.photo ? '<button type="button" class="icon-btn ph-btn" data-ph="' + esc(k.id) + '" aria-label="' + esc(t('cost_photo_v')) + '">' + icon('camera') + '</button>' : '') + '<b class="' + (x.inc ? 'pos' : 'neg') + '">' + (x.inc ? '+' : '−') + M(k.amount) + '</b></span></li>'; }).join('') + '</ul></section></div>';
     $$('.chip[data-p]', v).forEach(function (c) { c.addEventListener('click', function () { fPer = c.dataset.p; render(); var nb = $('.chip[data-p="' + fPer + '"]'); if (nb) nb.focus(); }); });
     var fdA = $('#f-from', v), fdB = $('#f-to', v);
     if (fdA) { fdA.addEventListener('change', function () { fFrom = fdA.value; render(); $('#f-from').focus(); }); fdB.addEventListener('change', function () { fTo = fdB.value; render(); $('#f-to').focus(); }); }
     $('#cost-new').addEventListener('click', addCost);
     $('#inc-new').addEventListener('click', addIncome);
+    $$('[data-ph]', v).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = S.costs.filter(function (x) { return x.id === b.dataset.ph; })[0]; if (!k) return;
+        openSheet('<div class="sh-head"><h2 id="sheet-h">' + esc(t('cost_photo')) + ', ' + esc(fd(R.parse(k.date))) + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + icon('x') + '</button></div><div class="sh-body"><img class="ph-full" src="' + k.photo + '" alt="' + esc(t('cost_photo') + ', ' + (k.car ? carName(k.car) : t('gen_cost')) + ', ' + M(k.amount)) + '"><p class="muted">' + esc((k.car ? carName(k.car) : t('gen_cost')) + ', ' + t('cat_' + k.cat) + (k.note ? ', ' + k.note : '') + ', ' + M(k.amount)) + '</p></div>', function (inn) { $$('[data-x]', inn).forEach(function (x) { x.addEventListener('click', closeSheet); }); });
+      });
+    });
     bindRec(v);
     bindChart($('.ch-card', v));
   }
   function addCost() {
-    var cats = ['fuel', 'service', 'tyres', 'insurance', 'wash', 'repair', 'salary', 'rent', 'ads', 'fees', 'acct', 'other'];
+    var cats = ['fuel', 'service', 'tyres', 'insurance', 'wash', 'repair', 'fine', 'salary', 'rent', 'ads', 'fees', 'acct', 'leasing', 'other'], photo = '';
     var html = '<div class="sh-head"><h2 id="sheet-h">' + esc(t('add_cost')) + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + icon('x') + '</button></div>' +
       '<form class="sh-body" id="co-form" novalidate><div class="grid2">' + fld(t('f_car'), '<select name="car">' + opts([['', t('gen_cost')]].concat(S.cars.map(function (x) { return [x.id, x.name]; })), S.cars[0].id) + '</select>', 'span2') +
       fld(t('cost_cat'), '<select name="cat">' + opts(cats.map(function (k) { return [k, t('cat_' + k)]; }), 'service') + '</select>') + fld(t('date'), '<input name="date" type="date" value="' + R.iso(new Date()) + '">') +
-      fld(t('amount'), '<input name="amount" type="number" min="1" step="1" required>') + fld(t('f_note'), '<input name="note">') + '</div><p class="warn" id="co-w"></p>' +
+      fld(t('amount'), '<input name="amount" type="number" min="1" step="1" inputmode="numeric" required><em>€</em>', 'pct') + fld(t('f_note'), '<input name="note">') + '</div>' +
+      '<div class="photo-row"><label class="btn btn-line">' + icon('camera') + esc(t('cost_photo')) + '<input type="file" accept="image/*" capture="environment" id="co-ph" class="sr"></label><span class="co-prev" id="co-prev"></span></div><p class="warn" id="co-w"></p>' +
       '<div class="sh-foot"><button class="btn btn-sun" type="submit">' + esc(t('save')) + '</button><button class="btn btn-line" type="button" data-x>' + esc(t('close')) + '</button></div></form>';
     openSheet(html, function (inn) {
       var f = $('#co-form', inn);
       $$('[data-x]', inn).forEach(function (x) { x.addEventListener('click', closeSheet); });
+      $('#co-ph', inn).addEventListener('change', function () {
+        var file = this.files && this.files[0]; if (!file) return;
+        var img = new Image(), rd = new FileReader();
+        rd.onload = function () {
+          img.onload = function () {
+            var w = Math.min(900, img.width), h = Math.round(img.height * w / img.width), cv = document.createElement('canvas');
+            cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0, w, h);
+            var data = cv.toDataURL('image/jpeg', 0.7);
+            if (data.length > 400000) { $('#co-w', inn).textContent = t('photo_big'); return; }
+            photo = data; $('#co-w', inn).textContent = '';
+            $('#co-prev', inn).innerHTML = '<img src="' + data + '" alt="' + esc(t('cost_photo')) + '" width="64" height="' + Math.round(64 * h / w) + '">';
+          };
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(file);
+      });
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         var a = Math.round(+f.amount.value || 0); if (a <= 0) { f.amount.focus(); return; }
-        S.costs.push({ id: 'k' + Date.now(), car: f.car.value, date: f.date.value, cat: f.cat.value, amount: a, note: f.note.value.trim() });
-        save(); closeSheet(); toast(t('saved')); render();
+        var rec = { id: 'k' + Date.now(), car: f.car.value, date: f.date.value, cat: f.cat.value, amount: a, note: f.note.value.trim() };
+        if (photo) rec.photo = photo;
+        S.costs.push(rec);
+        try { localStorage.setItem(R.KEY, JSON.stringify(S)); } catch (er) { S.costs.pop(); $('#co-w', inn).textContent = t('photo_big'); return; }
+        closeSheet(); toast(t('saved')); render();
       });
     });
   }
@@ -1165,7 +1354,7 @@
     var inp = function (key, label, type) { return fld(label, '<input data-k="' + key + '" type="' + (type || 'text') + '" value="' + esc(st[key]) + '">'); };
     v.innerHTML = head(t('nav_set')) + '<div class="cards2"><section class="card"><h2>' + esc(t('set_company')) + '</h2><div class="grid2">' + inp('company', t('f_company')) + inp('phone', t('f_cphone'), 'tel') + inp('wa', t('f_wa'), 'tel') + inp('email', t('f_cemail'), 'email') + inp('hours', t('f_hours')) + '</div></section>' +
       '<section class="card"><h2>' + esc(t('set_rules')) + '</h2><div class="grid2">' + inp('prepay', t('f_prepay'), 'number') + inp('minDays', t('f_min'), 'number') + inp('freeCancelHours', t('f_cancel'), 'number') + inp('age', t('f_age'), 'number') + inp('licenceYears', t('f_lic'), 'number') + inp('regN', t('f_regn'), 'number') + '</div></section>' +
-      remSet() + '<section class="card"><h2>' + esc(t('set_data')) + '</h2><p class="muted">' + esc(t('demo_note')) + '</p><button class="btn btn-line" type="button" id="reset">' + esc(t('reset')) + '</button></section></div>';
+      tyreSet() + remSet() + '<section class="card"><h2>' + esc(t('set_data')) + '</h2><p class="muted">' + esc(t('demo_note')) + '</p><button class="btn btn-line" type="button" id="reset">' + esc(t('reset')) + '</button></section></div>';
     $$('input[data-k]', v).forEach(function (i) {
       i.addEventListener('change', function () {
         var k = i.dataset.k; S.settings[k] = i.type === 'number' ? Math.max(0, Math.round(+i.value || 0)) : i.value.trim();
@@ -1174,6 +1363,7 @@
       });
     });
     bindRemSet(v);
+    bindTyreSet(v);
     var rb = $('#reset');
     rb.addEventListener('click', function () {
       if (!rb.dataset.sure) { rb.dataset.sure = '1'; rb.textContent = t('reset_confirm'); return; }

@@ -203,6 +203,27 @@
       ch = true;
     }
     if (s.settings.regN == null) { s.settings.regN = 3; ch = true; }
+    if (!s.settings.tyres) { s.settings.tyres = { w: '11-15', s: '04-01', before: 7 }; ch = true; }
+    s.cars.forEach(function (c, i) {
+      if (c.svcNext !== undefined) return;
+      var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+      var due = i % 7 === 2 ? 4 + i % 9 : (i % 11 === 5 ? -3 : 30 + (i * 37) % 300);
+      c.svcNext = iso(addDays(t0, due)); c.svcLast = iso(addDays(t0, due - 365));
+      c.regUntil = iso(addDays(t0, i % 9 === 4 ? 12 + i % 10 : 40 + (i * 53) % 320));
+      c.tyres = i % 10 === 3 ? 'all' : (i % 6 === 1 ? 'summer' : 'winter');
+      ch = true;
+    });
+    if (!s.fines) {
+      s.fines = [];
+      var td0 = new Date(); td0.setHours(0, 0, 0, 0);
+      var past = s.bookings.filter(function (b) { return b.status === 'returned' && parse(b.rd) > addDays(td0, -40); }).slice(0, 3);
+      [['Prekoračenje brzine 20 km/h, Budva', 60, 6, false], ['Nepropisno parkiranje, Kotor', 30, -2, false], ['Prekoračenje brzine 10 km/h, Podgorica', 40, 10, true]].forEach(function (x, i) {
+        var b = past[i]; if (!b) return;
+        var a = parse(b.pd), z = parse(b.rd), at = new Date(a.getTime() + (z - a) / 2); at.setMinutes(0);
+        s.fines.push({ id: 'f' + i, car: b.car, at: isoDT(at), amount: x[1], what: x[0], due: iso(addDays(td0, x[2])), paid: x[3], back: false });
+      });
+      ch = true;
+    }
     var td = new Date(); td.setHours(0, 0, 0, 0);
     if (!s.income) {
       s.income = [[-75, 'damage', 180, 'Ogrebotina na braniku, naplaćeno od klijenta'], [-48, 'transfer', 40, 'Transfer aerodrom Tivat'], [-20, 'transfer', 35, 'Transfer Budva'], [-9, 'other', 60, 'Pranje i dostava van radnog vremena']]

@@ -485,3 +485,30 @@ body{font-size:16px;min-height:100vh}
 .mini-list button.off{opacity:.55}
 .mini-list b.pos{color:var(--ok)}
 .tag small,.tbl td .tag small{display:inline;margin-left:5px;font-size:.85em;font-weight:400;color:inherit}
+.mk-svc{--mk:#C88E2C}.mk-reg{--mk:#6B4FB8}.mk-tw{--mk:#2F7FB8}.mk-ts{--mk:#D2862A}.mk-fine{--mk:#C24B3A}
+.c-mk{position:absolute;top:-8px;z-index:3;width:26px;height:26px;min-height:0;padding:0;border:0;border-radius:50%;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}
+.c-mk::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--mk);border:2px solid var(--surface)}
+.c-mk svg{position:relative;width:11px;height:11px;stroke-width:2.4}
+.c-mk:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.legend .lg-mk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--mk);color:#fff;margin-right:6px;vertical-align:-4px}
+.legend .lg-mk svg{width:11px;height:11px;stroke-width:2.2}
+.pill.ct-mk{background:var(--mk);color:#fff}
+.mt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.mt-list li{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:10px 2px}
+.mt-list li+li{border-top:1px solid var(--line)}
+.mt-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--mk);color:#fff}
+.mt-ic svg{width:18px;height:18px}
+.mt-t{flex:1;min-width:180px;display:flex;flex-direction:column;line-height:1.35}
+.mt-t small{color:var(--ink-2);font-size:.86rem}
+.mt-list .btn-s{min-height:40px}
+.fn-drv{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;background:var(--surface-2)}
+.fn-drv h3{margin:0}
+.fn-drv p{margin:0;line-height:1.5}
+.fn-drv .btn{justify-self:start}
+.co-prev img{display:block;border-radius:8px;border:1px solid var(--line);height:auto}
+.ph-btn{width:36px;height:36px;min-height:0;flex:none}
+.ph-btn svg{width:18px;height:18px}
+.ph-full{display:block;max-width:100%;max-height:calc(100vh - 160px);width:auto;height:auto;margin:0 auto;border-radius:12px}
+.mt-acts{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+.mt-list:not(.all) li:nth-child(n+6){display:none}
+.mt-more{margin-top:8px}
