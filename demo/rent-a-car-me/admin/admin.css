@@ -370,3 +370,62 @@ body{font-size:16px;min-height:100vh}
 #l-list .more-btn{margin:14px auto 18px}
 .sh-body h3{font-size:1rem;margin-top:10px}
 @media (max-width:639px){.tier-ex li{gap:0 12px}}
+
+:root{--c0:#008A9E;--c1:#D99A22;--c2:#6B4FB8;--c3:#C24B3A}
+:root[data-theme=night]{--c0:#2EAFB9;--c1:#C88E2C;--c2:#9479E6;--c3:#E56F57}
+.cs0{background:var(--c0)}.cs1{background:var(--c1)}.cs2{background:var(--c2)}.cs3{background:var(--c3)}
+.legend i.cs0{background:var(--c0)}.legend i.cs1{background:var(--c1)}.legend i.cs2{background:var(--c2)}.legend i.cs3{background:var(--c3)}
+.ch-f{margin:6px 0 4px}
+.ch-f .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.ch-body{position:relative}
+.ch-plot{position:relative;margin-top:26px}
+.ch-plot.gut,.ch-x.gut{padding-left:58px}
+.ch-grid{position:absolute;inset:0}
+.ch-plot.gut .ch-grid{left:58px}
+.ch-tk{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--line)}
+.ch-tk.z{border-top-color:color-mix(in srgb,var(--ink-2) 55%,transparent)}
+.ch-tk em{position:absolute;right:calc(100% + 8px);top:-.62em;font-style:normal;font-size:.75rem;line-height:1.2;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ch-cols{position:relative;display:flex;height:100%}
+.ch-col{flex:1;min-width:0;height:100%;border-radius:8px;outline-offset:2px;transition:background-color .15s}
+.ch-col:hover,.ch-col.on,.ch-col:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ch-bars{display:flex;justify-content:center;gap:2px;height:100%;padding:0 4px}
+.ch-slot{position:relative;flex:0 1 24px;height:100%}
+.ch-slot i{position:absolute;left:0;right:0;border-radius:4px 4px 0 0}
+.ch-slot i.neg{border-radius:0 0 4px 4px}
+.ch-v{position:absolute;left:50%;transform:translateX(-50%);font-size:.8rem;font-weight:600;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ch-x{display:flex;margin-top:8px}
+.ch-x span{flex:1;min-width:0;text-align:center;font-size:.82rem;color:var(--ink-2)}
+.ch-sub{margin:20px 0 -14px;font-size:.84rem;color:var(--ink-2)}
+.ch-lg{margin-top:14px}
+.ch-note{margin-top:10px}
+.ch-tip{position:absolute;z-index:5;min-width:180px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font-size:.85rem;pointer-events:none}
+.ch-tip>b{display:block;margin-bottom:6px}
+.ch-tip p{display:flex;align-items:center;gap:8px;margin:3px 0}
+.ch-tip p i{width:12px;height:3px;border-radius:2px;flex:none}
+.ch-tip strong{font-variant-numeric:tabular-nums}
+.ch-tip strong.due{color:var(--danger)}
+.ch-tip span{color:var(--ink-2)}
+.ch-tbl{margin-top:4px}
+.ch-tbl summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--sea);font-weight:600}
+.ch-tbl .tbl td:first-child{white-space:nowrap}
+@media (max-width:600px){
+  .ch-plot.gut,.ch-x.gut{padding-left:46px}
+  .ch-plot.gut .ch-grid{left:46px}
+  .ch-tk em{font-size:.68rem;right:calc(100% + 5px)}
+  .ch-v{font-size:.64rem}
+  .ch-bars{padding:0 2px}
+  .ch-x span{font-size:.74rem}
+}
+.cal-tip{position:fixed;z-index:60;width:min(300px,calc(100vw - 16px));padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font-size:.88rem;line-height:1.4;pointer-events:none}
+.ct-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ct-top small{margin-left:auto;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ct-name{display:block;font-size:1rem}
+.ct-sub{display:block;color:var(--ink-2);font-size:.85rem}
+.ct-when{margin:8px 0 0;font-weight:600}
+.cal-tip dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.cal-tip dt{color:var(--ink-2)}
+.cal-tip dd{margin:0}
+.cal-tip dd small{display:block;color:var(--ink-2)}
+.cal-tip .due{color:var(--danger);font-weight:600}
+.pill.ct-blk{background:var(--surface-2);color:var(--ink);border-color:var(--ink-2)}
+.bk.blk:focus-visible{outline:2px solid var(--focus);outline-offset:2px}

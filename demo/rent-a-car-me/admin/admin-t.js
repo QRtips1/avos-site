@@ -207,3 +207,21 @@ Object.assign(window.AT.ru, {
   ai_kb_h: 'Вопросы и ответы', ai_kb_note: 'Пишите на любом языке: ассистент ответит на языке гостя.', ai_q: 'Вопрос', ai_a: 'Ответ', ai_add: 'Добавить вопрос',
   ai_loc_h: 'Что ассистент знает о местах выдачи', ai_ab_h: 'Выезд за границу', ai_ab_note: 'Отмеченные страны разрешены с зелёной картой ({p} за аренду). Про остальные ассистент скажет, что выезд невозможен.'
 });
+Object.assign(window.AT.me, {
+  ch_h: 'Finansije po mjesecima', ch_show: 'Šta prikazati', ch_all: 'Sve zajedno', ch_bk: 'Rezervacije', ch_bk_n: 'Broj rezervacija', ch_table: 'Prikaži brojeve', ch_month: 'Mjesec',
+  ch_tot: 'Za 6 mjeseci: prihod {inc}, troškovi {cost}, zarada {prof}, broj rezervacija {n}. Prihod se računa po datumu preuzimanja auta, {m} još traje.',
+  gen_cost: 'Opšti troškovi', gen_sub: 'plate, zakup, oglasi, provizija banke', cat_salary: 'Plate', cat_rent: 'Zakup', cat_ads: 'Oglasi', cat_fees: 'Provizija banke', cat_acct: 'Knjigovodstvo',
+  tip_pick0: 'Preuzima auto danas', tip_pick1: 'Preuzima auto sutra', tip_pickn: 'Preuzima auto za {d}', tip_late: 'Kasni s vraćanjem', tip_paid: 'Plaćeno', tip_left: 'ostaje {s}', tip_free: 'Auto nije dostupno za najam', tip_dates: 'Datumi'
+});
+Object.assign(window.AT.en, {
+  ch_h: 'Money by month', ch_show: 'Show', ch_all: 'All together', ch_bk: 'Bookings', ch_bk_n: 'Number of bookings', ch_table: 'Show the numbers', ch_month: 'Month',
+  ch_tot: 'Last 6 months: income {inc}, costs {cost}, profit {prof}, {n} bookings. Income counts by pick-up date, and {m} is not over yet.',
+  gen_cost: 'General costs', gen_sub: 'salaries, rent, ads, card fees', cat_salary: 'Salaries', cat_rent: 'Rent', cat_ads: 'Advertising', cat_fees: 'Card fees', cat_acct: 'Accounting',
+  tip_pick0: 'Picks up the car today', tip_pick1: 'Picks up the car tomorrow', tip_pickn: 'Picks up the car in {d}', tip_late: 'Return is overdue', tip_paid: 'Paid', tip_left: '{s} left to pay', tip_free: 'The car cannot be rented', tip_dates: 'Dates'
+});
+Object.assign(window.AT.ru, {
+  ch_h: 'Финансы по месяцам', ch_show: 'Что показать', ch_all: 'Все вместе', ch_bk: 'Бронирования', ch_bk_n: 'Количество бронирований', ch_table: 'Показать цифры', ch_month: 'Месяц',
+  ch_tot: 'За 6 месяцев: доход {inc}, расходы {cost}, прибыль {prof}, бронирований {n}. Доход считается по дате выдачи машины, {m} ещё не закончился.',
+  gen_cost: 'Общие расходы', gen_sub: 'зарплаты, аренда, реклама, комиссия банка', cat_salary: 'Зарплаты', cat_rent: 'Аренда помещения', cat_ads: 'Реклама', cat_fees: 'Комиссия банка', cat_acct: 'Бухгалтерия',
+  tip_pick0: 'Забирает машину сегодня', tip_pick1: 'Забирает машину завтра', tip_pickn: 'Забирает машину через {d}', tip_late: 'Просрочен возврат', tip_paid: 'Оплачено', tip_left: 'осталось {s}', tip_free: 'Машину нельзя сдать', tip_dates: 'Даты'
+});
