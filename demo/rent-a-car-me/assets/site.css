@@ -343,3 +343,5 @@ main section{padding:64px 0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+.fab{transition:opacity .2s,transform .2s}
+.fab.away{opacity:0;transform:scale(.8);pointer-events:none;visibility:hidden}

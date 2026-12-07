@@ -55,7 +55,13 @@
     var y = window.scrollY;
     if (B.classList.contains('home')) top.classList.toggle('fixed', y > 30);
     else top.classList.toggle('scrolled', y > 4);
+    if (fab && sw) {
+      var a = fab.getBoundingClientRect(), b = sw.getBoundingClientRect();
+      fab.classList.toggle('away', a.top < b.bottom && a.bottom > b.top && a.left < b.right);
+    }
   }
+  var fab = $('.fab'), sw = $('.search-wrap');
+  window.addEventListener('resize', onScroll);
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   var st = S.settings;
