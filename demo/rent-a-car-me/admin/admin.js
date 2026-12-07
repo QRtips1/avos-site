@@ -25,8 +25,15 @@
   var STAT = ['new', 'confirmed', 'out', 'returned', 'cancelled'];
   var art = function (c) { return R.carArt(c, ' ').replace('role="img" aria-label=" "', 'aria-hidden="true"'); };
   var pill = function (s) { return '<span class="pill st-' + s + '">' + esc(t('st_' + s)) + '</span>'; };
-  var VIEWS = ['dash', 'cal', 'book', 'cars', 'prices', 'cust', 'fin', 'set'];
-  var NAVI = { dash: 'grid', cal: 'cal', book: 'list', cars: 'car', prices: 'tag', cust: 'users', fin: 'chart', set: 'cog' };
+  var VIEWS = ['dash', 'cal', 'book', 'cars', 'mon', 'prices', 'cust', 'loy', 'ai', 'fin', 'set'];
+  var NAVI = { dash: 'grid', cal: 'cal', book: 'list', cars: 'car', mon: 'repeat', prices: 'tag', cust: 'users', loy: 'gift', ai: 'chat', fin: 'chart', set: 'cog' };
+  var PL = L === 'en' ? 'en' : 'ru';
+  var forms = function (n, f) { return R.plural(n, f, PL); };
+  var monTxt = function (n) { return n + ' ' + forms(n, D.mon_forms); };
+  var dayDiff = function (s) { var d = R.parse(s); if (!d) return null; d = new Date(d); d.setHours(0, 0, 0, 0); return Math.round((d - today()) / 864e5); };
+  var lvName = function (i) { return t('lv_' + (R.LEVELS[i] || 'start')); };
+  var waHref = function (phone, text) { return 'https://wa.me/' + String(phone || '').replace(/\D/g, '') + (text ? '?text=' + encodeURIComponent(text) : ''); };
+  var EQK = ['cp', 'aa', 'nav', 'cam', 'pdc', 'cc', 'awd', 'isofix', 'abs'];
   var view = (location.hash || '#dash').slice(1);
   if (VIEWS.indexOf(view) < 0) view = 'dash';
 
@@ -80,7 +87,7 @@
     S = R.load();
     $$('.side-nav a').forEach(function (a) { if (a.dataset.v === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var v = $('#view');
-    ({ dash: vDash, cal: vCal, book: vBook, cars: vCars, prices: vPrices, cust: vCust, fin: vFin, set: vSet })[view](v);
+    ({ dash: vDash, cal: vCal, book: vBook, cars: vCars, mon: vMon, prices: vPrices, cust: vCust, loy: vLoy, ai: vAi, fin: vFin, set: vSet })[view](v);
     v.focus && v.setAttribute('tabindex', '-1');
   }
 
@@ -116,11 +123,50 @@
       (nw.length ? '<section class="card"><h2>' + esc(t('new_list')) + '</h2><ul class="rows">' + nw.map(function (b) {
         return '<li><button type="button" class="row-main" data-b="' + b.id + '"><b>' + esc(cust(b.customer).name) + '</b><span>' + esc(carName(b.car)) + ', ' + esc(fdt(b.pd)) + ' – ' + esc(fdt(b.rd)) + '</span><span>' + M(b.total) + '</span></button><button type="button" class="btn btn-sea" data-ok="' + b.id + '">' + esc(t('confirm')) + '</button></li>';
       }).join('') + '</ul></section>' : '') +
-      day(td, t('today')) + day(tm, t('tomorrow')) +
+      remCard() + day(td, t('today')) + day(tm, t('tomorrow')) +
       '<section class="card"><h2>' + esc(t('rev6')) + '</h2>' + bars(months.map(function (x) { return monthName(x[1], 'short'); }), [revs]) + '</section>' +
       '<p class="muted small">' + esc(t('install')) + '</p>';
     $$('[data-b]', v).forEach(function (b) { b.addEventListener('click', function () { editBooking(b.dataset.b); }); });
     $$('[data-ok]', v).forEach(function (b) { b.addEventListener('click', function () { var k = findB(b.dataset.ok); k.status = 'confirmed'; save(); toast(t('saved')); render(); }); });
+    bindRem(v);
+  }
+
+  function remList() {
+    var r = S.settings.remind || { d: [], m: [] }, out = [];
+    S.bookings.forEach(function (b) {
+      if (b.status !== 'out' && b.status !== 'confirmed') return;
+      var n = dayDiff(b.rd), list = (b.months ? r.m : r.d) || [];
+      if (n != null && list.indexOf(n) > -1) out.push({ b: b, n: n });
+    });
+    return out.sort(function (a, b) { return a.b.rd < b.b.rd ? -1 : 1; });
+  }
+  function remMsg(b) {
+    var c = cust(b.customer), lg = R.custLang(c, b), tp = (S.settings.remind || {}).tpl || {}, tpl = tp[lg] || tp.en || '';
+    var d = R.parse(b.rd), car = R.carById(S, b.car), l = R.locById(S, b.rl);
+    var o = { name: (c.name || '').split(' ')[0], car: car ? car.name : b.car, date: R.fmtDate(d, lg, { weekday: 'long', day: 'numeric', month: 'long' }), time: pad(d.getHours()) + ':' + pad(d.getMinutes()), place: l ? (l.name[lg] || l.name.en) : '', company: S.settings.company || '' };
+    return { lang: lg, text: tpl.replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }) };
+  }
+  function whenTxt(n) { return n <= 0 ? t('rem_today') : (n === 1 ? t('rem_tom') : t('rem_in', { d: daysTxt(n) })); }
+  function remCard() {
+    var r = S.settings.remind || { d: [], m: [] }, list = remList();
+    var items = list.map(function (x) {
+      var b = x.b, c = cust(b.customer), m = remMsg(b), sent = (b.rem || {})[x.n];
+      return '<li class="rem"><div class="rem-top"><span><b>' + esc(c.name) + '</b><small>' + esc(carName(b.car)) + ', ' + esc(fdt(b.rd)) + ', ' + esc(locName(b.rl)) + '</small></span>' +
+        (b.months ? '<span class="tag mon">' + esc(t('mon_badge')) + '</span>' : '') + '<span class="tag busy">' + esc(whenTxt(x.n)) + '</span></div>' +
+        '<details><summary>' + esc(t('rem_msg', { lang: m.lang.toUpperCase() })) + '</summary><p class="rem-msg">' + esc(m.text) + '</p></details>' +
+        '<div class="rem-act">' + (c.phone ? '<a class="btn ' + (sent ? 'btn-line' : 'btn-sea') + '" target="_blank" rel="noopener" href="' + esc(waHref(c.phone, m.text)) + '" data-rem="' + b.id + '" data-n="' + x.n + '">' + icon('wa') + esc(t(sent ? 'rem_again' : 'rem_send')) + '</a>' : '<span class="muted small">' + esc(t('rem_nophone')) + '</span>') +
+        (sent ? '<span class="tag ok">' + esc(t('rem_sent', { d: fd(R.parse(sent)) })) + '</span>' : '') + '<button type="button" class="link-btn" data-b="' + b.id + '">' + esc(t('open_b')) + ' ' + esc(b.code) + '</button></div></li>';
+    }).join('');
+    return '<section class="card"><div class="card-h"><h2>' + icon('bell') + esc(t('rem_h')) + ' (' + list.length + ')</h2><a class="link-btn" href="#set">' + esc(t('rem_set')) + '</a></div>' +
+      '<p class="muted small">' + esc(t('rem_lead', { d: (r.d || []).join(', '), m: (r.m || []).join(', ') })) + '</p>' +
+      (list.length ? '<ul class="rem-list">' + items + '</ul>' : '<p class="muted">' + esc(t('rem_none')) + '</p>') + '</section>';
+  }
+  function markRem(id, n) {
+    var b = findB(id); if (!b) return;
+    b.rem = b.rem || {}; b.rem[n] = R.iso(new Date()); save();
+  }
+  function bindRem(v) {
+    $$('[data-rem]', v).forEach(function (a) { a.addEventListener('click', function () { markRem(a.dataset.rem, +a.dataset.n); setTimeout(render, 80); }); });
   }
 
   function bars(labels, series, legend) {
@@ -242,14 +288,17 @@
       (id ? '<div class="sh-actions">' + (b.status === 'new' ? '<button type="button" class="btn btn-sea" data-set="confirmed">' + esc(t('confirm')) + '</button>' : '') +
         (b.status === 'confirmed' || b.status === 'new' ? '<button type="button" class="btn btn-line" data-set="out">' + esc(t('act_out')) + '</button>' : '') +
         (b.status === 'out' ? '<button type="button" class="btn btn-line" data-set="returned">' + esc(t('act_ret')) + '</button>' : '') +
-        (c && c.phone ? '<a class="btn btn-line" target="_blank" rel="noopener" id="wa-link">' + icon('wa') + esc(t('wa_send')) + '</a>' : '') + '</div>' : '') +
+        (c && c.phone ? '<a class="btn btn-line" target="_blank" rel="noopener" id="wa-link">' + icon('wa') + esc(t('wa_send')) + '</a>' : '') +
+        (c && c.phone && (b.status === 'out' || b.status === 'confirmed') ? '<a class="btn btn-line" target="_blank" rel="noopener" id="rem-link">' + icon('bell') + esc(t('rem_btn')) + '</a>' : '') + '</div>' : '') +
       '<div class="grid2">' +
       fld(t('f_car'), '<select name="car">' + opts(S.cars.map(function (x) { return [x.id, x.name]; }), b.car) + '</select>', 'span2') +
       fld(t('f_cust'), '<select name="customer"><option value="">' + esc(t('new_cust')) + '</option>' + opts(custs.map(function (x) { return [x.id, x.name + (x.phone ? ', ' + x.phone : '')]; }), b.customer) + '</select>', 'span2') +
       '<div class="new-cust span2 grid2"' + (b.customer ? ' hidden' : '') + '>' + fld(t('f_name'), '<input name="cname" autocomplete="off">') + fld(t('f_phone'), '<input name="cphone" type="tel" autocomplete="off">') + '</div>' +
       fld(t('f_pd'), '<input name="pd" type="datetime-local" value="' + esc(b.pd) + '">') + fld(t('f_rd'), '<input name="rd" type="datetime-local" value="' + esc(b.rd) + '">') +
       fld(t('f_pl'), '<select name="pl">' + opts(locs, b.pl) + '</select>') + fld(t('f_rl'), '<select name="rl">' + opts(locs, b.rl) + '</select>') +
-      '</div><p class="warn" id="busy-w"></p>' +
+      fld(t('f_months'), '<select name="months">' + opts([[0, t('mon_no')]].concat([1, 2, 3, 4, 5, 6].map(function (n) { return [n, monTxt(n)]; })), b.months || 0) + '</select>', 'span2') +
+      '</div><p class="warn" id="busy-w"></p><p class="warn" id="mon-w"></p>' +
+      (b.disc || b.credit ? '<p class="muted small">' + [b.disc ? t('bk_disc', { p: M(-b.disc) }) : '', b.credit ? t('bk_credit', { p: M(-b.credit) }) : ''].filter(Boolean).map(esc).join(', ') + '</p>' : '') +
       '<div class="checks"><label class="check"><input type="checkbox" name="full"' + (b.full ? ' checked' : '') + '> ' + esc(t('f_full')) + '</label>' +
       '<label class="check"><input type="checkbox" name="driver"' + (b.driver ? ' checked' : '') + '> ' + esc(t('f_driver')) + '</label>' +
       '<label class="check"><input type="checkbox" name="green"' + (b.green ? ' checked' : '') + '> ' + esc(t('f_green')) + '</label>' +
@@ -266,16 +315,21 @@
       var f = $('#bk-form', inn);
       var read = function () {
         var s = +f.seats.value || 0;
-        return { car: f.car.value, pd: f.pd.value, rd: f.rd.value, pl: f.pl.value, rl: f.rl.value, full: f.full.checked, driver: f.driver.checked, green: f.green.checked, seats: [0, Math.min(3, s), 0], payFull: false };
+        return { car: f.car.value, pd: f.pd.value, rd: f.rd.value, pl: f.pl.value, rl: f.rl.value, full: f.full.checked, driver: f.driver.checked, green: f.green.checked, seats: [0, Math.min(3, s), 0], payFull: false, months: +f.months.value || 0 };
       };
       var upd = function () {
-        var x = read(), q = R.quote(S, x);
-        $('#calc', inn).textContent = q.days ? t('recalc', { sum: M(q.total) }) + ', ' + daysTxt(q.days) : '';
+        var x = read(), q = R.quote(S, x), mok = R.monthlyOk(R.carById(S, x.car));
+        q.total = Math.max(0, q.total - (b.disc || 0) - (b.credit || 0));
+        $('#calc', inn).textContent = q.days ? t('recalc', { sum: M(q.total) }) + ', ' + (q.months ? monTxt(q.months) : daysTxt(q.days)) : '';
         $('#busy-w', inn).textContent = q.days && R.busy(S, x.car, x.pd, x.rd, b.id) ? t('busy_warn') : '';
+        $('#mon-w', inn).textContent = x.months && !mok ? t('mon_not_on') : '';
         return q;
       };
+      var monRd = function () { var n = +f.months.value || 0, a = R.parse(f.pd.value); if (n && a) f.rd.value = R.isoDT(R.addMonths(a, n)); };
+      f.months.addEventListener('change', monRd);
+      f.pd.addEventListener('change', function () { if (+f.months.value) monRd(); });
       upd();
-      ['car', 'pd', 'rd', 'pl', 'rl', 'full', 'driver', 'green', 'seats'].forEach(function (n) { f[n].addEventListener('change', upd); });
+      ['car', 'pd', 'rd', 'pl', 'rl', 'full', 'driver', 'green', 'seats', 'months'].forEach(function (n) { f[n].addEventListener('change', upd); });
       f.customer.addEventListener('change', function () { $('.new-cust', inn).hidden = !!f.customer.value; });
       $('#use-calc', inn).addEventListener('click', function () { f.total.value = upd().total; });
       $$('[data-x]', inn).forEach(function (x) { x.addEventListener('click', closeSheet); });
@@ -284,6 +338,11 @@
       if (wl) {
         var cc = cust(b.customer);
         wl.href = 'https://wa.me/' + cc.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(t('wa_text', { name: cc.name.split(' ')[0], code: b.code, car: carName(b.car), from: fdt(b.pd), to: fdt(b.rd), place: locName(b.pl), total: M(b.total), paid: M(b.paid) }));
+      }
+      var rl = $('#rem-link', inn);
+      if (rl) {
+        rl.href = waHref(cust(b.customer).phone, remMsg(b).text);
+        rl.addEventListener('click', function () { var n = dayDiff(b.rd); if (n != null && n >= 0) markRem(b.id, n); });
       }
       var del = $('#del', inn);
       if (del) del.addEventListener('click', function () {
@@ -316,14 +375,17 @@
         var st = carState(c);
         return '<button type="button" class="car-tile' + (c.active === false ? ' off' : '') + '" data-c="' + c.id + '"><span class="ct-pic">' + (c.photo ? '<img src="' + esc(c.photo) + '" alt="" width="240" height="135">' : art(c)) + '</span>' +
           '<b>' + esc(c.name) + '</b><span class="muted">' + esc(t('c_' + c.cls)) + (c.plate ? ', ' + esc(c.plate) : '') + '</span>' +
-          '<span class="ct-row"><span class="tag ' + (st === t('free') ? 'ok' : 'busy') + '">' + esc(c.active === false ? t('hidden') : st) + '</span><span>' + M(c.prices[m]) + ' <small>' + esc(t('per_day')) + '</small></span></span></button>';
+          '<span class="ct-row"><span class="tag ' + (st === t('free') ? 'ok' : 'busy') + '">' + esc(c.active === false ? t('hidden') : st) + '</span><span>' + M(c.prices[m]) + ' <small>' + esc(t('per_day')) + '</small></span></span>' +
+          (R.monthlyOk(c) ? '<span class="tag mon">' + esc(t('mon_tag', { p: M(c.monthly.price) })) + '</span>' : '') + '</button>';
       }).join('') + '</div>';
     $$('[data-c]', v).forEach(function (b) { b.addEventListener('click', function () { editCar(b.dataset.c); }); });
     $('#car-new').addEventListener('click', function () { editCar(null); });
   }
   function editCar(id) {
-    var c = id ? R.carById(S, id) : { id: '', name: '', cls: 'economy', body: 'hatch', seats: 5, doors: 5, bags: 2, gear: 'M', fuel: 'p', color: '#9AA3A8', year: new Date().getFullYear(), prices: [25, 25, 26, 30, 35, 45, 57, 60, 44, 32, 25, 28], active: true, photo: '', purchase: 15000, bought: R.iso(new Date()), incomeBefore: 0, costsBefore: 0, plate: '' };
-    var photo = c.photo || '';
+    var c = id ? R.carById(S, id) : { id: '', name: '', cls: 'economy', body: 'hatch', seats: 5, doors: 5, bags: 2, gear: 'M', fuel: 'p', color: '#9AA3A8', year: new Date().getFullYear(), prices: [25, 25, 26, 30, 35, 45, 57, 60, 44, 32, 25, 28], active: true, photo: '', purchase: 15000, bought: R.iso(new Date()), incomeBefore: 0, costsBefore: 0, plate: '',
+      spec: { engine: '', hp: 0, cons: 0, boot: 0, abg: 6, ac: 'a', isofix: true, abs: true }, monthly: { on: false, price: 0 } };
+    var photo = c.photo || '', sp = c.spec || {}, mo = c.monthly || { on: false, price: 0 };
+    var cm = new Date().getMonth();
     var html = '<div class="sh-head"><h2 id="sheet-h">' + esc(c.name || t('add_car')) + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + icon('x') + '</button></div>' +
       '<form class="sh-body" id="car-form" novalidate><div class="car-prev" id="car-prev"></div>' +
       '<div class="photo-row"><label class="btn btn-line">' + icon('img') + esc(t('photo_btn')) + '<input type="file" accept="image/*" id="ph" class="sr"></label><button type="button" class="link-btn" id="ph-rm">' + esc(t('photo_rm')) + '</button></div><p class="warn" id="ph-w"></p>' +
@@ -337,6 +399,13 @@
       fld(t('f_purchase'), '<input name="purchase" type="number" min="0" value="' + (c.purchase || 0) + '">') + fld(t('f_inc0'), '<input name="incomeBefore" type="number" min="0" value="' + (c.incomeBefore || 0) + '">') +
       fld(t('f_cost0'), '<input name="costsBefore" type="number" min="0" value="' + (c.costsBefore || 0) + '">') + '</div>' +
       '<label class="check"><input type="checkbox" name="active"' + (c.active !== false ? ' checked' : '') + '> ' + esc(t('f_active')) + '</label>' +
+      '<h3>' + esc(t('mon_h')) + '</h3><label class="check"><input type="checkbox" name="mon_on"' + (mo.on ? ' checked' : '') + '> ' + esc(t('mon_on')) + '</label>' +
+      fld(t('mon_price'), '<input name="mon_price" type="number" min="0" step="10" inputmode="numeric" value="' + (mo.price || '') + '">') + '<p class="muted small" id="mon-hint"></p>' +
+      '<h3>' + esc(t('spec_h')) + '</h3><div class="grid2">' + fld(t('sp_engine'), '<input name="engine" value="' + esc(sp.engine || '') + '" placeholder="1.5 dCi">') + fld(t('sp_hp'), '<input name="hp" type="number" min="0" max="900" value="' + (sp.hp || '') + '">') +
+      fld(t('sp_cons'), '<input name="cons" type="number" min="0" max="30" step="0.1" value="' + (sp.cons || '') + '">') + fld(t('sp_boot'), '<input name="boot" type="number" min="0" max="5000" value="' + (sp.boot || '') + '">') +
+      fld(t('sp_abg'), '<input name="abg" type="number" min="0" max="12" value="' + (sp.abg || 0) + '">') + fld(t('sp_doors'), '<input name="doors" type="number" min="2" max="5" value="' + (c.doors || 5) + '">') +
+      fld(t('sp_ac'), '<select name="ac">' + opts([['a', t('ac_a')], ['m', t('ac_m')]], sp.ac || 'm') + '</select>', 'span2') + '</div>' +
+      '<fieldset class="chk-grid"><legend class="sr">' + esc(t('spec_h')) + '</legend>' + EQK.map(function (k) { return '<label class="check"><input type="checkbox" name="eq_' + k + '"' + (sp[k] ? ' checked' : '') + '> ' + esc(t('eq_' + k)) + '</label>'; }).join('') + '</fieldset>' +
       '<div class="sh-foot"><button class="btn btn-sun" type="submit">' + esc(t('save')) + '</button><button class="btn btn-line" type="button" data-x>' + esc(t('close')) + '</button>' + (id ? '<button class="link-btn danger" type="button" id="del">' + esc(t('del')) + '</button>' : '') + '</div></form>';
     openSheet(html, function (inn) {
       var f = $('#car-form', inn);
@@ -346,6 +415,9 @@
       };
       prev();
       ['body', 'color', 'name'].forEach(function (n) { f[n].addEventListener('input', prev); });
+      var mh = function () { $('#mon-hint', inn).textContent = t('mon_hint', { p: M(c.prices[cm] * 30) }); };
+      mh();
+      f.mon_on.addEventListener('change', function () { if (f.mon_on.checked && !+f.mon_price.value) f.mon_price.value = Math.round(c.prices[cm] * 30 * 0.6 / 10) * 10; });
       $('#ph', inn).addEventListener('change', function () {
         var file = this.files && this.files[0]; if (!file) return;
         var img = new Image(), rd = new FileReader();
@@ -373,7 +445,11 @@
         if (!f.name.value.trim()) { f.name.focus(); return; }
         var rec = id ? R.carById(S, id) : Object.assign({}, c, { id: f.name.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36).slice(-3) });
         Object.assign(rec, { name: f.name.value.trim(), cls: f.cls.value, body: f.body.value, seats: +f.seats.value, bags: +f.bags.value, gear: f.gear.value, fuel: f.fuel.value, color: f.color.value,
-          year: +f.year.value, plate: f.plate.value.trim(), bought: f.bought.value, purchase: +f.purchase.value || 0, incomeBefore: +f.incomeBefore.value || 0, costsBefore: +f.costsBefore.value || 0, active: f.active.checked, photo: photo });
+          year: +f.year.value, plate: f.plate.value.trim(), bought: f.bought.value, purchase: +f.purchase.value || 0, incomeBefore: +f.incomeBefore.value || 0, costsBefore: +f.costsBefore.value || 0, active: f.active.checked, photo: photo,
+          doors: Math.max(2, Math.min(5, +f.doors.value || 5)), monthly: { on: f.mon_on.checked && +f.mon_price.value > 0, price: Math.max(0, Math.round(+f.mon_price.value || 0)) } });
+        var ns = { engine: f.engine.value.trim().slice(0, 30), hp: Math.max(0, Math.round(+f.hp.value || 0)), cons: Math.max(0, Math.round((+f.cons.value || 0) * 10) / 10), boot: Math.max(0, Math.round(+f.boot.value || 0)), abg: Math.max(0, Math.round(+f.abg.value || 0)), ac: f.ac.value === 'a' ? 'a' : 'm' };
+        EQK.forEach(function (k) { ns[k] = f['eq_' + k].checked; });
+        rec.spec = ns;
         if (!id) S.cars.push(rec);
         try { localStorage.setItem(R.KEY, JSON.stringify(S)); } catch (er) { rec.photo = c.photo || ''; S = R.load(); $('#ph-w', inn).textContent = t('photo_big'); return; }
         closeSheet(); toast(t('saved')); render();
@@ -395,15 +471,16 @@
       fld(t('bulk_cls'), '<select id="bk-c"><option value="">' + esc(t('all')) + '</option>' + opts(S.classes.map(function (k) { return [k, t('c_' + k)]; }), pState.cls) + '</select>') +
       fld(t('bulk_pct'), '<input id="bk-p" type="number" step="1" value="' + pState.pct + '">') + '<button class="btn btn-sea" type="button" id="bk-go">' + esc(t('bulk_apply')) + '</button></div></section>' +
       '<section class="card flush">' + tbl + '</section>' +
-      '<div class="cards2"><section class="card"><h2>' + esc(t('tiers_h')) + '</h2><div class="grid2">' + tiers + '</div></section>' +
+      '<div class="cards2"><section class="card"><h2>' + esc(t('tiers_h')) + '</h2><div class="grid2">' + tiers + '</div>' + tierEx() + '</section>' +
       '<section class="card"><h2>' + esc(t('extras_h')) + '</h2><div class="grid2">' + num('seatDay', st.seatDay, t('seat_day')) + num('seatMax', st.seatMax, t('seat_max')) + num('driverDay', st.driverDay, t('driver_day')) + num('driverMax', st.driverMax, t('driver_max')) + num('nightFee', st.nightFee, t('night_fee')) + num('greenCard', st.greenCard, t('green_fee')) + '</div></section>' +
       '<section class="card"><h2>' + esc(t('dep_h')) + '</h2><table class="tbl mini"><thead><tr><th>' + esc(t('f_cls')) + '</th><th>' + esc(t('dep')) + ', €</th><th>' + esc(t('fullins')) + ', €</th></tr></thead><tbody>' +
       S.classes.map(function (k) { return '<tr><td>' + esc(t('c_' + k)) + '</td><td><input type="number" min="0" data-dep="' + k + '" value="' + S.deposit[k] + '" aria-label="' + esc(t('dep') + ', ' + t('c_' + k)) + '"></td><td><input type="number" min="0" data-fi="' + k + '" value="' + S.fullIns[k] + '" aria-label="' + esc(t('fullins') + ', ' + t('c_' + k)) + '"></td></tr>'; }).join('') + '</tbody></table></section>' +
       '<section class="card"><h2>' + esc(t('loc_h')) + '</h2><table class="tbl mini"><tbody>' + S.locations.map(function (l) { return '<tr><td>' + esc(locName(l.id)) + '</td><td><input type="number" min="0" data-loc="' + l.id + '" value="' + l.fee + '" aria-label="' + esc(t('fee') + ', ' + locName(l.id)) + '"></td></tr>'; }).join('') + '</tbody></table></section></div>';
     var commit = function () { save(); toast(t('saved')); };
+    var reTier = function () { var el = $('.tier-ex', v); if (el) el.outerHTML = tierEx(); };
     $$('input[data-car]', v).forEach(function (i) { i.addEventListener('change', function () { var c = R.carById(S, i.dataset.car); var n = Math.max(1, Math.round(+i.value || 1)); c.prices[+i.dataset.m] = n; i.value = n; commit(); }); });
     $$('input[data-set]', v).forEach(function (i) { i.addEventListener('change', function () { S.settings[i.dataset.set] = Math.max(0, Math.round(+i.value || 0)); commit(); }); });
-    $$('input[data-tier]', v).forEach(function (i) { i.addEventListener('change', function () { S.settings.tiers[+i.dataset.tier][1] = 1 + (Math.round(+i.value || 0)) / 100; commit(); }); });
+    $$('input[data-tier]', v).forEach(function (i) { i.addEventListener('change', function () { S.settings.tiers[+i.dataset.tier][1] = 1 + (Math.round(+i.value || 0)) / 100; commit(); reTier(); }); });
     $$('input[data-dep]', v).forEach(function (i) { i.addEventListener('change', function () { S.deposit[i.dataset.dep] = Math.max(0, Math.round(+i.value || 0)); commit(); }); });
     $$('input[data-fi]', v).forEach(function (i) { i.addEventListener('change', function () { S.fullIns[i.dataset.fi] = Math.max(0, Math.round(+i.value || 0)); commit(); }); });
     $$('input[data-loc]', v).forEach(function (i) { i.addEventListener('change', function () { R.locById(S, i.dataset.loc).fee = Math.max(0, Math.round(+i.value || 0)); commit(); }); });
@@ -413,6 +490,20 @@
       S.cars.forEach(function (c) { if (pState.cls && c.cls !== pState.cls) return; c.prices[pState.m] = Math.max(1, Math.round(c.prices[pState.m] * (1 + pState.pct / 100))); n++; });
       save(); render(); toast(t('bulk_done', { n: n }));
     });
+  }
+
+  function dayWord(n) { return forms(n, D.day_forms); }
+  function tierEx() {
+    var tr = S.settings.tiers || [], cm = new Date().getMonth(), ex = S.cars.filter(function (c) { return c.active !== false; })[0];
+    if (!ex || !tr.length) return '';
+    var base = ex.prices[cm];
+    var li = tr.map(function (x, i) {
+      var nx = tr[i + 1], a = x[0], z = nx ? nx[0] - 1 : 0;
+      var range = !nx ? a + '+ ' + dayWord(a) : (z === a ? a + ' ' + dayWord(a) : a + '–' + z + ' ' + dayWord(z));
+      var pct = Math.round((x[1] - 1) * 100);
+      return '<li><b>' + esc(range) + '</b><span class="' + (pct > 0 ? 'pct-up' : (pct < 0 ? 'pct-down' : '')) + '">' + esc(pct ? (pct > 0 ? '+' : '−') + Math.abs(pct) + ' %' : t('tier_base')) + '</span><span>' + esc(t('tier_perday', { p: M(base * x[1]) })) + '</span></li>';
+    }).join('');
+    return '<div class="tier-ex"><p>' + esc(t('tiers_note')) + '</p><p><b>' + esc(t('tier_ex', { car: ex.name, month: monthName(cm), p: M(base) })) + '</b></p><ul>' + li + '</ul></div>';
   }
 
   var cFilter = { q: '', tag: '' };
@@ -447,13 +538,21 @@
   function editCust(id) {
     var c = S.customers[id];
     var hist = S.bookings.filter(function (b) { return b.customer === id; }).sort(function (a, b) { return a.pd < b.pd ? 1 : -1; });
+    var mb = R.member(S, id), refBy = c.ref && S.customers[c.ref];
+    var lbox = '<h3>' + esc(t('cu_loy')) + '</h3><div class="loy-box"><div><span>' + esc(t('cu_code')) + '</span><b>' + esc(c.code || '—') + '</b></div>' +
+      '<div><span>' + esc(t('cu_level')) + '</span><b>' + esc(lvName(mb.level)) + (mb.pct ? ', −' + mb.pct + ' %' : '') + '</b></div>' +
+      '<div><span>' + esc(t('cu_days')) + '</span><b>' + mb.days + '</b>' + (mb.next ? '<small>' + esc(t('next_txt', { d: daysTxt(mb.next.left), lv: lvName(mb.level + 1) })) + '</small>' : '') + '</div>' +
+      '<div><span>' + esc(t('cu_refs')) + '</span><b>' + esc(t('cu_refs_v', { n: mb.refs, k: mb.refsDone })) + '</b></div>' +
+      '<div><span>' + esc(t('cu_credit')) + '</span><b>' + M(mb.credit) + '</b></div></div>' +
+      (refBy ? '<p class="muted small">' + esc(t('cu_ref_by', { name: refBy.name })) + '</p>' : '');
     var html = '<div class="sh-head"><h2 id="sheet-h">' + esc(c.name) + '</h2><button class="icon-btn" type="button" data-x aria-label="' + esc(t('close')) + '">' + icon('x') + '</button></div>' +
       '<form class="sh-body" id="cu-form" novalidate><div class="grid2">' + fld(t('f_name'), '<input name="name" value="' + esc(c.name) + '">', 'span2') + fld(t('f_phone'), '<input name="phone" type="tel" value="' + esc(c.phone) + '">') +
       fld(t('f_email'), '<input name="email" type="email" value="' + esc(c.email) + '">') + fld(t('country'), '<input name="country" value="' + esc(c.country) + '">') +
-      fld('Status', '<select name="tag">' + opts(['', 'regular', 'vip', 'bad'].map(function (g) { return [g, t('tag_' + g)]; }), c.tag) + '</select>') + '</div>' +
+      fld('Status', '<select name="tag">' + opts(['', 'regular', 'vip', 'bad'].map(function (g) { return [g, t('tag_' + g)]; }), c.tag) + '</select>') +
+      fld(t('cu_lang'), '<select name="lang">' + opts([['', t('lang_auto')], ['me', t('ln_me')], ['en', t('ln_en')], ['ru', t('ln_ru')], ['de', t('ln_de')]], c.lang || '') + '</select>') + '</div>' +
       fld(t('f_note'), '<textarea name="note" rows="3">' + esc(c.note) + '</textarea>') +
       (c.phone ? '<a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/' + c.phone.replace(/\D/g, '') + '">' + icon('wa') + 'WhatsApp</a>' : '') +
-      '<h3>' + esc(t('history')) + '</h3><ul class="mini-list">' + hist.map(function (b) { return '<li><button type="button" data-b="' + b.id + '"><b>' + esc(b.code) + '</b><span>' + esc(carName(b.car)) + '<small>' + esc(fdt(b.pd)) + ' – ' + esc(fdt(b.rd)) + ', ' + M(b.total) + '</small></span>' + pill(b.status) + '</button></li>'; }).join('') + '</ul>' +
+      lbox + '<h3>' + esc(t('history')) + '</h3><ul class="mini-list">' + hist.map(function (b) { return '<li><button type="button" data-b="' + b.id + '"><b>' + esc(b.code) + '</b><span>' + esc(carName(b.car)) + '<small>' + esc(fdt(b.pd)) + ' – ' + esc(fdt(b.rd)) + ', ' + M(b.total) + '</small></span>' + pill(b.status) + '</button></li>'; }).join('') + '</ul>' +
       '<div class="sh-foot"><button class="btn btn-sun" type="submit">' + esc(t('save')) + '</button><button class="btn btn-line" type="button" data-x>' + esc(t('close')) + '</button></div></form>';
     openSheet(html, function (inn) {
       var f = $('#cu-form', inn);
@@ -461,7 +560,7 @@
       $$('[data-b]', inn).forEach(function (x) { x.addEventListener('click', function () { editBooking(x.dataset.b); }); });
       f.addEventListener('submit', function (e) {
         e.preventDefault();
-        Object.assign(c, { name: f.name.value.trim() || c.name, phone: f.phone.value.trim(), email: f.email.value.trim(), country: f.country.value.trim(), tag: f.tag.value, note: f.note.value.trim() });
+        Object.assign(c, { name: f.name.value.trim() || c.name, phone: f.phone.value.trim(), email: f.email.value.trim(), country: f.country.value.trim(), tag: f.tag.value, note: f.note.value.trim(), lang: f.lang.value });
         save(); closeSheet(); toast(t('saved')); render();
       });
     });
@@ -536,7 +635,7 @@
     var inp = function (key, label, type) { return fld(label, '<input data-k="' + key + '" type="' + (type || 'text') + '" value="' + esc(st[key]) + '">'); };
     v.innerHTML = head(t('nav_set')) + '<div class="cards2"><section class="card"><h2>' + esc(t('set_company')) + '</h2><div class="grid2">' + inp('company', t('f_company')) + inp('phone', t('f_cphone'), 'tel') + inp('wa', t('f_wa'), 'tel') + inp('email', t('f_cemail'), 'email') + inp('hours', t('f_hours')) + '</div></section>' +
       '<section class="card"><h2>' + esc(t('set_rules')) + '</h2><div class="grid2">' + inp('prepay', t('f_prepay'), 'number') + inp('minDays', t('f_min'), 'number') + inp('freeCancelHours', t('f_cancel'), 'number') + inp('age', t('f_age'), 'number') + inp('licenceYears', t('f_lic'), 'number') + '</div></section>' +
-      '<section class="card"><h2>' + esc(t('set_data')) + '</h2><p class="muted">' + esc(t('demo_note')) + '</p><button class="btn btn-line" type="button" id="reset">' + esc(t('reset')) + '</button></section></div>';
+      remSet() + '<section class="card"><h2>' + esc(t('set_data')) + '</h2><p class="muted">' + esc(t('demo_note')) + '</p><button class="btn btn-line" type="button" id="reset">' + esc(t('reset')) + '</button></section></div>';
     $$('input[data-k]', v).forEach(function (i) {
       i.addEventListener('change', function () {
         var k = i.dataset.k; S.settings[k] = i.type === 'number' ? Math.max(0, Math.round(+i.value || 0)) : i.value.trim();
@@ -544,11 +643,186 @@
         save(); toast(t('saved'));
       });
     });
+    bindRemSet(v);
     var rb = $('#reset');
     rb.addEventListener('click', function () {
       if (!rb.dataset.sure) { rb.dataset.sure = '1'; rb.textContent = t('reset_confirm'); return; }
       S = R.reset(); toast(t('saved')); render();
     });
+  }
+
+  function monShare(b) {
+    var a = R.parse(b.pd), n = Math.max(1, R.days(b.pd, b.rd)), out = {}, k;
+    for (var i = 0; i < n; i++) { var d = R.addDays(a, i); k = d.getFullYear() + '-' + d.getMonth(); out[k] = (out[k] || 0) + b.total / n; }
+    return Object.keys(out).map(function (x) { var p = x.split('-'); return [+p[0], +p[1], out[x]]; });
+  }
+  function kpi(label, val, sub) { return '<div class="kpi"><span>' + esc(label) + '</span><b>' + val + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
+  function vMon(v) {
+    var now = new Date(), cm = now.getMonth(), y = now.getFullYear();
+    var mb = S.bookings.filter(function (b) { return b.months && live(b); });
+    var inc = function (yy, mm) { return mb.reduce(function (a, b) { return a + monShare(b).reduce(function (s, x) { return s + (x[0] === yy && x[1] === mm ? x[2] : 0); }, 0); }, 0); };
+    var on = S.cars.filter(R.monthlyOk);
+    var out = mb.filter(function (b) { return b.status === 'out'; });
+    var soon = mb.filter(function (b) { return (b.status === 'confirmed' || b.status === 'new') && R.parse(b.pd) > now; });
+    var avg = on.length ? on.reduce(function (a, c) { return a + c.monthly.price; }, 0) / on.length : 0;
+    var rows = S.cars.map(function (c) {
+      var mo = c.monthly || { on: false, price: 0 }, d30 = c.prices[cm] * 30, ok = R.monthlyOk(c);
+      var cur = mb.filter(function (b) { return b.car === c.id && b.status === 'out'; })[0];
+      var tot = mb.filter(function (b) { return b.car === c.id; }).reduce(function (a, b) { return a + b.total; }, 0);
+      var less = mo.price ? Math.round(100 * (1 - mo.price / d30)) : 0;
+      var st = cur ? '<span class="tag mon">' + esc(t('mon_until', { d: fd(R.parse(cur.rd)) })) + '</span>' : (ok ? '<span class="tag ' + (carState(c) === t('free') ? 'ok' : 'busy') + '">' + esc(carState(c)) + '</span>' : '<span class="tag">' + esc(t('mon_off')) + '</span>');
+      return '<tr' + (ok ? '' : ' class="off"') + '><td><b>' + esc(c.name) + '</b><small>' + esc(t('c_' + c.cls)) + '</small></td>' +
+        '<td class="chk"><input type="checkbox" data-mon-on="' + c.id + '"' + (mo.on ? ' checked' : '') + ' aria-label="' + esc(t('mon_on_aria', { car: c.name })) + '"></td>' +
+        '<td><input type="number" min="0" step="10" inputmode="numeric" data-mon-p="' + c.id + '" value="' + (mo.price || '') + '" aria-label="' + esc(t('col_mon_price') + ', ' + c.name) + '"></td>' +
+        '<td class="num" data-l="' + esc(t('col_vs')) + ': ">' + M(d30) + (mo.price && less > 0 ? '<small>' + esc(t('mon_less', { p: less })) + '</small>' : '') + '</td>' +
+        '<td>' + st + '</td><td class="num" data-l="' + esc(t('col_mon_inc')) + ': ">' + (tot ? M(tot) : '—') + '</td></tr>';
+    }).join('');
+    var act = out.concat(soon).sort(function (a, b) { return a.rd < b.rd ? -1 : 1; });
+    var li = act.map(function (b) {
+      var started = R.parse(b.pd) <= now, n = Math.max(0, dayDiff(b.rd));
+      return '<li><button type="button" class="row-main" data-b="' + b.id + '"><b>' + esc(cust(b.customer).name) + '</b><span>' + esc(carName(b.car)) + '<small>' + esc(fd(R.parse(b.pd)) + ' – ' + fd(R.parse(b.rd)) + ', ' + monTxt(b.months)) + ', ' + M(b.total) + '</small></span><span>' + esc(started ? t('mon_left', { d: daysTxt(n) }) : t('mon_starts', { d: fd(R.parse(b.pd)) })) + '</span></button></li>';
+    }).join('');
+    var months = []; for (var i = -4; i <= 1; i++) { var dd = new Date(y, cm + i, 1); months.push([dd.getFullYear(), dd.getMonth()]); }
+    v.innerHTML = head(t('nav_mon')) + '<p class="muted">' + esc(t('mon_lead')) + '</p>' +
+      '<div class="kpis">' + kpi(t('mk_cars'), on.length + ' / ' + S.cars.length) + kpi(t('mk_out'), String(out.length), soon.length ? esc(t('mk_soon', { n: soon.length })) : '') + kpi(t('mk_inc'), M(inc(y, cm)), esc(monthName(cm))) + kpi(t('mk_avg'), M(avg)) + '</div>' +
+      '<section class="card"><h2>' + esc(t('mon_act_h')) + ' (' + act.length + ')</h2>' + (act.length ? '<ul class="rows">' + li + '</ul>' : '<p class="muted">' + esc(t('none')) + '</p>') + '</section>' +
+      '<section class="card flush"><h2 class="flush-h">' + esc(t('mon_cars_h')) + '</h2><div class="table-wrap"><table class="tbl rows-m tb-mon"><thead><tr><th>' + esc(t('col_car')) + '</th><th>' + esc(t('col_mon_on')) + '</th><th>' + esc(t('col_mon_price')) + ', €</th><th class="num">' + esc(t('col_vs')) + '</th><th>' + esc(t('col_status')) + '</th><th class="num">' + esc(t('col_mon_inc')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
+      '<section class="card"><h2>' + esc(t('mon_chart')) + '</h2>' + bars(months.map(function (x) { return monthName(x[1], 'short'); }), [months.map(function (x) { return inc(x[0], x[1]); })]) + '<p class="muted small">' + esc(t('mon_chart_note')) + '</p></section>';
+    $$('[data-b]', v).forEach(function (b) { b.addEventListener('click', function () { editBooking(b.dataset.b); }); });
+    $$('[data-mon-on]', v).forEach(function (i) {
+      i.addEventListener('change', function () {
+        var c = R.carById(S, i.dataset.monOn), k = c.id;
+        c.monthly = c.monthly || { on: false, price: 0 };
+        if (i.checked && !c.monthly.price) c.monthly.price = Math.round(c.prices[cm] * 30 * 0.6 / 10) * 10;
+        c.monthly.on = i.checked; save(); toast(t('saved')); render();
+        var el = $('[data-mon-on="' + k + '"]'); if (el) el.focus();
+      });
+    });
+    $$('[data-mon-p]', v).forEach(function (i) {
+      i.addEventListener('change', function () {
+        var c = R.carById(S, i.dataset.monP), n = Math.max(0, Math.round((+i.value || 0) / 10) * 10);
+        c.monthly = c.monthly || { on: false, price: 0 };
+        c.monthly.price = n; if (!n) c.monthly.on = false; i.value = n || ''; save(); toast(t('saved'));
+      });
+    });
+  }
+
+  var lF = { q: '', n: 30 };
+  function vLoy(v) {
+    var ly = S.settings.loyalty || (S.settings.loyalty = { levels: [[0, 0]], friendPct: 0, bonus: 0 });
+    var all = Object.keys(S.customers).map(function (k) { return R.member(S, k); }).filter(Boolean);
+    var sum = function (f) { return all.reduce(function (a, x) { return a + f(x); }, 0); };
+    var given = S.bookings.reduce(function (a, b) { return a + (b.status !== 'cancelled' ? (b.disc || 0) + (b.credit || 0) : 0); }, 0);
+    all.sort(function (a, b) { return b.days - a.days || b.refs - a.refs; });
+    var lv = ly.levels.map(function (x, i) {
+      return '<tr><td><span class="lv lv-' + i + '">' + esc(lvName(i)) + '</span></td><td><input type="number" min="0" step="1" data-lv="' + i + '" data-k="0" value="' + x[0] + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="' + esc(lvName(i) + ', ' + t('col_from')) + '"></td>' +
+        '<td><input type="number" min="0" max="50" step="1" data-lv="' + i + '" data-k="1" value="' + x[1] + '" aria-label="' + esc(lvName(i) + ', ' + t('col_pct')) + '"></td></tr>';
+    }).join('');
+    v.innerHTML = head(t('nav_loy')) + '<p class="muted">' + esc(t('loy_lead')) + '</p>' +
+      '<div class="kpis">' + kpi(t('lk_members'), String(all.filter(function (x) { return x.level > 0; }).length)) + kpi(t('lk_refs'), String(sum(function (x) { return x.refs; }))) + kpi(t('lk_given'), M(given)) + kpi(t('lk_credit'), M(sum(function (x) { return x.credit; }))) + '</div>' +
+      '<div class="cards2"><section class="card"><h2>' + esc(t('loy_set_h')) + '</h2><table class="tbl mini"><thead><tr><th>' + esc(t('col_lv')) + '</th><th>' + esc(t('col_from')) + '</th><th>' + esc(t('col_pct')) + '</th></tr></thead><tbody>' + lv + '</tbody></table>' +
+      '<p class="warn" id="lv-w"></p><p class="muted small">' + esc(t('loy_days_note')) + '</p></section>' +
+      '<section class="card"><h2>' + esc(t('loy_ref_h')) + '</h2><div class="grid2">' + fld(t('loy_friend'), '<input type="number" min="0" max="50" step="1" data-ly="friendPct" value="' + ly.friendPct + '"><em>%</em>', 'pct') + fld(t('loy_bonus'), '<input type="number" min="0" max="500" step="1" data-ly="bonus" value="' + ly.bonus + '"><em>€</em>', 'pct') + '</div>' +
+      '<p class="muted small">' + esc(t('loy_how')) + '</p></section></div>' +
+      '<section class="card flush"><h2 class="flush-h">' + esc(t('loy_list_h')) + '</h2><div class="toolbar flush-pad"><label class="search-inp">' + icon('search') + '<span class="sr">' + esc(t('loy_search')) + '</span><input type="search" id="l-q" placeholder="' + esc(t('loy_search')) + '" value="' + esc(lF.q) + '"></label></div><div id="l-list"></div></section>';
+    var draw = function () {
+      var q = lF.q.toLowerCase();
+      var list = all.filter(function (x) { return !q || (x.c.name + ' ' + (x.c.code || '') + ' ' + x.c.phone).toLowerCase().indexOf(q) > -1; });
+      $('#l-list').innerHTML = '<div class="table-wrap"><table class="tbl rows-m tb-loy"><thead><tr><th>' + esc(t('col_cust')) + '</th><th>' + esc(t('col_lv')) + '</th><th class="num">' + esc(t('col_days')) + '</th><th>' + esc(t('col_next')) + '</th><th class="num">' + esc(t('lk_refs')) + '</th><th class="num">' + esc(t('col_bonus')) + '</th></tr></thead><tbody>' +
+        list.slice(0, lF.n).map(function (x) {
+          return '<tr data-c="' + x.c.id + '" tabindex="0"><td><b>' + esc(x.c.name) + '</b><small>' + esc(x.c.code || '') + '</small></td><td><span class="lv lv-' + x.level + '">' + esc(lvName(x.level)) + (x.pct ? ' −' + x.pct + ' %' : '') + '</span></td>' +
+            '<td class="num" data-l="' + esc(t('col_days')) + ': ">' + x.days + '</td><td class="nx">' + esc(x.next ? t('next_txt', { d: daysTxt(x.next.left), lv: lvName(x.level + 1) }) : t('lv_top')) + '</td>' +
+            '<td class="num" data-l="' + esc(t('lk_refs')) + ': ">' + x.refs + '</td><td class="num" data-l="' + esc(t('col_bonus')) + ': ">' + (x.credit ? M(x.credit) : '—') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' + (list.length > lF.n ? '<button type="button" class="btn btn-line more-btn" id="l-more">' + esc(t('more', { n: list.length - lF.n })) + '</button>' : '');
+      var mb = $('#l-more'); if (mb) mb.addEventListener('click', function () { lF.n += 30; draw(); });
+      $$('#l-list tr[data-c]').forEach(function (r) { r.addEventListener('click', function () { editCust(r.dataset.c); }); r.addEventListener('keydown', function (e) { if (e.key === 'Enter') editCust(r.dataset.c); }); });
+    };
+    draw();
+    $('#l-q').addEventListener('input', function () { lF.q = this.value; lF.n = 30; draw(); });
+    $$('input[data-lv]', v).forEach(function (i) {
+      i.addEventListener('change', function () {
+        var k = +i.dataset.lv, f = +i.dataset.k, L2 = S.settings.loyalty.levels, n = Math.max(0, Math.round(+i.value || 0));
+        if (f === 0) {
+          var lo = k > 0 ? L2[k - 1][0] : -1, hi = L2[k + 1] ? L2[k + 1][0] : Infinity;
+          if (n <= lo || n >= hi) { i.value = L2[k][0]; $('#lv-w', v).textContent = t('lv_order'); return; }
+        } else n = Math.min(50, n);
+        $('#lv-w', v).textContent = '';
+        L2[k][f] = n; i.value = n; save(); toast(t('saved'));
+      });
+    });
+    $$('input[data-ly]', v).forEach(function (i) { i.addEventListener('change', function () { var n = Math.max(0, Math.min(+i.max, Math.round(+i.value || 0))); S.settings.loyalty[i.dataset.ly] = n; i.value = n; save(); toast(t('saved')); }); });
+  }
+
+  function exChats() {
+    var at = function (d, h, m) { var x = R.addDays(today(), d); x.setHours(h, m); return x.toISOString(); };
+    return [
+      { id: 'ex1', lang: 'me', started: at(-2, 18, 40), msgs: [
+        { role: 'user', content: 'Dobar dan, treba mi auto za 7 osoba od aerodroma Tivat, od 10. do 14. decembra.' },
+        { role: 'assistant', content: 'Za 7 osoba za te datume preporučujem Škoda Kodiaq 7 (automatik, dizel) ili Volkswagen Caravelle 8+1 s 9 mjesta. Preuzimanje na aerodromu Tivat je bez doplate, a ako let kasni, čekamo vas.', cars: ['skoda-kodiaq', 'vw-caravelle'] },
+        { role: 'user', content: 'Da li Caravelle ima Apple CarPlay?' },
+        { role: 'assistant', content: 'Da, Volkswagen Caravelle ima Apple CarPlay i Android Auto, kameru za vožnju unazad, parking senzore i tempomat.' }] },
+      { id: 'ex2', lang: 'ru', started: at(-1, 11, 15), msgs: [
+        { role: 'user', content: 'Можно ли поехать на машине в Хорватию и Албанию?' },
+        { role: 'assistant', content: 'Да, выезд в Хорватию, Боснию и Герцеговину, Сербию, Албанию и Северную Македонию разрешён с зелёной картой, она стоит 30 € за аренду. Отметьте её при бронировании. В Косово выезжать нельзя.' },
+        { role: 'user', content: 'А детское кресло есть?' },
+        { role: 'assistant', content: 'Да, детское кресло стоит 3 € в день, но не больше 30 € за аренду. Во всех машинах есть крепления ISOFIX.' }] },
+      { id: 'ex3', lang: 'en', started: at(0, 9, 5), msgs: [
+        { role: 'user', content: 'I need a small automatic for a month from 15 January, Podgorica.' },
+        { role: 'assistant', content: 'For a month from Podgorica I would suggest the Peugeot 208 or the Opel Astra: both are automatic and have a fixed monthly price. Tick "Monthly rental" in the search form to see it.', cars: ['peugeot-208', 'opel-astra'] }] }
+    ];
+  }
+  function chatTime(s) { var d = new Date(s); return isNaN(d) ? '' : fd(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function convHtml(c, ex) {
+    var first = ((c.msgs.filter(function (m) { return m.role === 'user'; })[0] || {}).content) || '', nm = c.msgs.length;
+    return '<details class="conv"><summary><span><b>' + esc(String(first).slice(0, 160)) + '</b><small>' + esc(chatTime(c.started)) + ', ' + esc(String(c.lang || '').toUpperCase().slice(0, 2)) + ', ' + nm + ' ' + esc(forms(nm, D.msg_forms)) + '</small></span>' + (ex ? '<span class="tag">' + esc(t('ai_ex')) + '</span>' : '') + icon('down') + '</summary><div class="conv-log">' +
+      c.msgs.map(function (m) {
+        if (m.role === 'user') return '<p class="cm u"><span class="sr">' + esc(t('ai_guest')) + ': </span>' + esc(m.content) + '</p>';
+        if (m.err) return '<p class="cm a err">' + esc(t('ai_err')) + '</p>';
+        var cars = (m.cars || []).map(carName).join(', ');
+        return '<p class="cm a"><span class="sr">' + esc(t('ai_bot')) + ': </span>' + esc(m.content) + (cars ? '<small>' + esc(t('ai_cars', { list: cars })) + '</small>' : '') + '</p>';
+      }).join('') + '</div></details>';
+  }
+  function vAi(v) {
+    var kb = S.kb || (S.kb = []), ab = S.settings.abroad || [];
+    var real = []; try { real = JSON.parse(localStorage.getItem('rc-chats') || '[]'); } catch (e) { real = []; }
+    if (!Array.isArray(real)) real = [];
+    real = real.filter(function (c) { return c && Array.isArray(c.msgs) && c.msgs.some(function (m) { return m && m.role === 'user' && typeof m.content === 'string'; }); });
+    var site = '../' + (L === 'en' ? '' : L + '/');
+    var kbH = kb.map(function (x, i) {
+      return '<div class="kb-row">' + fld(t('ai_q'), '<input data-kb="' + i + '" data-f="q" maxlength="200" value="' + esc(x.q) + '">') + fld(t('ai_a'), '<textarea data-kb="' + i + '" data-f="a" rows="2" maxlength="600">' + esc(x.a) + '</textarea>') +
+        '<button type="button" class="icon-btn kb-del" data-kb-del="' + i + '" aria-label="' + esc(t('del') + ': ' + (x.q || t('ai_q'))) + '">' + icon('x') + '</button></div>';
+    }).join('');
+    var locH = S.locations.map(function (l) { return fld(locName(l.id), '<textarea data-li="' + l.id + '" rows="3" maxlength="300">' + esc(l.info || '') + '</textarea>'); }).join('');
+    var abH = Object.keys(R.COUNTRIES).map(function (k) { return '<label class="check"><input type="checkbox" data-ab="' + k + '"' + (ab.indexOf(k) > -1 ? ' checked' : '') + '> ' + esc(R.COUNTRIES[k][L] || R.COUNTRIES[k].en) + '</label>'; }).join('');
+    v.innerHTML = head(t('nav_ai'), '<a class="btn btn-line" href="' + site + '">' + icon('chat') + esc(t('ai_try')) + '</a>') + '<p class="muted">' + esc(t('ai_lead')) + '</p>' +
+      '<section class="card"><h2>' + esc(t('ai_conv_h')) + ' (' + (real.length + 3) + ')</h2><p class="muted small">' + esc(t('ai_conv_note')) + '</p><div>' +
+      real.slice(0, 40).map(function (c) { return convHtml(c, false); }).join('') + exChats().map(function (c) { return convHtml(c, true); }).join('') + '</div></section>' +
+      '<section class="card"><div class="card-h"><h2>' + esc(t('ai_kb_h')) + ' (' + kb.length + ')</h2><button type="button" class="btn btn-line" id="kb-add">' + icon('plus') + esc(t('ai_add')) + '</button></div><p class="muted small">' + esc(t('ai_kb_note')) + '</p><div class="kb-list">' + kbH + '</div></section>' +
+      '<div class="cards2"><section class="card"><h2>' + esc(t('ai_loc_h')) + '</h2>' + locH + '</section>' +
+      '<section class="card"><h2>' + esc(t('ai_ab_h')) + '</h2><p class="muted small">' + esc(t('ai_ab_note', { p: M(S.settings.greenCard || 0) })) + '</p><fieldset class="chk-grid"><legend class="sr">' + esc(t('ai_ab_h')) + '</legend>' + abH + '</fieldset></section></div>';
+    var ok = function () { save(); toast(t('saved')); };
+    $$('[data-kb]', v).forEach(function (i) { i.addEventListener('change', function () { var x = S.kb[+i.dataset.kb]; if (!x) return; x[i.dataset.f] = i.value.trim().slice(0, i.dataset.f === 'q' ? 200 : 600); ok(); }); });
+    $$('[data-kb-del]', v).forEach(function (b) { b.addEventListener('click', function () { S.kb.splice(+b.dataset.kbDel, 1); ok(); render(); var a = $('#kb-add'); if (a) a.focus(); }); });
+    $('#kb-add').addEventListener('click', function () { S.kb.push({ q: '', a: '' }); save(); render(); var n = $$('[data-kb][data-f="q"]'); if (n.length) n[n.length - 1].focus(); });
+    $$('[data-li]', v).forEach(function (i) { i.addEventListener('change', function () { R.locById(S, i.dataset.li).info = i.value.trim().slice(0, 300); ok(); }); });
+    $$('[data-ab]', v).forEach(function (i) { i.addEventListener('change', function () { S.settings.abroad = $$('[data-ab]', v).filter(function (x) { return x.checked; }).map(function (x) { return x.dataset.ab; }); ok(); }); });
+  }
+
+  function remSet() {
+    var r = S.settings.remind || (S.settings.remind = { d: [2, 1], m: [7, 3, 1], tpl: {} });
+    return '<section class="card span-all"><h2>' + esc(t('set_rem')) + '</h2><div class="grid2">' + fld(t('rem_d'), '<input data-rd="d" inputmode="numeric" value="' + esc((r.d || []).join(', ')) + '" aria-describedby="rd-h">') +
+      fld(t('rem_m'), '<input data-rd="m" inputmode="numeric" value="' + esc((r.m || []).join(', ')) + '" aria-describedby="rd-h">') + '</div><p class="muted small" id="rd-h">' + esc(t('rem_days_hint')) + '</p>' +
+      '<div class="grid2">' + ['me', 'en', 'ru', 'de'].map(function (k) { return fld(t('rem_tpl', { lang: t('ln_' + k) }), '<textarea data-tpl="' + k + '" rows="5" maxlength="600">' + esc((r.tpl || {})[k] || '') + '</textarea>'); }).join('') + '</div>' +
+      '<p class="muted small">' + esc(t('rem_vars')) + '</p></section>';
+  }
+  function bindRemSet(v) {
+    $$('[data-rd]', v).forEach(function (i) {
+      i.addEventListener('change', function () {
+        var list = (i.value.match(/\d+/g) || []).map(Number).filter(function (n, k, a) { return n <= 60 && a.indexOf(n) === k; }).sort(function (a, b) { return b - a; }).slice(0, 5);
+        S.settings.remind[i.dataset.rd] = list; i.value = list.join(', '); save(); toast(t('saved'));
+      });
+    });
+    $$('[data-tpl]', v).forEach(function (i) { i.addEventListener('change', function () { var r = S.settings.remind; r.tpl = r.tpl || {}; r.tpl[i.dataset.tpl] = i.value.trim().slice(0, 600); save(); toast(t('saved')); }); });
   }
 
   var authed = false;

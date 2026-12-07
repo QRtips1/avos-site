@@ -13,6 +13,13 @@
     return new Date(+m[1], +m[2] - 1, +m[3], m[4] ? +m[4] : 0, m[5] ? +m[5] : 0);
   }
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function addMonths(d, n) { var x = new Date(d), day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + n); x.setDate(Math.min(day, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return x; }
+  var FOLD = { 'č': 'C', 'ć': 'C', 'š': 'S', 'ž': 'Z', 'đ': 'D', 'ü': 'U', 'ö': 'O', 'ä': 'A', 'é': 'E', 'è': 'E', 'ı': 'I', 'ş': 'S', 'ł': 'L' };
+  function memberCode(c) {
+    var f = (c.name || 'RC').split(' ')[0].toLowerCase().replace(/[^\u0000-\u007f]/g, function (ch) { return FOLD[ch] || ''; }).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6) || 'RC';
+    var d = String(c.phone || c.id).replace(/\D/g, '');
+    return f + '-' + (d.slice(-3) || '100');
+  }
 
   function rng(seed) {
     return function () { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
@@ -37,7 +44,7 @@
 
   function seed() {
     var s = clone(D);
-    s.v = 1;
+    s.v = 3;
     s.bookings = [];
     s.customers = {};
     s.costs = [];
@@ -67,17 +74,36 @@
       var ph = pl2[2].replace('%d', String(1 + Math.floor(r() * 8))).replace(/%0(\d)d/, function (m, k) { while (num.length < +k) num = '0' + num; return num.slice(-k); });
       s.customers['c' + ci2] = { id: 'c' + ci2, name: first + ' ' + last, country: cc, phone: ph, email: '', tag: '', note: '', created: iso(addDays(today, -260 + Math.floor(r() * 250))) };
     }
+    s.customers.c2.email = 'anna.schneider@example.com';
     s.customers.c2.tag = 'vip'; s.customers.c7.tag = 'regular'; s.customers.c11.tag = 'regular'; s.customers.c16.tag = 'bad';
     s.customers.c2.note = 'Uvijek uzima SUV, dolazi avionom iz Minhena.';
     s.customers.c16.note = 'Vratila auto s praznim rezervoarom i oštećenim branikom.';
-    var n = 1000;
+    var n = 1000, monAct = 0, OFF = [3, 7, 1, 16, 24, 11];
     s.cars.forEach(function (car, ci) {
       var d = addDays(today, -200 + Math.floor(r() * 6)), jumped = false;
+      var mw = null;
+      if (car.monthly && car.monthly.on && ci % 3 === 1 && monAct < OFF.length) {
+        var mm = monAct % 3 === 2 ? 2 : 1, end = addDays(today, OFF[monAct++]); end.setHours(10, 0);
+        mw = [addMonths(end, -mm), end, mm];
+      } else if (car.monthly && car.monthly.on && ci % 3 === 2) {
+        var st0 = addDays(today, -118 + Math.floor(r() * 25)); st0.setHours(10, 0);
+        var mm2 = r() < 0.4 ? 2 : 1; mw = [st0, addMonths(st0, mm2), mm2];
+      }
       while (d < addDays(today, 45)) {
+        if (mw && addDays(d, 10) > mw[0]) {
+          var mf = mw[0], mt = mw[1], mcust = 'c' + (PEOPLE.length + 1 + Math.floor(r() * (NC - PEOPLE.length)));
+          var mq = quote(s, { car: car.id, pd: isoDT(mf), rd: isoDT(mt), pl: 'pg', rl: 'pg', months: mw[2], payFull: true });
+          n += 1 + Math.floor(r() * 3);
+          s.bookings.push({ id: 'b' + n, code: 'RC-' + n, car: car.id, customer: mcust, pd: isoDT(mf), rd: isoDT(mt), pl: 'pg', rl: 'pg', months: mw[2],
+            full: false, seats: [0, 0, 0], driver: false, green: false, payFull: true, total: mq.total, paid: mt < today ? mq.total : (mf <= today ? mq.total : mq.now),
+            status: mt < today ? 'returned' : (mf <= today ? 'out' : 'confirmed'), source: r() < 0.5 ? 'phone' : 'wa', note: '', flight: '', created: isoDT(addDays(mf, -5 - Math.floor(r() * 10))) });
+          d = addDays(mt, 2 + Math.floor(r() * 5)); mw = null; jumped = jumped || mt >= today; continue;
+        }
         if (!jumped && d >= addDays(today, -2)) {
           jumped = true;
           if (r() < 0.7) { d = addDays(today, 9 + Math.floor(r() * 18)); continue; }
         }
+        if (car.monthly && car.monthly.on && ci % 3 === 0 && d > addDays(today, 3)) break;
         var len = 2 + Math.floor(r() * 8);
         var gap = 1 + Math.floor(r() * 7) + (d > today ? 6 + Math.floor(r() * 10) : 0);
         var from = new Date(d); from.setHours([8, 9, 10, 11, 12, 14, 16, 18][Math.floor(r() * 8)], 0);
@@ -112,6 +138,22 @@
       if (r() < 0.25) s.costs.push({ id: 'k' + ci + 'g', car: car.id, date: iso(addDays(today, -100 - Math.floor(r() * 50))), cat: 'repair', amount: 120 + Math.floor(r() * 380), note: 'Ogrebotina na vratima' });
       if (ci % 3 === 0) s.costs.push({ id: 'k' + ci + 'd', car: car.id, date: iso(addDays(today, -40 - Math.floor(r() * 30))), cat: 'insurance', amount: YEARLY[car.cls], note: 'Registracija i osiguranje' });
     });
+    var used = {};
+    Object.keys(s.customers).forEach(function (k, i) {
+      var c = s.customers[k], cd = memberCode(c), x = 1;
+      while (used[cd]) cd = memberCode(c) + (x++);
+      used[cd] = 1; c.code = cd;
+      if (i >= PEOPLE.length && r() < 0.08) c.ref = 'c' + (3 + Math.floor(r() * (PEOPLE.length - 2)));
+    });
+    var annaRefs = 0;
+    Object.keys(s.customers).forEach(function (k, i) {
+      if (annaRefs >= 3 || i < 60) return;
+      var c = s.customers[k];
+      if (!c.ref && s.bookings.some(function (b) { return b.customer === k && b.status === 'returned'; })) { c.ref = 'c2'; annaRefs++; }
+    });
+    s.customers.c299.ref = 'c2';
+    var ab = s.bookings.filter(function (b) { return b.customer === 'c2' && b.status === 'returned'; });
+    if (ab.length > 1) { var lastA = ab[ab.length - 1]; lastA.credit = 10; lastA.disc = Math.round(lastA.total * 0.05); lastA.total -= lastA.credit + lastA.disc; lastA.paid = lastA.total; }
     s.blocks.push({ id: 'x1', car: 'renault-megane', from: iso(addDays(today, 3)), to: iso(addDays(today, 6)), note: 'Servis' });
     s.bookings.sort(function (a, b) { return a.pd < b.pd ? -1 : 1; });
     return s;
@@ -120,7 +162,7 @@
   function load() {
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { raw = null; }
-    if (!raw || raw.v !== 1 || !raw.cars) { raw = seed(); save(raw); }
+    if (!raw || raw.v !== 3 || !raw.cars) { raw = seed(); save(raw); }
     return raw;
   }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
@@ -151,12 +193,16 @@
   }
   function nightHour(dt) { var d = parse(dt); if (!d) return false; var h = d.getHours() + d.getMinutes() / 60; return h < 7 || h >= 22; }
 
+  function monthlyOk(car) { return !!(car && car.monthly && car.monthly.on && car.monthly.price > 0); }
   function quote(s, o) {
     var car = carById(s, o.car), st = s.settings;
     var n = days(o.pd, o.rd);
-    var q = { car: o.car, days: n, full: !!o.full, seats: (o.seats || [0, 0, 0]).slice(0, 3), driver: !!o.driver, green: !!o.green, payFull: !!o.payFull };
+    var q = { car: o.car, days: n, full: !!o.full, seats: (o.seats || [0, 0, 0]).slice(0, 3), driver: !!o.driver, green: !!o.green, payFull: !!o.payFull, months: 0 };
     if (!car || !n) { q.total = 0; q.now = 0; q.later = 0; q.lines = []; return q; }
-    q.rent = rent(s, car, o.pd, n);
+    if (o.months && monthlyOk(car)) { q.months = Math.max(1, Math.min(12, o.months | 0)); q.rent = car.monthly.price * q.months; }
+    else q.rent = rent(s, car, o.pd, n);
+    q.discPct = Math.max(0, Math.min(50, +o.disc || 0));
+    q.disc = Math.round(q.rent * q.discPct / 100);
     q.perDay = Math.round(q.rent / n);
     q.fullIns = q.full ? s.fullIns[car.cls] * n : 0;
     var seatCount = q.seats[0] + q.seats[1] + q.seats[2];
@@ -166,7 +212,9 @@
     q.delivery = (lp ? lp.fee : 0) + (lr ? lr.fee : 0);
     q.night = (nightHour(o.pd) ? st.nightFee : 0) + (nightHour(o.rd) ? st.nightFee : 0);
     q.greenSum = q.green ? st.greenCard : 0;
-    q.total = q.rent + q.fullIns + q.seatSum + q.driverSum + q.delivery + q.night + q.greenSum;
+    q.total = q.rent - q.disc + q.fullIns + q.seatSum + q.driverSum + q.delivery + q.night + q.greenSum;
+    q.credit = Math.max(0, Math.min(Math.round(+o.credit || 0), q.total));
+    q.total -= q.credit;
     q.deposit = q.full ? 0 : s.deposit[car.cls];
     q.now = q.payFull ? q.total : Math.ceil(q.total * st.prepay / 100);
     q.later = q.total - q.now;
@@ -201,7 +249,7 @@
   function fmtDate(d, lang, opt) {
     if (typeof d === 'string') d = parse(d);
     if (!d) return '';
-    try { return new Intl.DateTimeFormat(LOC[lang] || 'en-GB', opt || { day: 'numeric', month: 'short' }).format(d); }
+    try { var o = new Intl.DateTimeFormat(LOC[lang] || 'en-GB', opt || { day: 'numeric', month: 'short' }).format(d); return lang === 'me' ? o.replace(/ponedeljak/g, 'ponedjeljak').replace(/sreda/g, 'srijeda').replace(/\bsre\b/g, 'sri') : o; }
     catch (e) { return iso(d); }
   }
   function plural(n, forms, lang) {
@@ -257,7 +305,78 @@
 
   function code() { return 'RC-' + String(Date.now()).slice(-5); }
 
+  var LEVELS = ['start', 'silver', 'gold', 'platinum'];
+  function member(s, id) {
+    var c = s.customers[id]; if (!c) return null;
+    var L = s.settings.loyalty || { levels: [[0, 0]], friendPct: 0, bonus: 0 };
+    var bk = s.bookings.filter(function (b) { return b.customer === id; }).sort(function (a, b) { return a.pd < b.pd ? 1 : -1; });
+    var dsum = 0, saved = 0, used = 0;
+    bk.forEach(function (b) { if (b.status === 'returned') dsum += days(b.pd, b.rd); if (b.status !== 'cancelled') { saved += (b.disc || 0) + (b.credit || 0); used += b.credit || 0; } });
+    var lv = 0; L.levels.forEach(function (x, i) { if (dsum >= x[0]) lv = i; });
+    var nx = L.levels[lv + 1];
+    var refs = Object.keys(s.customers).filter(function (k) { return s.customers[k].ref === id; });
+    var done = refs.filter(function (k) { return s.bookings.some(function (b) { return b.customer === k && b.status === 'returned'; }); }).length;
+    return { c: c, days: dsum, level: lv, key: LEVELS[lv] || 'start', pct: L.levels[lv][1], next: nx ? { days: nx[0], left: nx[0] - dsum, pct: nx[1], key: LEVELS[lv + 1] } : null,
+      refs: refs.length, refsDone: done, credit: Math.max(0, done * L.bonus - used), saved: saved, bookings: bk };
+  }
+  function byCode(s, code) {
+    code = String(code || '').trim().toUpperCase(); if (!code) return null;
+    for (var k in s.customers) if (s.customers[k].code === code) return s.customers[k];
+    return null;
+  }
+  function byContact(s, v) {
+    v = String(v || '').trim().toLowerCase(); if (!v) return null;
+    var dg = v.replace(/\D/g, '');
+    for (var k in s.customers) {
+      var c = s.customers[k];
+      if (v.indexOf('@') > -1 ? (c.email || '').toLowerCase() === v : (dg.length >= 7 && c.phone.replace(/\D/g, '') === dg)) return c;
+    }
+    return null;
+  }
+  var COUNTRIES = {
+    HR: { en: 'Croatia', me: 'Hrvatska', ru: 'Хорватия', de: 'Kroatien' }, BA: { en: 'Bosnia and Herzegovina', me: 'Bosna i Hercegovina', ru: 'Босния и Герцеговина', de: 'Bosnien und Herzegowina' },
+    RS: { en: 'Serbia', me: 'Srbija', ru: 'Сербия', de: 'Serbien' }, AL: { en: 'Albania', me: 'Albanija', ru: 'Албания', de: 'Albanien' },
+    MK: { en: 'North Macedonia', me: 'Sjeverna Makedonija', ru: 'Северная Македония', de: 'Nordmazedonien' }, XK: { en: 'Kosovo', me: 'Kosovo', ru: 'Косово', de: 'Kosovo' },
+    GR: { en: 'Greece', me: 'Grčka', ru: 'Греция', de: 'Griechenland' }, BG: { en: 'Bulgaria', me: 'Bugarska', ru: 'Болгария', de: 'Bulgarien' }
+  };
+  function custLang(c, b) {
+    if (c && c.lang && /^(en|me|ru|de)$/.test(c.lang)) return c.lang;
+    if (b && b.lang && /^(en|me|ru|de)$/.test(b.lang)) return b.lang;
+    var k = (c && c.country) || '';
+    if (/^(ME|RS|BA|HR)$/.test(k)) return 'me';
+    if (/^(RU|BY|KZ)$/.test(k)) return 'ru';
+    if (/^(DE|AT|CH)$/.test(k)) return 'de';
+    return 'en';
+  }
+
+  var EQ = ['cp', 'aa', 'nav', 'cam', 'pdc', 'cc', 'awd'];
+  function chatCtx(s, lang, t) {
+    var m = t ? parse(t.pd).getMonth() : new Date().getMonth(), st = s.settings, cut = function (v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, n); };
+    var terms = {};
+    ['seatDay', 'seatMax', 'driverDay', 'driverMax', 'nightFee', 'greenCard', 'age', 'licenceYears', 'freeCancelHours', 'prepay'].forEach(function (k) { terms[k] = Math.round(+st[k] || 0); });
+    terms.deposit = s.deposit; terms.fullIns = s.fullIns;
+    var ly = st.loyalty || { levels: [[0, 0]], friendPct: 0, bonus: 0 };
+    return {
+      company: cut(st.company || 'Rent a Car', 60), phone: st.phone, hours: st.hours, today: iso(new Date()),
+      cars: s.cars.filter(function (c) { return c.active !== false; }).slice(0, 60).map(function (c) {
+        var p = c.spec || {};
+        return { id: c.id, name: cut(c.name, 60), cls: c.cls, seats: +c.seats, bags: +c.bags, gear: c.gear, fuel: c.fuel, price: Math.round(c.prices[m]), busy: t ? busy(s, c.id, t.pd, t.rd) : false,
+          year: +c.year || 0, doors: +c.doors || 0, monthly: monthlyOk(c) ? Math.round(c.monthly.price) : 0,
+          spec: c.spec ? { engine: cut(p.engine, 30), hp: Math.round(+p.hp || 0), cons: Math.round((+p.cons || 0) * 10) / 10, boot: Math.round(+p.boot || 0), abg: Math.round(+p.abg || 0), ac: p.ac === 'a' ? 'a' : 'm', isofix: !!p.isofix,
+            eq: EQ.filter(function (k) { return p[k]; }) } : null };
+      }),
+      locs: s.locations.slice(0, 20).map(function (l) { return { id: l.id, name: cut(l.name[lang] || l.name.en, 60), fee: Math.round(+l.fee || 0), info: cut(l.info, 300) }; }),
+      terms: terms,
+      tiers: (st.tiers || []).slice(0, 8).map(function (x) { return [Math.round(+x[0]), Math.round(+x[1] * 100) / 100]; }),
+      abroad: (st.abroad || []).slice(0, 10).map(function (k) { return (COUNTRIES[k] || {}).en || k; }),
+      loyalty: { levels: ly.levels.slice(0, 6).map(function (x) { return [Math.round(+x[0]), Math.round(+x[1])]; }), friendPct: Math.round(+ly.friendPct || 0), bonus: Math.round(+ly.bonus || 0) },
+      kb: (s.kb || []).filter(function (x) { return x && x.q && x.a; }).slice(0, 40).map(function (x) { return { q: cut(x.q, 200), a: cut(x.a, 600) }; }),
+      trip: t ? { pl: t.pl, pd: t.pd, rd: t.rd, days: days(t.pd, t.rd) } : null
+    };
+  }
+
   window.RC = { KEY: KEY, load: load, save: save, reset: reset, seed: seed, carById: carById, locById: locById,
     days: days, rent: rent, fromPrice: fromPrice, quote: quote, busy: busy, money: money, fmtDate: fmtDate,
-    plural: plural, carArt: carArt, iso: iso, isoDT: isoDT, parse: parse, addDays: addDays, code: code, pad: pad, tier: tier };
+    plural: plural, carArt: carArt, iso: iso, isoDT: isoDT, parse: parse, addDays: addDays, code: code, pad: pad, tier: tier,
+    addMonths: addMonths, monthlyOk: monthlyOk, chatCtx: chatCtx, member: member, byCode: byCode, byContact: byContact, memberCode: memberCode, LEVELS: LEVELS, COUNTRIES: COUNTRIES, custLang: custLang };
 })();
