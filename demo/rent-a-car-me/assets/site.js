@@ -659,5 +659,11 @@
     onTrip = renderFleet;
   }
   if (page === 'book') { renderBook(); bindBook(); onTrip = renderBook; }
-  window.addEventListener('storage', function (e) { if (e.key === R.KEY) { S = R.load(); if (page === 'home') renderHome(); if (page === 'fleet') renderFleet(); if (page === 'book') renderBook(); if (page === 'account') renderAccount(); } });
+  window.addEventListener('storage', function (e) {
+    if (!R.fromOtherTab(e)) return;
+    S = R.load();
+    var keep = $$('details.sp').map(function (d) { return d.open; });
+    if (page === 'home') renderHome(); if (page === 'fleet') renderFleet(); if (page === 'book') renderBook(); if (page === 'account') renderAccount();
+    $$('details.sp').forEach(function (d, i) { if (keep[i]) d.open = true; });
+  });
 })();

@@ -44,7 +44,7 @@
 
   function seed() {
     var s = clone(D);
-    s.v = 4;
+    s.v = VER;
     s.bookings = [];
     s.customers = {};
     s.costs = [];
@@ -167,10 +167,18 @@
     return s;
   }
 
+  var VER = 4;
+  function fromOtherTab(e) {
+    if (e.key !== KEY) return false;
+    var nv = null;
+    try { nv = JSON.parse(e.newValue || 'null'); } catch (x) { nv = null; }
+    if (!nv || nv.v !== VER || !nv.cars) { if (nv && nv.v > VER) location.reload(); return false; }
+    return true;
+  }
   function load() {
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { raw = null; }
-    if (!raw || raw.v !== 4 || !raw.cars) { raw = seed(); save(raw); }
+    if (!raw || raw.v !== VER || !raw.cars) { raw = seed(); save(raw); }
     return raw;
   }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
@@ -383,7 +391,7 @@
     };
   }
 
-  window.RC = { KEY: KEY, load: load, save: save, reset: reset, seed: seed, carById: carById, locById: locById,
+  window.RC = { KEY: KEY, VER: VER, fromOtherTab: fromOtherTab, load: load, save: save, reset: reset, seed: seed, carById: carById, locById: locById,
     days: days, rent: rent, fromPrice: fromPrice, quote: quote, busy: busy, money: money, fmtDate: fmtDate,
     plural: plural, carArt: carArt, iso: iso, isoDT: isoDT, parse: parse, addDays: addDays, code: code, pad: pad, tier: tier,
     addMonths: addMonths, monthlyOk: monthlyOk, chatCtx: chatCtx, member: member, byCode: byCode, byContact: byContact, memberCode: memberCode, LEVELS: LEVELS, COUNTRIES: COUNTRIES, custLang: custLang };
