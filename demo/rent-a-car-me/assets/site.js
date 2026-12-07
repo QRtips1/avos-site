@@ -342,7 +342,7 @@
       var cs = list.filter(function (c) { return c.cls === k; });
       if (!cs.length) return '';
       cs.sort(function (a, b) { return R.fromPrice(S, a) - R.fromPrice(S, b); });
-      return '<a class="class-tile" href="' + B.dataset.fleet + qs({ cls: k }) + '">' + R.carArt(cs[0], clsName(k)) + '<b>' + esc(clsName(k)) + '</b><span>' + esc(T.from) + ' <strong>' + M(R.fromPrice(S, cs[0])) + '</strong> ' + esc(T.per_day) + '</span></a>';
+      return '<a class="class-tile" href="' + B.dataset.fleet + qs({ cls: k }) + '">' + ((window.RC_DEFAULTS.classPhotos || {})[k] ? '<img class="cls-ph" src="' + window.RC_DEFAULTS.classPhotos[k] + '" alt="" width="640" height="360" loading="lazy">' : R.carArt(cs[0], clsName(k))) + '<b>' + esc(clsName(k)) + '</b><span>' + esc(T.from) + ' <strong>' + M(R.fromPrice(S, cs[0])) + '</strong> ' + esc(T.per_day) + '</span></a>';
     }).join('');
     var l = tripLine();
     $('#trip-line').textContent = l.place + ', ' + l.when;
