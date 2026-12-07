@@ -1,0 +1,16 @@
+{
+ "name": "Rent a Car Admin",
+ "short_name": "Admin",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F5F7F4",
+ "theme_color": "#0D6874",
+ "icons": [
+  {
+   "src": "../assets/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+(function () {
+  var KEY = 'rc-demo-v1';
+  var D = window.RC_DEFAULTS;
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function isoDT(d) { return iso(d) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function parse(s) {
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s);
+    if (!m) return null;
+    return new Date(+m[1], +m[2] - 1, +m[3], m[4] ? +m[4] : 0, m[5] ? +m[5] : 0);
+  }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+
+  function rng(seed) {
+    return function () { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  }
+
+  var PEOPLE = [
+    ['Marko Petrović', 'ME', '+382 69 000 412'], ['Anna Schneider', 'DE', '+49 151 000 2840'],
+    ['Ivan Smirnov', 'RU', '+7 916 000 1837'], ['James Walker', 'GB', '+44 7700 000 318'],
+    ['Ana Vuković', 'ME', '+382 67 000 905'], ['Lukas Becker', 'DE', '+49 160 000 7731'],
+    ['Olga Ivanova', 'RU', '+7 925 000 4410'], ['Sofia Rossi', 'IT', '+39 347 000 2291'],
+    ['Milan Jovanović', 'RS', '+381 64 000 3381'], ['Emma Johnson', 'GB', '+44 7700 000 925'],
+    ['Dmitry Kuznetsov', 'RU', '+7 903 000 6624'], ['Jelena Popović', 'ME', '+382 68 000 177'],
+    ['Thomas Müller', 'AT', '+43 664 000 5512'], ['Katarzyna Nowak', 'PL', '+48 601 000 448'],
+    ['Nikola Đurović', 'ME', '+382 69 000 860'], ['Elena Morozova', 'RU', '+7 977 000 2093'],
+    ['Daniel Svensson', 'SE', '+46 70 000 3150'], ['Amir Hodžić', 'BA', '+387 61 000 274'],
+    ['Laura Fischer', 'DE', '+49 176 000 6680'], ['Aleksandr Volkov', 'RU', '+7 911 000 5036'],
+    ['Petra Horvat', 'HR', '+385 91 000 7710'], ['Sarah Cohen', 'IL', '+972 50 000 6143'],
+    ['Stefan Ilić', 'RS', '+381 63 000 9142'], ['Marta Kowalska', 'PL', '+48 512 000 803']
+  ];
+  var PURCHASE = { mini: 12500, economy: 15500, compact: 21000, suv: 29000, premium: 43000, van: 36000 };
+  var YEARLY = { mini: 650, economy: 700, compact: 850, suv: 1000, premium: 1500, van: 1200 };
+
+  function seed() {
+    var s = clone(D);
+    s.v = 1;
+    s.bookings = [];
+    s.customers = {};
+    s.costs = [];
+    s.blocks = [];
+    var r = rng(20261207);
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    PEOPLE.forEach(function (p, i) {
+      s.customers['c' + (i + 1)] = { id: 'c' + (i + 1), name: p[0], country: p[1], phone: p[2], email: '', tag: '', note: '', created: iso(addDays(today, -200 + i * 5)) };
+    });
+    var POOL = {
+      ME: [['Marko', 'Nikola', 'Luka', 'Vuk', 'Danilo', 'Milica', 'Jovana', 'Tamara', 'Sara', 'Ivana'], ['Radović', 'Kovačević', 'Vujović', 'Bulatović', 'Šćepanović', 'Perović', 'Knežević', 'Raičević', 'Lalić', 'Bojović'], '+382 6%d 000 %03d'],
+      RS: [['Stefan', 'Nemanja', 'Dragan', 'Jelena', 'Milena', 'Ana'], ['Nikolić', 'Stojanović', 'Pavlović', 'Ristić', 'Marić', 'Savić'], '+381 6%d 000 %03d'],
+      DE: [['Jonas', 'Leon', 'Felix', 'Paul', 'Mia', 'Hannah', 'Lena', 'Julia'], ['Weber', 'Wagner', 'Hoffmann', 'Schulz', 'Koch', 'Richter', 'Klein', 'Braun'], '+49 15%d 000 %04d'],
+      RU: [['Sergey', 'Andrey', 'Pavel', 'Mikhail', 'Artem', 'Maria', 'Natalia', 'Yulia', 'Ekaterina', 'Anastasia'], ['Popov', 'Sokolov', 'Lebedev', 'Kozlov', 'Novikov', 'Orlov', 'Pavlov', 'Belov'], '+7 91%d 000 %04d', 5],
+      GB: [['Oliver', 'Harry', 'George', 'Jack', 'Charlotte', 'Amelia', 'Emily', 'Grace'], ['Smith', 'Taylor', 'Wilson', 'Evans', 'Roberts', 'Clarke', 'Hughes', 'Wright'], '+44 7700 %d00 %03d'],
+      IT: [['Marco', 'Luca', 'Matteo', 'Giulia', 'Chiara', 'Francesca'], ['Bianchi', 'Romano', 'Colombo', 'Ricci', 'Greco', 'Conti'], '+39 34%d 000 %04d'],
+      FR: [['Louis', 'Hugo', 'Jules', 'Camille', 'Léa', 'Chloé'], ['Martin', 'Bernard', 'Dubois', 'Moreau', 'Laurent', 'Lefèvre'], '+33 6 %d0 00 %04d'],
+      TR: [['Emre', 'Burak', 'Elif', 'Zeynep'], ['Yılmaz', 'Kaya', 'Demir', 'Şahin'], '+90 53%d 000 %04d']
+    };
+    var CTRY = ['ME', 'ME', 'RS', 'DE', 'DE', 'RU', 'RU', 'RU', 'GB', 'IT', 'FR', 'TR'];
+    var NC = 300;
+    for (var ci2 = PEOPLE.length + 1; ci2 <= NC; ci2++) {
+      var cc = CTRY[Math.floor(r() * CTRY.length)], pl2 = POOL[cc];
+      var fi = Math.floor(r() * pl2[0].length), first = pl2[0][fi], last = pl2[1][Math.floor(r() * pl2[1].length)];
+      if (pl2[3] && fi >= pl2[3]) last += 'a';
+      var num = String(Math.floor(r() * 9000) + 100);
+      var ph = pl2[2].replace('%d', String(1 + Math.floor(r() * 8))).replace(/%0(\d)d/, function (m, k) { while (num.length < +k) num = '0' + num; return num.slice(-k); });
+      s.customers['c' + ci2] = { id: 'c' + ci2, name: first + ' ' + last, country: cc, phone: ph, email: '', tag: '', note: '', created: iso(addDays(today, -260 + Math.floor(r() * 250))) };
+    }
+    s.customers.c2.tag = 'vip'; s.customers.c7.tag = 'regular'; s.customers.c11.tag = 'regular'; s.customers.c16.tag = 'bad';
+    s.customers.c2.note = 'Uvijek uzima SUV, dolazi avionom iz Minhena.';
+    s.customers.c16.note = 'Vratila auto s praznim rezervoarom i oštećenim branikom.';
+    var n = 1000;
+    s.cars.forEach(function (car, ci) {
+      var d = addDays(today, -200 + Math.floor(r() * 6)), jumped = false;
+      while (d < addDays(today, 45)) {
+        if (!jumped && d >= addDays(today, -2)) {
+          jumped = true;
+          if (r() < 0.7) { d = addDays(today, 9 + Math.floor(r() * 18)); continue; }
+        }
+        var len = 2 + Math.floor(r() * 8);
+        var gap = 1 + Math.floor(r() * 7) + (d > today ? 6 + Math.floor(r() * 10) : 0);
+        var from = new Date(d); from.setHours([8, 9, 10, 11, 12, 14, 16, 18][Math.floor(r() * 8)], 0);
+        var to = addDays(from, len); to.setHours([9, 10, 12, 15, 17, 19][Math.floor(r() * 6)], 0);
+        var cust = 'c' + (r() < 0.2 ? 1 + Math.floor(r() * PEOPLE.length) : PEOPLE.length + 1 + Math.floor(r() * (NC - PEOPLE.length)));
+        var locs = ['tgd', 'tgd', 'tgd', 'pg', 'tiv', 'tiv', 'bud', 'kot', 'bar'];
+        var pl = locs[Math.floor(r() * locs.length)];
+        var full = r() < 0.4;
+        var q = quote(s, { car: car.id, pd: isoDT(from), rd: isoDT(to), pl: pl, rl: pl, full: full, seats: [r() < 0.15 ? 1 : 0, r() < 0.12 ? 1 : 0, 0], driver: r() < 0.2, green: r() < 0.08, payFull: r() < 0.5 });
+        var status, paid;
+        if (to < today) { status = 'returned'; paid = q.total; }
+        else if (from <= today) { status = 'out'; paid = q.total; }
+        else { status = r() < 0.05 ? 'new' : 'confirmed'; paid = q.now; }
+        if (ci % 9 === 4 && from > today && r() < 0.3) { status = 'cancelled'; paid = 0; }
+        n += 1 + Math.floor(r() * 3);
+        s.bookings.push({ id: 'b' + n, code: 'RC-' + n, car: car.id, customer: cust, pd: isoDT(from), rd: isoDT(to), pl: pl, rl: pl,
+          full: q.full, seats: q.seats, driver: q.driver, green: q.green, payFull: q.payFull, total: q.total, paid: paid,
+          status: status, source: r() < 0.7 ? 'web' : (r() < 0.5 ? 'wa' : 'phone'), note: '', flight: '', created: isoDT(addDays(from, -3 - Math.floor(r() * 30))) });
+        d = addDays(to, gap);
+      }
+      var bought = new Date(car.year, Math.floor(r() * 4) + 2, 1);
+      var monthsOwned = Math.max(1, (today.getFullYear() - bought.getFullYear()) * 12 + today.getMonth() - bought.getMonth());
+      car.purchase = Math.round(PURCHASE[car.cls] * (0.85 + r() * 0.3) / 100) * 100;
+      car.bought = iso(bought);
+      car.incomeBefore = Math.round(car.prices[3] * 13 * Math.max(0, monthsOwned - 7) * (0.8 + r() * 0.3) / 10) * 10;
+      car.costsBefore = Math.round((YEARLY[car.cls] * monthsOwned / 12 + monthsOwned * 35) / 10) * 10;
+      s.costs.push({ id: 'k' + ci + 'a', car: car.id, date: iso(addDays(today, -60 - Math.floor(r() * 20))), cat: 'service', amount: 80 + Math.floor(r() * 120), note: 'Mali servis' });
+      if (r() < 0.5) s.costs.push({ id: 'k' + ci + 'b', car: car.id, date: iso(addDays(today, -25 - Math.floor(r() * 20))), cat: 'tyres', amount: 240 + Math.floor(r() * 200), note: 'Zimske gume' });
+      for (var w = 0; w < 7; w++) s.costs.push({ id: 'k' + ci + 'w' + w, car: car.id, date: iso(addDays(today, -5 - w * 30 - Math.floor(r() * 20))), cat: 'wash', amount: 15 + Math.floor(r() * 25), note: '' });
+      s.costs.push({ id: 'k' + ci + 'e', car: car.id, date: iso(addDays(today, -150 - Math.floor(r() * 30))), cat: 'service', amount: 90 + Math.floor(r() * 160), note: 'Servis prije sezone' });
+      if (r() < 0.6) s.costs.push({ id: 'k' + ci + 'f', car: car.id, date: iso(addDays(today, -185 - Math.floor(r() * 12))), cat: 'tyres', amount: 220 + Math.floor(r() * 180), note: 'Ljetne gume' });
+      if (r() < 0.25) s.costs.push({ id: 'k' + ci + 'g', car: car.id, date: iso(addDays(today, -100 - Math.floor(r() * 50))), cat: 'repair', amount: 120 + Math.floor(r() * 380), note: 'Ogrebotina na vratima' });
+      if (ci % 3 === 0) s.costs.push({ id: 'k' + ci + 'd', car: car.id, date: iso(addDays(today, -40 - Math.floor(r() * 30))), cat: 'insurance', amount: YEARLY[car.cls], note: 'Registracija i osiguranje' });
+    });
+    s.blocks.push({ id: 'x1', car: 'renault-megane', from: iso(addDays(today, 3)), to: iso(addDays(today, 6)), note: 'Servis' });
+    s.bookings.sort(function (a, b) { return a.pd < b.pd ? -1 : 1; });
+    return s;
+  }
+
+  function load() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { raw = null; }
+    if (!raw || raw.v !== 1 || !raw.cars) { raw = seed(); save(raw); }
+    return raw;
+  }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function reset() { var s = seed(); save(s); return s; }
+
+  function carById(s, id) { for (var i = 0; i < s.cars.length; i++) if (s.cars[i].id === id) return s.cars[i]; return null; }
+  function locById(s, id) { for (var i = 0; i < s.locations.length; i++) if (s.locations[i].id === id) return s.locations[i]; return null; }
+
+  function days(pd, rd) {
+    var a = parse(pd), b = parse(rd);
+    if (!a || !b || b <= a) return 0;
+    var h = (b - a) / 3600000;
+    return Math.max(1, Math.ceil((h - 1) / 24));
+  }
+  function tier(s, n) {
+    var f = 1;
+    (s.settings.tiers || []).forEach(function (t) { if (n >= t[0]) f = t[1]; });
+    return f;
+  }
+  function rent(s, car, pd, n) {
+    var a = parse(pd), sum = 0;
+    for (var i = 0; i < n; i++) sum += car.prices[addDays(a, i).getMonth()];
+    return Math.round(sum * tier(s, n));
+  }
+  function fromPrice(s, car) {
+    var m = new Date().getMonth();
+    return Math.round(car.prices[m] * tier(s, 7));
+  }
+  function nightHour(dt) { var d = parse(dt); if (!d) return false; var h = d.getHours() + d.getMinutes() / 60; return h < 7 || h >= 22; }
+
+  function quote(s, o) {
+    var car = carById(s, o.car), st = s.settings;
+    var n = days(o.pd, o.rd);
+    var q = { car: o.car, days: n, full: !!o.full, seats: (o.seats || [0, 0, 0]).slice(0, 3), driver: !!o.driver, green: !!o.green, payFull: !!o.payFull };
+    if (!car || !n) { q.total = 0; q.now = 0; q.later = 0; q.lines = []; return q; }
+    q.rent = rent(s, car, o.pd, n);
+    q.perDay = Math.round(q.rent / n);
+    q.fullIns = q.full ? s.fullIns[car.cls] * n : 0;
+    var seatCount = q.seats[0] + q.seats[1] + q.seats[2];
+    q.seatSum = seatCount * Math.min(st.seatDay * n, st.seatMax);
+    q.driverSum = q.driver ? Math.min(st.driverDay * n, st.driverMax) : 0;
+    var lp = locById(s, o.pl), lr = locById(s, o.rl || o.pl);
+    q.delivery = (lp ? lp.fee : 0) + (lr ? lr.fee : 0);
+    q.night = (nightHour(o.pd) ? st.nightFee : 0) + (nightHour(o.rd) ? st.nightFee : 0);
+    q.greenSum = q.green ? st.greenCard : 0;
+    q.total = q.rent + q.fullIns + q.seatSum + q.driverSum + q.delivery + q.night + q.greenSum;
+    q.deposit = q.full ? 0 : s.deposit[car.cls];
+    q.now = q.payFull ? q.total : Math.ceil(q.total * st.prepay / 100);
+    q.later = q.total - q.now;
+    return q;
+  }
+
+  function overlaps(a1, a2, b1, b2) { return a1 < b2 && b1 < a2; }
+  function busy(s, carId, pd, rd, except) {
+    var a = parse(pd), b = parse(rd);
+    if (!a || !b) return false;
+    for (var i = 0; i < s.bookings.length; i++) {
+      var k = s.bookings[i];
+      if (k.car !== carId || k.id === except || k.status === 'cancelled') continue;
+      if (overlaps(a, b, parse(k.pd), parse(k.rd))) return true;
+    }
+    for (var j = 0; j < (s.blocks || []).length; j++) {
+      var x = s.blocks[j];
+      if (x.car !== carId) continue;
+      if (overlaps(a, b, parse(x.from), addDays(parse(x.to), 1))) return true;
+    }
+    return false;
+  }
+
+  function money(n, lang) {
+    var neg = n < 0; n = Math.abs(Math.round(n));
+    var sep = lang === 'en' ? ',' : (lang === 'ru' ? ' ' : '.');
+    var s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+    s = lang === 'en' ? '€' + s : s + ' €';
+    return (neg ? '−' : '') + s;
+  }
+  var LOC = { en: 'en-GB', me: 'sr-Latn-ME', ru: 'ru-RU', de: 'de-DE' };
+  function fmtDate(d, lang, opt) {
+    if (typeof d === 'string') d = parse(d);
+    if (!d) return '';
+    try { return new Intl.DateTimeFormat(LOC[lang] || 'en-GB', opt || { day: 'numeric', month: 'short' }).format(d); }
+    catch (e) { return iso(d); }
+  }
+  function plural(n, forms, lang) {
+    if (lang === 'ru' || lang === 'me') {
+      var m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return forms[0];
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return forms[1];
+      return forms[2];
+    }
+    return n === 1 ? forms[0] : forms[1];
+  }
+
+  var SHAPES = {
+    city: { w: [80, 218], r: 17, body: 'M36 92C28 92 26 84 27 76L29 64C31 55 38 50 50 48L70 46C82 30 100 20 126 19L172 19C194 19 208 28 222 44L240 48C258 51 270 60 272 72L274 84C274 90 270 92 264 92L239 92A21 21 0 0 0 197 92L101 92A21 21 0 0 0 59 92Z', win: ['M78 46C88 33 102 26 122 25L140 25L140 46Z', 'M148 25L170 25C188 25 200 32 212 46L148 46Z'], belt: 52, door: [144], head: [264, 58], tail: [33, 60] },
+    hatch: { w: [84, 232], r: 17, body: 'M30 92C22 92 20 84 21 76L23 62C25 54 32 49 44 47L66 45C80 30 98 23 124 22L182 22C200 22 214 30 230 44L256 48C274 51 284 60 285 72L286 84C286 90 282 92 276 92L253 92A21 21 0 0 0 211 92L105 92A21 21 0 0 0 63 92Z', win: ['M74 45C86 33 100 28 122 27L150 27L150 45Z', 'M158 27L180 27C196 27 208 33 220 45L158 45Z'], belt: 51, door: [154], head: [277, 57], tail: [26, 58] },
+    sedan: { w: [80, 236], r: 17, body: 'M22 92C14 92 12 86 12 80L13 70C14 63 20 60 30 59L62 57C78 40 98 29 124 27L178 27C198 27 214 37 232 52L262 55C280 57 292 64 293 74L294 84C294 90 290 92 284 92L257 92A21 21 0 0 0 215 92L101 92A21 21 0 0 0 59 92Z', win: ['M74 56C88 42 102 33 124 32L152 32L152 56Z', 'M160 32L176 32C192 32 206 40 220 55L160 55Z'], belt: 62, door: [156], head: [285, 64], tail: [16, 66] },
+    wagon: { w: [80, 236], r: 17, body: 'M22 92C14 92 12 86 12 80L13 62C14 52 18 40 26 30C30 25 36 24 44 24L178 24C198 24 214 34 232 50L262 54C280 56 292 64 293 74L294 84C294 90 290 92 284 92L257 92A21 21 0 0 0 215 92L101 92A21 21 0 0 0 59 92Z', win: ['M34 50L38 32C40 29 42 29 46 29L96 29L96 50Z', 'M104 29L152 29L152 50Z', 'M160 29L176 29C192 29 206 38 220 50L160 50Z'], belt: 56, door: [100, 156], head: [285, 63], tail: [16, 56] },
+    suv: { w: [82, 234], r: 19, body: 'M24 88C16 88 14 82 14 74L16 48C17 38 22 30 32 26C38 23 44 22 54 22L180 22C198 22 212 30 228 44L260 50C278 53 288 60 289 72L290 80C290 86 286 88 280 88L257 88A23 23 0 0 0 211 88L105 88A23 23 0 0 0 59 88Z', win: ['M30 46L34 32C36 28 40 27 46 27L96 27L96 46Z', 'M104 27L154 27L154 46Z', 'M162 27L178 27C194 27 206 34 218 46L162 46Z'], belt: 53, door: [100, 158], head: [281, 60], tail: [19, 52], rails: true },
+    van: { w: [74, 242], r: 17, body: 'M18 92C12 92 10 88 10 82L10 22C10 14 16 10 26 10L214 10C228 10 236 16 244 26L266 48C280 52 290 60 290 72L291 84C291 90 287 92 281 92L263 92A21 21 0 0 0 221 92L95 92A21 21 0 0 0 53 92Z', win: ['M22 18L84 18L84 44L22 44Z', 'M92 18L152 18L152 44L92 44Z', 'M160 18L212 18C222 18 228 22 234 30L246 44L160 44Z'], belt: 50, door: [88, 156], head: [282, 60], tail: [13, 56] }
+  };
+  SHAPES.suv7 = SHAPES.suv; SHAPES.mpv = SHAPES.wagon;
+
+  function lum(hex) {
+    var h = hex.replace('#', '');
+    var r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  }
+  var uid = 0;
+  function carArt(car, label) {
+    var sh = SHAPES[car.body] || SHAPES.hatch;
+    var id = 'ca' + (++uid);
+    var light = lum(car.color) > 0.72;
+    var out = '<svg class="car-art" viewBox="0 0 300 116" role="img" aria-label="' + (label || car.name).replace(/"/g, '') + '">';
+    out += '<ellipse cx="152" cy="' + (sh.w[0] ? 106 : 106) + '" rx="132" ry="6" class="car-shadow"/>';
+    out += '<clipPath id="' + id + '"><path d="' + sh.body + '"/></clipPath>';
+    out += '<path d="' + sh.body + '" fill="' + car.color + '"' + (light ? ' stroke="rgba(15,34,48,.28)" stroke-width="1"' : '') + '/>';
+    out += '<g clip-path="url(#' + id + ')"><rect x="0" y="' + (sh.belt + 18) + '" width="300" height="40" fill="#000" opacity=".1"/>';
+    out += '<rect x="0" y="' + sh.belt + '" width="300" height="2.2" fill="#fff" opacity=".35"/></g>';
+    sh.win.forEach(function (w) { out += '<path d="' + w + '" class="car-win"/>'; });
+    sh.door.forEach(function (x) { out += '<path d="M' + x + ' ' + (sh.belt - 6) + 'V' + (sh.w ? 86 : 86) + '" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/>'; });
+    if (sh.rails) out += '<path d="M52 19H176" stroke="#1d2329" stroke-width="3" stroke-linecap="round"/>';
+    out += '<ellipse cx="' + sh.head[0] + '" cy="' + sh.head[1] + '" rx="6" ry="3.2" fill="#F7EBC2"/>';
+    out += '<rect x="' + (sh.tail[0] - 3) + '" y="' + (sh.tail[1] - 3) + '" width="6" height="7" rx="2" fill="#C2312F"/>';
+    var cy = car.body === 'suv' || car.body === 'suv7' ? 86 : 90;
+    sh.w.forEach(function (x) {
+      out += '<circle cx="' + x + '" cy="' + cy + '" r="' + sh.r + '" fill="#1C2126"/>';
+      out += '<circle cx="' + x + '" cy="' + cy + '" r="' + (sh.r * 0.56) + '" fill="#C6CED3"/>';
+      out += '<circle cx="' + x + '" cy="' + cy + '" r="' + (sh.r * 0.2) + '" fill="#59636B"/>';
+    });
+    out += '</svg>';
+    return out;
+  }
+
+  function code() { return 'RC-' + String(Date.now()).slice(-5); }
+
+  window.RC = { KEY: KEY, load: load, save: save, reset: reset, seed: seed, carById: carById, locById: locById,
+    days: days, rent: rent, fromPrice: fromPrice, quote: quote, busy: busy, money: money, fmtDate: fmtDate,
+    plural: plural, carArt: carArt, iso: iso, isoDT: isoDT, parse: parse, addDays: addDays, code: code, pad: pad, tier: tier };
+})();
