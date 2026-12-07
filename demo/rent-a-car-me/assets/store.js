@@ -162,12 +162,12 @@
         if (g[1] > 0) s.costs.push({ id: 'g' + (gi++), car: '', date: iso(gm), cat: g[0], amount: g[1], note: g[2] });
       });
     }
-    s.blocks.push({ id: 'x1', car: 'renault-megane', from: iso(addDays(today, 3)), to: iso(addDays(today, 6)), note: 'Servis' });
+    s.blocks.push({ id: 'x1', car: 'skoda-fabia-4', from: iso(addDays(today, 3)), to: iso(addDays(today, 6)), note: 'Servis' });
     s.bookings.sort(function (a, b) { return a.pd < b.pd ? -1 : 1; });
     return s;
   }
 
-  var VER = 4;
+  var VER = 5;
   function fromOtherTab(e) {
     if (e.key !== KEY) return false;
     var nv = null;
@@ -194,6 +194,14 @@
   function nextMonthDay(d, day) { return new Date(d.getFullYear(), d.getMonth() + 1, Math.min(28, day)); }
   function migrate(s) {
     var ch = false, list = Object.keys(s.customers).map(function (k) { return s.customers[k]; });
+    s.phSet = s.phSet || {};
+    D.cars.forEach(function (d) {
+      var k = d.model || d.id;
+      if (!d.photo || s.phSet[k]) return;
+      s.phSet[k] = 1; ch = true;
+      var mine = s.cars.filter(function (c) { return (c.model || c.id) === k; });
+      if (mine.length && !mine.some(function (c) { return c.photo; })) mine[0].photo = d.photo;
+    });
     if (list.some(function (c) { return !c.no || !c.code; })) {
       var n = custNo(s) - 1;
       list.sort(function (a, b) { return (a.created || '') < (b.created || '') ? -1 : ((a.created || '') > (b.created || '') ? 1 : 0); }).forEach(function (c) {
@@ -256,7 +264,38 @@
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function reset() { var s = seed(); save(s); return s; }
 
-  function carById(s, id) { for (var i = 0; i < s.cars.length; i++) if (s.cars[i].id === id) return s.cars[i]; return null; }
+  function unitById(s, id) { for (var i = 0; i < s.cars.length; i++) if (s.cars[i].id === id) return s.cars[i]; return null; }
+  function modelOf(c) { return c.model || c.id; }
+  function models(s) {
+    var out = [], at = {};
+    s.cars.forEach(function (c) {
+      var k = modelOf(c), m = at[k];
+      if (!m) { m = at[k] = { all: [], units: [] }; out.push(m); }
+      m.all.push(c);
+      if (c.active !== false) m.units.push(c.id);
+    });
+    return out.map(function (m) {
+      var rep = m.units.length ? unitById(s, m.units[0]) : m.all[0], x = {};
+      for (var k in rep) x[k] = rep[k];
+      x.id = modelOf(rep); x.units = m.units; x.n = m.units.length; x.total = m.all.length; x.active = m.units.length > 0;
+      x.photo = ''; m.all.some(function (c) { if (c.photo) { x.photo = c.photo; return true; } return false; });
+      return x;
+    });
+  }
+  function carById(s, id) {
+    var u = unitById(s, id);
+    if (u) return u;
+    var ms = models(s);
+    for (var i = 0; i < ms.length; i++) if (ms[i].id === id) return ms[i];
+    return null;
+  }
+  function photoOf(s, c) {
+    if (c.photo) return c.photo;
+    var k = modelOf(c), p = '';
+    s.cars.some(function (x) { if (modelOf(x) === k && x.photo) { p = x.photo; return true; } return false; });
+    return p;
+  }
+  function siblings(s, c) { var k = modelOf(c); return s.cars.filter(function (x) { return x.id !== c.id && modelOf(x) === k; }); }
   function locById(s, id) { for (var i = 0; i < s.locations.length; i++) if (s.locations[i].id === id) return s.locations[i]; return null; }
 
   function days(pd, rd) {
@@ -310,7 +349,20 @@
   }
 
   function overlaps(a1, a2, b1, b2) { return a1 < b2 && b1 < a2; }
-  function busy(s, carId, pd, rd, except) {
+  function unitsOf(s, id) {
+    if (unitById(s, id)) return [id];
+    return s.cars.filter(function (c) { return modelOf(c) === id && c.active !== false; }).map(function (c) { return c.id; });
+  }
+  function freeUnit(s, id, pd, rd, except) {
+    var u = unitsOf(s, id);
+    for (var i = 0; i < u.length; i++) if (!unitBusy(s, u[i], pd, rd, except)) return u[i];
+    return null;
+  }
+  function busy(s, id, pd, rd, except) {
+    if (!parse(pd) || !parse(rd)) return false;
+    return !freeUnit(s, id, pd, rd, except);
+  }
+  function unitBusy(s, carId, pd, rd, except) {
     var a = parse(pd), b = parse(rd);
     if (!a || !b) return false;
     for (var i = 0; i < s.bookings.length; i++) {
@@ -446,10 +498,10 @@
     var ly = st.loyalty || { levels: [[0, 0]], friendPct: 0, bonus: 0 };
     return {
       company: cut(st.company || 'Rent a Car', 60), phone: st.phone, hours: st.hours, today: iso(new Date()),
-      cars: s.cars.filter(function (c) { return c.active !== false; }).slice(0, 60).map(function (c) {
+      cars: models(s).filter(function (c) { return c.active; }).slice(0, 60).map(function (c) {
         var p = c.spec || {};
         return { id: c.id, name: cut(c.name, 60), cls: c.cls, seats: +c.seats, bags: +c.bags, gear: c.gear, fuel: c.fuel, price: Math.round(c.prices[m]), busy: t ? busy(s, c.id, t.pd, t.rd) : false,
-          year: +c.year || 0, doors: +c.doors || 0, monthly: monthlyOk(c) ? Math.round(c.monthly.price) : 0,
+          year: +c.year || 0, doors: +c.doors || 0, n: c.n, monthly: monthlyOk(c) ? Math.round(c.monthly.price) : 0,
           spec: c.spec ? { engine: cut(p.engine, 30), hp: Math.round(+p.hp || 0), cons: Math.round((+p.cons || 0) * 10) / 10, boot: Math.round(+p.boot || 0), abg: Math.round(+p.abg || 0), ac: ['a', 'm', 'n'].indexOf(p.ac) > -1 ? p.ac : 'm', isofix: !!p.isofix,
             eq: EQ.filter(function (k) { return p[k]; }) } : null };
       }),
@@ -463,7 +515,7 @@
     };
   }
 
-  window.RC = { KEY: KEY, VER: VER, fromOtherTab: fromOtherTab, newCustomer: newCustomer, nextMonthDay: nextMonthDay, qrSvg: qrSvg, refUrl: refUrl, load: load, save: save, reset: reset, seed: seed, carById: carById, locById: locById,
+  window.RC = { KEY: KEY, VER: VER, fromOtherTab: fromOtherTab, newCustomer: newCustomer, nextMonthDay: nextMonthDay, qrSvg: qrSvg, refUrl: refUrl, load: load, save: save, reset: reset, seed: seed, carById: carById, unitById: unitById, models: models, modelOf: modelOf, photoOf: photoOf, siblings: siblings, freeUnit: freeUnit, locById: locById,
     days: days, rent: rent, fromPrice: fromPrice, quote: quote, busy: busy, money: money, fmtDate: fmtDate,
     plural: plural, carArt: carArt, iso: iso, isoDT: isoDT, parse: parse, addDays: addDays, code: code, pad: pad, tier: tier,
     addMonths: addMonths, monthlyOk: monthlyOk, chatCtx: chatCtx, member: member, byCode: byCode, byContact: byContact, memberCode: memberCode, LEVELS: LEVELS, COUNTRIES: COUNTRIES, custLang: custLang };

@@ -320,7 +320,7 @@
       '<div class="car-body"><' + HL + '>' + esc(c.name) + '</' + HL + '>' + specs(c) + (busy ? '<p class="busy-note">' + esc(T.busy) + '</p>' : '') +
       '<div class="price-row"><div class="price"><b>' + M(per) + ' <small>' + esc(mon ? T.per_month : T.per_day) + '</small></b><span>' + fmt(T.total_for, { sum: M(sum), days: mon ? monTxt(trip.mn) : daysTxt(n) }) + '</span></div>' + act + '</div>' + specList(c) + '</div></article>';
   }
-  function active() { return S.cars.filter(function (c) { return c.active !== false && (!trip.mn || R.monthlyOk(c)); }); }
+  function active() { return R.models(S).filter(function (c) { return c.active && (!trip.mn || R.monthlyOk(c)); }); }
 
   function renderExtras() {
     var ex = { seat: M(st.seatDay) + ' ' + T.per_day + '<small>' + fmt(T.max, { sum: M(st.seatMax) }) + '</small>',
@@ -381,7 +381,7 @@
     list.forEach(function (c) { c._p = tripPrice(c); c._b = R.busy(S, c.id, trip.pd, trip.rd); });
     list.sort(function (a, b) { return (a._b - b._b) || (sort === 'high' ? b._p - a._p : a._p - b._p); });
     $('#fleet').innerHTML = list.map(card).join('');
-    $('#count').textContent = list.length + ' ' + R.plural(list.length, T._plural.car, lang);
+    $('#count').textContent = list.length + ' ' + R.plural(list.length, T._plural.model, lang);
     $('#empty').hidden = list.length > 0;
     var q = new URLSearchParams(location.search); if (filt.cls) q.set('cls', filt.cls); else q.delete('cls');
     history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : ''));
@@ -525,7 +525,7 @@
       cust = R.newCustomer(S, { name: name, phone: phone, email: email, country: sel ? sel.textContent.split(' ')[0] : '', ref: opt.ref || '', lang: lang });
     } else { cust.email = cust.email || email; if (!cust.code) cust.code = newCode(cust); }
     var code = R.code();
-    S.bookings.push({ id: 'b' + Date.now(), code: code, car: carId, customer: cust.id, pd: trip.pd, rd: trip.rd, pl: trip.pl, rl: trip.rl, months: q.months, disc: q.disc, credit: q.credit,
+    S.bookings.push({ id: 'b' + Date.now(), code: code, car: R.freeUnit(S, carId, trip.pd, trip.rd) || carId, customer: cust.id, pd: trip.pd, rd: trip.rd, pl: trip.pl, rl: trip.rl, months: q.months, disc: q.disc, credit: q.credit,
       full: q.full, seats: q.seats, driver: q.driver, green: q.green, payFull: q.payFull, total: q.total, paid: q.now, status: 'new',
       source: 'web', note: $('#note').value.trim(), flight: $('#flight').value.trim(), email: email, lang: lang, created: R.isoDT(new Date()) });
     R.save(S); setMe(cust.id);
