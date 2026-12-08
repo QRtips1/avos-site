@@ -14,7 +14,7 @@ AGENTS = {
 }
 
 
-def get(url, ua):
+def get_once(url, ua):
     req = urllib.request.Request(url + ("&" if "?" in url else "?") + f"cb={int(time.time())}", headers={"User-Agent": ua})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -23,6 +23,25 @@ def get(url, ua):
         return e.code, ""
     except Exception as e:
         return 0, str(e)
+
+
+retried = set()
+retry_budget = [600]  # seconds of waiting for the whole run, so a site that is really down still fails fast
+
+
+def get(url, ua):
+    # GitHub Pages now and then answers one request with 5xx or drops it; only a repeated failure is a problem.
+    for i, wait in enumerate((0, 10, 30, 60)):
+        if wait > retry_budget[0]:
+            break
+        retry_budget[0] -= wait
+        time.sleep(wait)
+        code, body = get_once(url, ua)
+        if code and code < 500 and code != 429:
+            break
+    if i:
+        retried.add(url.replace(BASE, "") or "/")
+    return code, body
 
 
 problems, lines = [], []
@@ -58,6 +77,8 @@ for agent, ua in AGENTS.items():
 for p in ("/demo/", "/ig/"):
     for agent in ("OAI-SearchBot", "PerplexityBot"):
         if rp.can_fetch(agent, BASE + p + "x/"): problems.append(f"robots.txt lets {agent} into {p}")
+if retried:
+    lines.append(f"retried after a temporary error: {', '.join(sorted(retried)[:5])}")
 summary = "; ".join(lines)
 print(summary)
 for p in problems: print("PROBLEM", p)
