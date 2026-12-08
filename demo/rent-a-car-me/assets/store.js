@@ -182,7 +182,7 @@
     if (migrate(raw)) save(raw);
     return raw;
   }
-  function custNo(s) { var n = 1000; for (var k in s.customers) n = Math.max(n, s.customers[k].no || 0); return n + 1; }
+  function custNo(s) { var n = 0; for (var k in s.customers) n = Math.max(n, s.customers[k].no || 0); return n + 1; }
   function newCustomer(s, d) {
     var c = { id: 'c' + Date.now() + Math.floor(Math.random() * 100), name: d.name || '', phone: d.phone || '', email: d.email || '', country: d.country || '', tag: d.tag || '', note: d.note || '', lang: d.lang || '', created: iso(new Date()), ref: d.ref || '' };
     c.no = custNo(s);
@@ -202,6 +202,13 @@
       var mine = s.cars.filter(function (c) { return (c.model || c.id) === k; });
       if (mine.length && !mine.some(function (c) { return c.photo; })) mine[0].photo = d.photo;
     });
+    if (!s.no1) {
+      var first = {};
+      s.bookings.forEach(function (b) { var k = (b.created || b.pd || '').slice(0, 10); if (k && (!first[b.customer] || k < first[b.customer])) first[b.customer] = k; });
+      list.forEach(function (c) { if (first[c.id] && (!c.created || first[c.id] < c.created)) c.created = first[c.id]; });
+      list.sort(function (a, b) { var x = a.created || '9', y = b.created || '9'; return x < y ? -1 : (x > y ? 1 : (a.id < b.id ? -1 : 1)); }).forEach(function (c, i) { c.no = i + 1; });
+      s.no1 = 1; ch = true;
+    }
     if (list.some(function (c) { return !c.no || !c.code; })) {
       var n = custNo(s) - 1;
       list.sort(function (a, b) { return (a.created || '') < (b.created || '') ? -1 : ((a.created || '') > (b.created || '') ? 1 : 0); }).forEach(function (c) {
@@ -237,6 +244,13 @@
       s.income = [[-75, 'damage', 180, 'Ogrebotina na braniku, naplaćeno od klijenta'], [-48, 'transfer', 40, 'Transfer aerodrom Tivat'], [-20, 'transfer', 35, 'Transfer Budva'], [-9, 'other', 60, 'Pranje i dostava van radnog vremena']]
         .map(function (x, i) { return { id: 'in' + i, car: '', date: iso(addDays(td, x[0])), cat: x[1], amount: x[2], note: x[3] }; });
       ch = true;
+    }
+    if (!s.bfSeed) {
+      var ret = s.bookings.filter(function (b) { return b.status === 'returned'; }).sort(function (a, b) { return a.rd < b.rd ? 1 : -1; });
+      var bx = ret[4], by = ret[9];
+      if (bx) { bx.acc = true; bx.fine = true; bx.fineAmt = 250; bx.finePaid = false; }
+      if (by) { by.fine = true; by.fineAmt = 80; by.finePaid = true; by.finePaidOn = by.rd.slice(0, 10); s.income.push({ id: 'ib' + by.id, car: by.car, date: by.finePaidOn, cat: 'fine', amount: 80, note: 'Kazna po najmu ' + by.code, bfine: by.id }); }
+      s.bfSeed = 1; ch = true;
     }
     if (!s.recurring) {
       var nx = iso(nextMonthDay(td, 5)), hi = td.getMonth() >= 4 && td.getMonth() <= 8;
