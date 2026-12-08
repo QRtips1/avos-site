@@ -1,6 +1,12 @@
 (function () {
   var T = window.T, R = window.RC;
   var B = document.body, lang = B.dataset.lang, page = B.dataset.page;
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest('.btn,.icon-btn,.fab,.chip,.ai-fab,.chat-send'); if (!b) return;
+    var r = b.getBoundingClientRect();
+    b.style.setProperty('--rx', (e.clientX - r.left) + 'px'); b.style.setProperty('--ry', (e.clientY - r.top) + 'px');
+    b.classList.remove('rip'); void b.offsetWidth; b.classList.add('rip');
+  });
   var refQ = /[?&]ref=([A-Za-z0-9-]{2,20})/.exec(location.search), refAdm = false;
   if (refQ) {
     try { refAdm = localStorage.getItem('rc-admin-dev') === '1'; if (!refAdm) sessionStorage.setItem('rc-ref', refQ[1].toUpperCase()); } catch (e) {}
@@ -328,7 +334,7 @@
     var act = busy ? '<span class="btn btn-line" aria-disabled="true">' + esc(T.btn_book) + '</span>'
       : '<a class="btn btn-sun" href="' + B.dataset.book + qs({ car: c.id }) + '" aria-label="' + esc(T.btn_book + ': ' + c.name) + '">' + esc(T.btn_book) + '</a>';
     return '<article class="car' + (busy ? ' is-busy' : '') + '"><div class="car-pic"><span class="cls">' + esc(clsName(c.cls)) + '</span>' + pic(c) + '</div>' +
-      '<div class="car-body"><' + HL + '>' + esc(c.name) + '</' + HL + '>' + specs(c) + (busy ? '<p class="busy-note">' + esc(T.busy) + '</p>' : '') +
+      '<div class="car-body"><div class="car-top"><' + HL + '>' + esc(c.name) + '</' + HL + '>' + specs(c) + (busy ? '<p class="busy-note">' + esc(T.busy) + '</p>' : '') + '</div>' +
       '<div class="price-row"><div class="price"><b>' + M(per) + ' <small>' + esc(mon ? T.per_month : T.per_day) + '</small></b><span>' + fmt(T.total_for, { sum: M(sum), days: mon ? monTxt(trip.mn) : daysTxt(n) }) + '</span></div>' + act + '</div>' + specList(c) + '</div></article>';
   }
   function active() { return R.models(S).filter(function (c) { return c.active && (!trip.mn || R.monthlyOk(c)); }); }
