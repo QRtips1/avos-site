@@ -6,6 +6,12 @@
   var D = AT[L];
   var LOCALE = { me: 'sr-Latn-ME', en: 'en-GB', ru: 'ru-RU' }[L];
   var S = R.load();
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest('.btn,.icon-btn,.fab,.chip,.ai-fab,.chat-send'); if (!b) return;
+    var r = b.getBoundingClientRect();
+    b.style.setProperty('--rx', (e.clientX - r.left) + 'px'); b.style.setProperty('--ry', (e.clientY - r.top) + 'px');
+    b.classList.remove('rip'); void b.offsetWidth; b.classList.add('rip');
+  });
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var M = function (n) { return R.money(n, L === 'en' ? 'en' : 'me'); };
