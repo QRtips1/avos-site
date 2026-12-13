@@ -361,6 +361,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/ai-asistent/"/>
   </url>
   <url>
+    <loc>https://makesitefor.me/izrada-sajta-srbija/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://makesitefor.me/izrada-sajta-srbija/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://makesitefor.me/izrada-web-stranica-hrvatska/"/>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://makesitefor.me/izrada-web-stranica-bih/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/izrada-web-stranica-hrvatska/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://makesitefor.me/izrada-sajta-srbija/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://makesitefor.me/izrada-web-stranica-hrvatska/"/>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://makesitefor.me/izrada-web-stranica-bih/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/izrada-web-stranica-bih/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://makesitefor.me/izrada-sajta-srbija/"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://makesitefor.me/izrada-web-stranica-hrvatska/"/>
+    <xhtml:link rel="alternate" hreflang="bs" href="https://makesitefor.me/izrada-web-stranica-bih/"/>
+  </url>
+  <url>
     <loc>https://makesitefor.me/zakazivanje/</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
