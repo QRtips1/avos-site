@@ -480,7 +480,7 @@ When someone in your town searches for what you offer, your ad should be among t
 ### Price
 
 - Setup: €99, once: accounts, campaigns, ads and enquiry tracking
-- Management: €99 a month: checks, fixes, new ads and the report
+- Management: €49 a month: checks, fixes, new ads and the report
 - Ad budget: paid directly to Google and Meta; we suggest a starting amount for your trade and town
 - Commitment: no yearly contract: cancel management in any month
 
