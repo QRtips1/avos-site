@@ -60,6 +60,46 @@
     return null;
   }
 
+  var ST = window.TPS ? TPS.load() : null;
+  try { if (!sessionStorage.getItem('tp-src')) sessionStorage.setItem('tp-src', /[?&]gclid=/.test(location.search) ? 'ads' : /google\./.test(document.referrer) ? 'google' : 'direct'); } catch (e) {}
+  if (ST) {
+    TP.routes = TPS.routes(ST);
+    Object.keys(ST.names || {}).forEach(function (k) { TP.places[k] = ST.names[k]; });
+    if (ST.settings && ST.settings.wa) TP.wa = ST.settings.wa.replace(/\D/g, '');
+    document.querySelectorAll('img[data-ph]').forEach(function (im) {
+      var u = ST.photos && ST.photos[im.dataset.ph];
+      if (u) { im.removeAttribute('srcset'); im.src = u; }
+    });
+    var tx = ST.texts && ST.texts[TP.lang];
+    if (tx) document.querySelectorAll('[data-t]').forEach(function (el) { if (tx[el.dataset.t]) el.textContent = tx[el.dataset.t]; });
+    document.querySelectorAll('table.board[data-a]').forEach(function (tb) {
+      var a = tb.dataset.a, lim = +tb.dataset.limit || 99, body = tb.tBodies[0];
+      body.textContent = '';
+      (TP.routes[a] || []).slice(0, lim).forEach(function (r) {
+        var tr = document.createElement('tr'), th = document.createElement('th'), sub = document.createElement('span');
+        th.scope = 'row';
+        var nm = TP.places[r[0]] || r[0];
+        if (tb.dataset.book) {
+          var ln = document.createElement('a');
+          ln.href = tb.dataset.book + '?from=' + a + '&to=' + encodeURIComponent(r[0]);
+          ln.textContent = nm; th.appendChild(ln);
+        } else th.appendChild(document.createTextNode(nm));
+        sub.className = 'sub'; sub.textContent = '≈ ' + r[3] + ' ' + t.km + ' · ' + dur(r[4]);
+        th.appendChild(sub); tr.appendChild(th);
+        [[r[3] + ' ' + t.km, 'n'], [dur(r[4]), 'n'], [money(r[1]), 'p'], [money(r[2]), 'p']].forEach(function (c) {
+          var td = document.createElement('td'); td.className = c[1]; td.textContent = c[0]; tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    });
+    document.querySelectorAll('[data-route]').forEach(function (el) {
+      var k = el.dataset.route.split(':'), r = find(k[0], k[1]);
+      if (!r) { var li = el.closest('li'); if (li) li.hidden = true; return; }
+      if (el.dataset.kind === 'from') el.textContent = money(r[1]);
+      else el.textContent = t.sedan + ' ' + money(r[1]) + ' · ' + t.minivan + ' ' + money(r[2]);
+    });
+  }
+
   var q = document.querySelector('[data-quote]');
   if (q) {
     var to = q.querySelector('select[name=to]'), out = q.querySelector('[data-price]'), meta = q.querySelector('[data-meta]');
@@ -88,6 +128,7 @@
       if (ev.target.name === 'from') fill();
       upd();
     });
+    if (ST) { fill(); upd(); }
   }
 
   var f = document.getElementById('bform');
@@ -97,6 +138,13 @@
   var S = function (k) { return sum.querySelector('[data-s=' + k + ']'); };
   var p = new URLSearchParams(location.search);
   function has(sel, v) { return [].some.call(sel.options, function (o) { return o.value === v; }); }
+  if (ST) Object.keys(ST.names || {}).forEach(function (k) {
+    ['from', 'to'].forEach(function (n) {
+      if (has($(n), k)) return;
+      var o = document.createElement('option'); o.value = k; o.textContent = ST.names[k];
+      $(n).insertBefore(o, $(n).querySelector('option[value=other]'));
+    });
+  });
   if (p.get('from') && has($('from'), p.get('from'))) $('from').value = p.get('from');
   else $('from').value = 'TGD';
   if (p.get('to') && has($('to'), p.get('to'))) $('to').value = p.get('to');
@@ -159,6 +207,18 @@
     var route = label($('from').value) + ' → ' + label($('to').value);
     var d = new Date($('date').value + 'T00:00');
     var date = d.toLocaleDateString(TP.lang === 'me' ? 'sr-Latn-ME' : TP.lang, { day: 'numeric', month: 'long' });
+    if (window.TPS) {
+      var s2 = TPS.load(), pr = calc(), pax = +$('pax').value, src = 'direct';
+      try { src = sessionStorage.getItem('tp-src') || 'direct'; } catch (e) {}
+      TPS.add(s2, {
+        date: $('date').value, time: $('time').value, from: $('from').value, to: $('to').value,
+        pickup: $('pickup').value, dropoff: $('dropoff').value, car: pax > 8 ? 'bus' : pax > 4 ? 'minivan' : 'sedan', pax: pax,
+        flight: $('flight').value, name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(),
+        notes: $('notes').value.trim(), ret: $('ret').checked, rdate: $('rdate').value, rtime: $('rtime').value,
+        child: $('child').checked, price: pr ? ($('ret').checked ? pr * 2 : pr) : 0, source: src,
+        partner: '', commission: 0, vehicle: '', km: 0, lang: TP.lang, site: true
+      });
+    }
     if (TP.wa) {
       var lines = [route, $('date').value + ' ' + $('time').value, $('flight').value, $('pax').value + ' pax, ' + $('bags').value + ' bags', $('name').value, $('phone').value, $('email').value, $('notes').value].filter(Boolean);
       window.open('https://wa.me/' + TP.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
