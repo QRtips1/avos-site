@@ -34,7 +34,7 @@
 
   function seed() {
     var r = rnd(20261216), now = new Date(), s = {
-      v: 1, routes: baseRoutes(), names: {}, photos: {}, texts: {}, settings: { wa: '', email: '' },
+      v: 2, routes: baseRoutes(), names: {}, photos: {}, texts: {}, settings: { wa: '', email: '' },
       vehicles: [
         { id: 'v1', name: 'Mercedes E 220d', plate: 'PG AA101', kind: 'sedan' },
         { id: 'v2', name: 'Škoda Superb', plate: 'PG AA202', kind: 'sedan' },
@@ -47,10 +47,10 @@
       ],
       bookings: [], costs: [], visits: {}, n: 0
     };
-    var start = new Date(now.getFullYear() - 1, now.getMonth(), 1), end = new Date(now.getTime() + 21 * 864e5);
+    var start = new Date(now.getFullYear() - 2, now.getMonth(), 1), end = new Date(now.getTime() + 21 * 864e5);
     var today = iso(now), km = {};
     for (var d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-      var w = SEASON[d.getMonth()] / 30, k = Math.floor(w + r());
+      var g = 0.8 + 0.2 * Math.min(1, (d - start) / (now - start)), w = SEASON[d.getMonth()] / 30 * g, k = Math.floor(w + r());
       if (d > now) k = r() < 0.55 * w + 0.1 ? 1 : 0;
       for (var i = 0; i < k; i++) {
         var a = r() < 0.64 ? 'TGD' : 'TIV';
@@ -84,7 +84,7 @@
       s.costs.push({ id: 'c' + s.costs.length, date: m[0] + '-15', vehicle: m[1], kind: 'wash', amount: 20, note: '' });
     });
     var y0 = start.getFullYear(), m0 = start.getMonth();
-    for (var j = 0; j < 13; j++) {
+    for (var j = 0; j < 25; j++) {
       var md = new Date(y0, m0 + j, 1), ym = md.getFullYear() + '-' + pad(md.getMonth() + 1);
       if (md > now) break;
       if (j % 6 === 2) s.vehicles.forEach(function (v) { s.costs.push({ id: 'c' + s.costs.length, date: ym + '-10', vehicle: v.id, kind: 'service', amount: v.kind === 'minivan' ? 260 : 210, note: '' }); });
@@ -99,7 +99,7 @@
   function load() {
     var s = null;
     try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
-    if (!s || s.v !== 1) { s = seed(); save(s); }
+    if (!s || s.v !== 2) { s = seed(); save(s); }
     return s;
   }
   function save(s) {
