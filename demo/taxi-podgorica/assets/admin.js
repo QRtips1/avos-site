@@ -98,6 +98,78 @@
       reset: 'Вернуть демо-данные', reset_q: 'Удалить все изменения и вернуть примерные данные?', reset_done: 'Демо-данные возвращены'
     }
   };
+  var IQ = {
+    me: {
+      ly_same: 'isti dani prošle godine: {v}', prev: 'godinu ranije: {v}', of_ly_month: '{p} prošlogodišnjeg mjeseca ({v})', days_left: 'još {n} {u}', first: 'prva: {w}',
+      q_rides_m: 'Više vožnji nego prošle godine?', a_more: 'Da, {n} više ({p})', a_less: 'Ne, {n} manje ({p})', a_same: 'Isto kao prošle godine',
+      q_rev_m: 'Jesmo li na dobrom putu?', a_ahead: 'Da, {p} ispred prošle godine', a_behind: 'Ne, {p} iza prošle godine',
+      q_avg: 'Zarađujemo li više po vožnji?', a_avg_up: 'Da, {d} više po vožnji', a_avg_down: 'Ne, {d} manje po vožnji',
+      q_pend: 'Treba li nešto uraditi?', a_pend: 'Da, potvrdite rezervacije: {n}', a_pend_none: 'Ne, sve je potvrđeno',
+      q_year: 'Raste li prihod iz godine u godinu?', a_year_up: 'Da, {p} u odnosu na godinu ranije', a_year_down: 'Ne, {p} u odnosu na godinu ranije',
+      leg_now: 'Ovaj period', leg_prev: 'Godinu ranije',
+      q_an_rides: 'Raste li posao?', a_rides_up: 'Da, {n} vožnji više ({p})', a_rides_down: 'Ne, {n} vožnji manje ({p})',
+      q_an_rev: 'Raste li prihod?', a_rev_up: 'Da, {d} više ({p})', a_rev_down: 'Ne, {d} manje ({p})',
+      q_com: 'Koliko odlazi agencijama?', a_com: '{p} prihoda, ranije {p2}', share_rev: '{p} prihoda',
+      q_cost: 'Jesu li troškovi pod kontrolom?', a_cost_ok: 'Da: troškovi {c}, prihod {r}', a_cost_bad: 'Ne: troškovi {c}, prihod {r}',
+      q_profit: 'Zarađujemo li više?', a_profit_up: 'Da, {d} više ({p})', a_profit_down: 'Ne, {d} manje ({p})', margin: 'ostaje {p} prihoda',
+      q_peak: 'Kada zarađujemo najviše?', a_peak: 'Tri najjača mjeseca ({m}) donose {p} prihoda',
+      q_rides_trend: 'Raste li broj vožnji?', a_rt: 'U {n} od {t} mjeseci više nego godinu ranije',
+      q_routes: 'Koje rute donose najviše?', a_routes: '{r}: {p} prihoda. Prvih 5 ruta: {p5}',
+      q_air: 'Koji aerodrom donosi više?', a_air: '{a}: {p} prihoda',
+      q_src: 'Odakle dolazi najviše klijenata?', a_src: '{s}: {p}. Google ukupno (pretraga, oglasi, mape): {g}',
+      q_conv: 'Pretvara li sajt posjetioce u klijente?', a_conv_up: 'Da, rezerviše {p} posjetilaca (godinu ranije {p2})', a_conv_down: 'Slabije: rezerviše {p} posjetilaca (godinu ranije {p2})', a_conv_same: 'Isto kao godinu ranije: rezerviše {p} posjetilaca',
+      q_part: 'Isplati li se raditi sa agencijama?', a_part: 'Da: {r} prihoda, provizija {c} ({p})',
+      q_veh: 'Koje vozilo zarađuje najviše?', a_veh: '{v}: {d} zarade, {k} po km',
+      q_costk: 'Na šta ide najviše novca?', a_costk: '{k}: {p} troškova'
+    },
+    en: {
+      ly_same: 'same days last year: {v}', prev: 'a year earlier: {v}', of_ly_month: "{p} of last year's month ({v})", days_left: '{n} {u} to go', first: 'first: {w}',
+      q_rides_m: 'More rides than last year?', a_more: 'Yes, {n} more ({p})', a_less: 'No, {n} fewer ({p})', a_same: 'Same as last year',
+      q_rev_m: 'Are we on track?', a_ahead: 'Yes, {p} ahead of last year', a_behind: 'No, {p} behind last year',
+      q_avg: 'Earning more per ride?', a_avg_up: 'Yes, {d} more per ride', a_avg_down: 'No, {d} less per ride',
+      q_pend: 'Anything to do?', a_pend: 'Yes, confirm bookings: {n}', a_pend_none: 'No, everything is confirmed',
+      q_year: 'Is revenue growing year on year?', a_year_up: 'Yes, {p} on a year earlier', a_year_down: 'No, {p} on a year earlier',
+      leg_now: 'This period', leg_prev: 'A year earlier',
+      q_an_rides: 'Is the business growing?', a_rides_up: 'Yes, {n} more rides ({p})', a_rides_down: 'No, {n} fewer rides ({p})',
+      q_an_rev: 'Is revenue growing?', a_rev_up: 'Yes, {d} more ({p})', a_rev_down: 'No, {d} less ({p})',
+      q_com: 'How much goes to agencies?', a_com: '{p} of revenue, before {p2}', share_rev: '{p} of revenue',
+      q_cost: 'Are costs under control?', a_cost_ok: 'Yes: costs {c}, revenue {r}', a_cost_bad: 'No: costs {c}, revenue {r}',
+      q_profit: 'Are we earning more?', a_profit_up: 'Yes, {d} more ({p})', a_profit_down: 'No, {d} less ({p})', margin: '{p} of revenue stays with you',
+      q_peak: 'When do we earn most?', a_peak: 'The 3 best months ({m}) bring {p} of revenue',
+      q_rides_trend: 'Are rides growing?', a_rt: 'Up on a year earlier in {n} of {t} months',
+      q_routes: 'Which routes earn most?', a_routes: '{r}: {p} of revenue. Top 5 routes: {p5}',
+      q_air: 'Which airport brings more?', a_air: '{a}: {p} of revenue',
+      q_src: 'Where do most clients come from?', a_src: '{s}: {p}. Google in total (search, ads, maps): {g}',
+      q_conv: 'Does the site turn visitors into clients?', a_conv_up: 'Yes, {p} of visitors book (a year earlier {p2})', a_conv_down: 'Weaker: {p} of visitors book (a year earlier {p2})', a_conv_same: 'Same as a year earlier: {p} of visitors book',
+      q_part: 'Do agencies pay off?', a_part: 'Yes: {r} revenue, commission {c} ({p})',
+      q_veh: 'Which car earns most?', a_veh: '{v}: {d} profit, {k} per km',
+      q_costk: 'Where does most money go?', a_costk: '{k}: {p} of costs'
+    },
+    ru: {
+      ly_same: 'те же дни прошлого года: {v}', prev: 'год назад: {v}', of_ly_month: '{p} от прошлогоднего месяца ({v})', days_left: 'ещё {n} {u}', first: 'первая: {w}',
+      q_rides_m: 'Больше поездок, чем год назад?', a_more: 'Да, на {n} больше ({p})', a_less: 'Нет, на {n} меньше ({p})', a_same: 'Столько же, сколько год назад',
+      q_rev_m: 'Мы на правильном пути?', a_ahead: 'Да, на {p} лучше прошлого года', a_behind: 'Нет, на {p} хуже прошлого года',
+      q_avg: 'Зарабатываем больше с поездки?', a_avg_up: 'Да, на {d} больше с поездки', a_avg_down: 'Нет, на {d} меньше с поездки',
+      q_pend: 'Нужно что-то сделать?', a_pend: 'Да, подтвердите брони: {n}', a_pend_none: 'Нет, всё подтверждено',
+      q_year: 'Растёт ли выручка год к году?', a_year_up: 'Да, {p} к году назад', a_year_down: 'Нет, {p} к году назад',
+      leg_now: 'Этот период', leg_prev: 'Год назад',
+      q_an_rides: 'Бизнес растёт?', a_rides_up: 'Да, на {n} поездок больше ({p})', a_rides_down: 'Нет, на {n} поездок меньше ({p})',
+      q_an_rev: 'Выручка растёт?', a_rev_up: 'Да, на {d} больше ({p})', a_rev_down: 'Нет, на {d} меньше ({p})',
+      q_com: 'Сколько уходит агентствам?', a_com: '{p} выручки, раньше {p2}', share_rev: '{p} выручки',
+      q_cost: 'Расходы под контролем?', a_cost_ok: 'Да: расходы {c}, выручка {r}', a_cost_bad: 'Нет: расходы {c}, выручка {r}',
+      q_profit: 'Зарабатываем больше?', a_profit_up: 'Да, на {d} больше ({p})', a_profit_down: 'Нет, на {d} меньше ({p})', margin: 'вам остаётся {p} выручки',
+      q_peak: 'Когда зарабатываем больше всего?', a_peak: '3 лучших месяца ({m}) дают {p} выручки',
+      q_rides_trend: 'Поездок становится больше?', a_rt: 'В {n} из {t} месяцев больше, чем год назад',
+      q_routes: 'Какие маршруты приносят больше всего?', a_routes: '{r}: {p} выручки. Топ-5 маршрутов: {p5}',
+      q_air: 'Какой аэропорт приносит больше?', a_air: '{a}: {p} выручки',
+      q_src: 'Откуда больше всего клиентов?', a_src: '{s}: {p}. Google всего (поиск, реклама, карты): {g}',
+      q_conv: 'Превращает ли сайт посетителей в клиентов?', a_conv_up: 'Да, бронируют {p} посетителей (год назад {p2})', a_conv_down: 'Хуже: бронируют {p} посетителей (год назад {p2})', a_conv_same: 'Так же, как год назад: бронируют {p} посетителей',
+      q_part: 'Выгодно ли работать с агентствами?', a_part: 'Да: {r} выручки, комиссия {c} ({p})',
+      q_veh: 'Какая машина зарабатывает больше?', a_veh: '{v}: {d} прибыли, {k} на км',
+      q_costk: 'На что уходит больше всего?', a_costk: '{k}: {p} расходов'
+    }
+  };
+  Object.keys(IQ).forEach(function (l) { Object.keys(IQ[l]).forEach(function (k) { I[l][k] = IQ[l][k]; }); });
   var LOC = { me: 'sr-Latn-ME', en: 'en-GB', ru: 'ru-RU' };
   var TABS = ['ov', 'bk', 'pr', 'md', 'an', 'cs', 'st'];
   var STATUSES = ['new', 'ok', 'done', 'cancel'];
@@ -107,7 +179,18 @@
   function tr(k) { return (I[L] && I[L][k]) || I.en[k] || k; }
   function num(v) { return Math.round(v).toLocaleString(LOC[L]); }
   function eur(v) { return L === 'en' ? '€' + num(v) : num(v) + ' €'; }
-  function pct(v) { return (Math.round(v * 1000) / 10).toLocaleString(LOC[L]) + ' %'; }
+  function pct(v) { return (Math.round(v * 1000) / 10).toLocaleString(LOC[L]) + (L === 'en' ? '%' : '\u00a0%'); }
+  function eur2(v) { var x = v.toLocaleString(LOC[L], { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return L === 'en' ? '€' + x : x + '\u00a0€'; }
+  function tf(k, o) { return tr(k).replace(/\{(\w+)\}/g, function (m, x) { return o[x] !== undefined ? o[x] : m; }); }
+  function sgn(v) { var x = Math.round(v * 100); return (x > 0 ? '+' : x < 0 ? '\u2212' : '') + Math.abs(x) + (L === 'en' ? '%' : '\u00a0%'); }
+  function apct(v) { return Math.abs(Math.round(v * 100)) + (L === 'en' ? '%' : '\u00a0%'); }
+  function rel(c, p) { return p ? (c - p) / p : (c ? 1 : 0); }
+  function shiftY(x) { return (+x.slice(0, 4) - 1) + x.slice(4); }
+  function dayUnit(n) {
+    if (L === 'en') return n === 1 ? 'day' : 'days';
+    if (L === 'ru') { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'день' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'дня' : 'дней'; }
+    return n % 10 === 1 && n % 100 !== 11 ? 'dan' : 'dana';
+  }
   function fdate(s, o) { return new Date(s + 'T00:00').toLocaleDateString(LOC[L], o || { day: 'numeric', month: 'short' }); }
   function mshort(ym) { return new Date(ym + '-01T00:00').toLocaleDateString(LOC[L], { month: 'short' }).replace('.', ''); }
   function mlong(ym) { return new Date(ym + '-01T00:00').toLocaleDateString(LOC[L], { month: 'long', year: 'numeric' }); }
@@ -164,18 +247,22 @@
   function card(title, kids, cls) { return h('section', { class: 'card ' + (cls || '') }, [title ? h('h2', { text: title }) : null].concat(kids)); }
 
   function vbars(data, fmt) {
-    var max = Math.max.apply(null, data.map(function (d) { return d.v; }).concat([1]));
+    var hasP = data.some(function (d) { return d.prev !== undefined; });
+    var max = Math.max.apply(null, data.map(function (d) { return Math.max(d.v, d.prev || 0); }).concat([1]));
     var mi = data.reduce(function (m, d, i) { return d.v > data[m].v ? i : m; }, 0);
-    var wrap = h('div', { class: 'vb', role: 'img', 'aria-label': data.map(function (d) { return d.full + ': ' + fmt(d.v); }).join('; ') });
+    var pl = function (d) { return hasP ? ' · ' + tr('leg_prev') + ': ' + fmt(d.prev || 0) : ''; };
+    var wrap = h('div', { class: 'vb', role: 'img', 'aria-label': data.map(function (d) { return d.full + ': ' + fmt(d.v) + pl(d); }).join('; ') });
     data.forEach(function (d, i) {
       wrap.appendChild(h('div', { class: 'vb-c' + (i === mi ? ' max' : '') + (d.part ? ' part' : ''), tabindex: '0' }, [
-        h('span', { class: 'vb-tip', text: d.full + ': ' + fmt(d.v) }),
+        h('span', { class: 'vb-tip', text: d.full + ': ' + fmt(d.v) + pl(d) }),
         i === mi ? h('span', { class: 'vb-v', 'aria-hidden': 'true', text: fmt(d.v) }) : null,
-        h('span', { class: 'vb-t' }, [h('span', { class: 'vb-b', style: 'height:' + Math.max(d.v / max * 100, d.v ? 1.5 : 0) + '%' })]),
+        h('span', { class: 'vb-t' }, [h('span', { class: 'vb-b', style: 'height:' + Math.max(d.v / max * 100, d.v ? 1.5 : 0) + '%' }),
+          hasP && d.prev ? h('span', { class: 'vb-p', style: 'bottom:' + (d.prev / max * 100) + '%' }) : null]),
         h('span', { class: 'vb-l', text: d.label })
       ]));
     });
-    return wrap;
+    if (!hasP) return wrap;
+    return h('div', null, [wrap, h('div', { class: 'lg', 'aria-hidden': 'true' }, [h('span', { class: 'lg-now', text: tr('leg_now') }), h('span', { class: 'lg-prev', text: tr('leg_prev') })])]);
   }
   function hbars(data, fmt, extra) {
     var max = Math.max.apply(null, data.map(function (d) { return d.v; }).concat([1]));
@@ -248,13 +335,39 @@
   }
   window.addEventListener('hashchange', function () { route(); if (main) main.focus({ preventScroll: true }); });
 
+  function dl(c, p, upGood) {
+    if (!p) return null;
+    var r = rel(c, p), x = Math.round(r * 100), good = x === 0 ? '' : (x > 0) === (upGood !== false) ? ' good' : ' bad';
+    return h('span', { class: 'dl' + good, text: (x > 0 ? '▲ ' : x < 0 ? '▼ ' : '') + sgn(r) });
+  }
+  function qa(q, a, tone, lead) {
+    tone = tone || 'info';
+    return h('div', { class: 'qa qa-' + tone + (lead ? ' lead' : '') }, [
+      h('span', { class: 'qa-q', text: q }),
+      h('span', { class: 'qa-a' }, [h('span', { class: 'qa-i', 'aria-hidden': 'true', text: { good: '✓', warn: '!', bad: '!', info: '' }[tone] }), h('span', { text: a })])
+    ]);
+  }
   function kpis(list) {
-    return h('div', { class: 'kpis' }, list.map(function (x) { return h('div', { class: 'kpi' }, [h('span', { class: 'kpi-l', text: x[0] }), h('span', { class: 'kpi-v', text: x[1] })]); }));
+    return h('div', { class: 'kpis' }, list.map(function (x) {
+      if (Array.isArray(x)) x = { l: x[0], v: x[1] };
+      return h('div', { class: 'kpi' }, [
+        h('span', { class: 'kpi-l', text: x.l }), h('span', { class: 'kpi-v', text: x.v }),
+        x.bar !== undefined ? h('span', { class: 'kpi-bar', 'aria-hidden': 'true' }, [h('span', { style: 'width:' + Math.min(100, Math.max(0, x.bar * 100)) + '%' })]) : null,
+        x.ctx ? h('span', { class: 'kpi-c' }, x.ctx.filter(Boolean).map(function (c) { return typeof c === 'string' ? h('span', { text: c }) : c; })) : null,
+        x.q ? qa(x.q, x.a, x.tone) : null
+      ]);
+    }));
   }
-  function monthSeries(keys, fn) {
+  function monthSeries(keys, fn, pfn) {
     var cur = ym(today());
-    return keys.map(function (k) { return { label: mshort(k), full: mlong(k), v: fn(k), part: k === cur }; });
+    return keys.map(function (k) {
+      return { k: k, label: mshort(k), full: mlong(k), mname: new Date(k + '-01T00:00').toLocaleDateString(LOC[L], { month: 'long' }), v: fn(k), prev: pfn ? pfn(shiftY(k)) : undefined, part: k === cur };
+    });
   }
+  function upto(t, k) { return function (b) { return live(b) && ym(b.date) === k && b.date <= t; }; }
+  function comOf(list) { return list.reduce(function (s, b) { return s + (b.commission || 0); }, 0); }
+  function sumC(list) { return list.reduce(function (s, c) { return s + c.amount; }, 0); }
+  function dayLabel(b) { return (b.date === today() ? tr('today') : b.date === addDays(today(), 1) ? tr('tomorrow') : fdate(b.date, { weekday: 'short', day: 'numeric', month: 'short' })) + ' ' + b.time; }
   function revOf(list) { return list.reduce(function (s, b) { return s + (b.price || 0); }, 0); }
 
   function rideRow(b) {
@@ -270,18 +383,35 @@
 
   var VIEWS = {};
   VIEWS.ov = function () {
-    var m = ym(today()), mine = S.bookings.filter(function (b) { return ym(b.date) === m && live(b); });
-    var rev = revOf(mine), pending = S.bookings.filter(function (b) { return b.status === 'new'; }).sort(byDate);
-    main.appendChild(kpis([[tr('k_rides'), num(mine.length)], [tr('k_rev'), eur(rev)], [tr('k_avg'), eur(mine.length ? rev / mine.length : 0)], [tr('k_new'), num(pending.length)]]));
-    var t0 = today(), t7 = addDays(t0, 7);
+    var t0 = today(), lyT = shiftY(t0), m = ym(t0), lm = ym(lyT);
+    var mine = S.bookings.filter(upto(t0, m)), ly = S.bookings.filter(upto(lyT, lm)), lyFull = S.bookings.filter(function (b) { return live(b) && ym(b.date) === lm; });
+    var rev = revOf(mine), lyRev = revOf(ly), lyFullRev = revOf(lyFull);
+    var avg = mine.length ? rev / mine.length : 0, lyAvg = ly.length ? lyRev / ly.length : 0;
+    var pending = S.bookings.filter(function (b) { return b.status === 'new'; }).sort(byDate), p1 = pending[0];
+    var left = new Date(+t0.slice(0, 4), +t0.slice(5, 7), 0).getDate() - +t0.slice(8);
+    var dn = mine.length - ly.length, rr = rel(rev, lyRev), da = Math.round(avg - lyAvg);
+    main.appendChild(kpis([
+      { l: tr('k_rides'), v: num(mine.length), ctx: [dl(mine.length, ly.length), tf('ly_same', { v: num(ly.length) })], q: tr('q_rides_m'),
+        a: dn > 0 ? tf('a_more', { n: num(dn), p: sgn(rel(mine.length, ly.length)) }) : dn < 0 ? tf('a_less', { n: num(-dn), p: sgn(rel(mine.length, ly.length)) }) : tr('a_same'), tone: dn >= 0 ? 'good' : 'warn' },
+      { l: tr('k_rev'), v: eur(rev), bar: lyFullRev ? rev / lyFullRev : undefined, ctx: [tf('of_ly_month', { p: apct(lyFullRev ? rev / lyFullRev : 0), v: eur(lyFullRev) }), left > 0 ? tf('days_left', { n: left, u: dayUnit(left) }) : null], q: tr('q_rev_m'),
+        a: rr >= 0 ? tf('a_ahead', { p: apct(rr) }) : tf('a_behind', { p: apct(rr) }), tone: rr >= 0 ? 'good' : 'warn' },
+      { l: tr('k_avg'), v: eur(avg), ctx: [dl(avg, lyAvg), tf('ly_same', { v: eur(lyAvg) })], q: tr('q_avg'),
+        a: da > 0 ? tf('a_avg_up', { d: eur(da) }) : da < 0 ? tf('a_avg_down', { d: eur(-da) }) : tr('a_same'), tone: da >= 0 ? 'good' : 'warn' },
+      { l: tr('k_new'), v: num(pending.length), ctx: p1 ? [tf('first', { w: dayLabel(p1) })] : null, q: tr('q_pend'),
+        a: pending.length ? tf('a_pend', { n: num(pending.length) }) : tr('a_pend_none'), tone: pending.length ? (p1.date <= addDays(t0, 1) ? 'bad' : 'warn') : 'good' }
+    ]));
+    var t7 = addDays(t0, 7);
     var next = S.bookings.filter(function (b) { return b.date >= t0 && b.date <= t7 && b.status === 'ok'; }).sort(byDate);
     var grid = h('div', { class: 'grid2' }, [
       card(tr('to_confirm'), [pending.length ? h('ul', { class: 'rides' }, pending.slice(0, 8).map(rideRow)) : h('p', { class: 'muted', text: tr('none') })]),
       card(tr('next'), [next.length ? h('ul', { class: 'rides' }, next.slice(0, 10).map(rideRow)) : h('p', { class: 'muted', text: tr('none') })])
     ]);
     main.appendChild(grid);
-    var keys = months(12), series = monthSeries(keys, function (k) { return revOf(S.bookings.filter(function (b) { return ym(b.date) === k && live(b); })); });
-    main.appendChild(card(tr('rev_months'), [vbars(series, eur), details([tr('period'), tr('revenue')], series.map(function (d) { return [d.full, eur(d.v)]; }))]));
+    var keys = months(12), revM = function (k) { return revOf(S.bookings.filter(upto(t0, k))); };
+    var series = monthSeries(keys, revM, revM), pk = keys.map(shiftY);
+    var c12 = series.reduce(function (x, d) { return x + d.v; }, 0), p12 = revOf(S.bookings.filter(function (b) { return live(b) && pk.indexOf(ym(b.date)) >= 0 && b.date <= lyT; })), yr = rel(c12, p12);
+    main.appendChild(card(tr('rev_months'), [qa(tr('q_year'), tf(yr >= 0 ? 'a_year_up' : 'a_year_down', { p: sgn(yr) }), yr >= 0 ? 'good' : 'warn', true), vbars(series, eur),
+      details([tr('period'), tr('revenue'), tr('leg_prev')], series.map(function (d) { return [d.full, eur(d.v), eur(d.prev)]; }))]));
   };
   function byDate(a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; }
 
@@ -487,53 +617,83 @@
 
   var anPer = '12';
   VIEWS.an = function () {
-    var keys = anPer === '12' ? months(12) : months(new Date().getMonth() + 1);
-    var inP = function (b) { return keys.indexOf(ym(b.date)) >= 0; };
-    var bk = S.bookings.filter(function (b) { return inP(b) && live(b); });
-    var cs = S.costs.filter(inP);
-    var rev = revOf(bk), com = bk.reduce(function (s, b) { return s + (b.commission || 0); }, 0), cost = cs.reduce(function (s, c) { return s + c.amount; }, 0);
+    var t0 = today(), lyT = shiftY(t0);
+    var keys = anPer === '12' ? months(12) : months(new Date().getMonth() + 1), pkeys = keys.map(shiftY);
+    var inC = function (x) { return keys.indexOf(ym(x.date)) >= 0 && x.date <= t0; };
+    var inPv = function (x) { return pkeys.indexOf(ym(x.date)) >= 0 && x.date <= lyT; };
+    var bk = S.bookings.filter(function (b) { return inC(b) && live(b); }), pb = S.bookings.filter(function (b) { return inPv(b) && live(b); });
+    var cs = S.costs.filter(inC), pc = S.costs.filter(inPv);
+    var rev = revOf(bk), prev = revOf(pb), com = comOf(bk), pcom = comOf(pb), cost = sumC(cs), pcost = sumC(pc);
+    var prof = rev - com - cost, pprof = prev - pcom - pcost, dn = bk.length - pb.length, rr = rel(rev, prev), cr = rel(cost, pcost);
+    var shC = rev ? com / rev : 0, shP = prev ? pcom / prev : 0;
     var per = sel([['12', tr('last12')], ['y', tr('year')]], anPer, { onchange: function (ev) { anPer = ev.target.value; route(); } });
     main.appendChild(h('div', { class: 'filters' }, [field(tr('period'), per)]));
-    main.appendChild(kpis([[tr('rides'), num(bk.length)], [tr('revenue'), eur(rev)], [tr('commissions'), eur(com)], [tr('costs'), eur(cost)], [tr('profit'), eur(rev - com - cost)]]));
-    var rs = monthSeries(keys, function (k) { return revOf(bk.filter(function (b) { return ym(b.date) === k; })); });
-    var cs2 = monthSeries(keys, function (k) { return bk.filter(function (b) { return ym(b.date) === k; }).length; });
+    main.appendChild(kpis([
+      { l: tr('rides'), v: num(bk.length), ctx: [dl(bk.length, pb.length), tf('prev', { v: num(pb.length) })], q: tr('q_an_rides'),
+        a: tf(dn >= 0 ? 'a_rides_up' : 'a_rides_down', { n: num(Math.abs(dn)), p: sgn(rel(bk.length, pb.length)) }), tone: dn >= 0 ? 'good' : 'warn' },
+      { l: tr('revenue'), v: eur(rev), ctx: [dl(rev, prev), tf('prev', { v: eur(prev) })], q: tr('q_an_rev'),
+        a: tf(rev >= prev ? 'a_rev_up' : 'a_rev_down', { d: eur(Math.abs(rev - prev)), p: sgn(rr) }), tone: rev >= prev ? 'good' : 'warn' },
+      { l: tr('commissions'), v: eur(com), ctx: [tf('share_rev', { p: pct(shC) })], q: tr('q_com'),
+        a: tf('a_com', { p: pct(shC), p2: pct(shP) }), tone: shC - shP > 0.005 ? 'warn' : shP - shC > 0.005 ? 'good' : 'info' },
+      { l: tr('costs'), v: eur(cost), ctx: [dl(cost, pcost, false), tf('share_rev', { p: pct(rev ? cost / rev : 0) })], q: tr('q_cost'),
+        a: tf(cr <= rr ? 'a_cost_ok' : 'a_cost_bad', { c: sgn(cr), r: sgn(rr) }), tone: cr <= rr ? 'good' : 'warn' },
+      { l: tr('profit'), v: eur(prof), ctx: [dl(prof, pprof), tf('margin', { p: pct(rev ? prof / rev : 0) })], q: tr('q_profit'),
+        a: tf(prof >= pprof ? 'a_profit_up' : 'a_profit_down', { d: eur(Math.abs(prof - pprof)), p: sgn(rel(prof, pprof)) }), tone: prof >= pprof ? 'good' : 'warn' }
+    ]));
+    var mRev = function (k) { return revOf(S.bookings.filter(upto(t0, k))); }, mN = function (k) { return S.bookings.filter(upto(t0, k)).length; };
+    var rs = monthSeries(keys, mRev, mRev), cs2 = monthSeries(keys, mN, mN);
+    var top3 = rs.slice().sort(function (a, b) { return b.v - a.v; }).slice(0, 3).sort(function (a, b) { return a.k < b.k ? -1 : 1; });
+    var full = cs2.filter(function (d) { return !d.part && d.prev; }), up = full.filter(function (d) { return d.v > d.prev; }).length;
     main.appendChild(h('div', { class: 'grid2' }, [
-      card(tr('rev_months'), [vbars(rs, eur), details([tr('period'), tr('revenue')], rs.map(function (d) { return [d.full, eur(d.v)]; }))]),
-      card(tr('rides_months'), [vbars(cs2, num), details([tr('period'), tr('rides')], cs2.map(function (d) { return [d.full, num(d.v)]; }))])
+      card(tr('rev_months'), [keys.length >= 4 ? qa(tr('q_peak'), tf('a_peak', { m: top3.map(function (d) { return d.mname; }).join(', '), p: pct(rev ? top3.reduce(function (x, d) { return x + d.v; }, 0) / rev : 0) }), 'info', true) : null,
+        vbars(rs, eur), details([tr('period'), tr('revenue'), tr('leg_prev')], rs.map(function (d) { return [d.full, eur(d.v), eur(d.prev)]; }))]),
+      card(tr('rides_months'), [full.length ? qa(tr('q_rides_trend'), tf('a_rt', { n: up, t: full.length }), up * 2 >= full.length ? 'good' : 'warn', true) : null,
+        vbars(cs2, num), details([tr('period'), tr('rides'), tr('leg_prev')], cs2.map(function (d) { return [d.full, num(d.v), num(d.prev)]; }))])
     ]));
     var byR = {};
     bk.forEach(function (b) { var k = routeLabel(b.from === 'TGD' || b.from === 'TIV' ? b : { from: b.to, to: b.from }); byR[k] = (byR[k] || 0) + b.price; });
-    var top = Object.keys(byR).map(function (k) { return { label: k, v: byR[k] }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 8);
+    var allR = Object.keys(byR).map(function (k) { return { label: k, v: byR[k] }; }).sort(function (a, b) { return b.v - a.v; }), top = allR.slice(0, 8);
     var byA = { TGD: 0, TIV: 0, x: 0 };
     bk.forEach(function (b) { var a = b.from === 'TGD' || b.to === 'TGD' ? 'TGD' : b.from === 'TIV' || b.to === 'TIV' ? 'TIV' : 'x'; byA[a] += b.price; });
     var air = [{ label: place('TGD'), v: byA.TGD }, { label: place('TIV'), v: byA.TIV }].concat(byA.x ? [{ label: tr('no_airport'), v: byA.x }] : []);
+    var bestA = air.slice().sort(function (a, b) { return b.v - a.v; })[0];
     main.appendChild(h('div', { class: 'grid2' }, [
-      card(tr('top_routes'), [hbars(top, eur)]),
-      card(tr('by_airport'), [hbars(air, eur, function (d) { return ' · ' + pct(rev ? d.v / rev : 0); })])
+      card(tr('top_routes'), [top.length ? qa(tr('q_routes'), tf('a_routes', { r: top[0].label, p: pct(rev ? top[0].v / rev : 0), p5: pct(rev ? allR.slice(0, 5).reduce(function (x, d) { return x + d.v; }, 0) / rev : 0) }), 'info', true) : null, hbars(top, eur)]),
+      card(tr('by_airport'), [qa(tr('q_air'), tf('a_air', { a: bestA.label, p: pct(rev ? bestA.v / rev : 0) }), 'info', true), hbars(air, eur, function (d) { return ' · ' + pct(rev ? d.v / rev : 0); })])
     ]));
     var bySrc = {};
-    bk.forEach(function (b) { var k = b.site ? (b.source || 'direct') : b.source; bySrc[k] = (bySrc[k] || 0) + 1; });
+    bk.forEach(function (b) { var k = b.source || 'direct'; bySrc[k] = (bySrc[k] || 0) + 1; });
     var srcD = SRC.filter(function (k) { return bySrc[k]; }).map(function (k) { return { label: tr('src_' + k), v: bySrc[k] }; }).sort(function (a, b) { return b.v - a.v; });
+    var gShare = bk.length ? ((bySrc.google || 0) + (bySrc.ads || 0) + (bySrc.maps || 0)) / bk.length : 0;
+    var vis = function (ks) { return ks.reduce(function (x, k) { return x + (S.visits[k] || 0); }, 0); };
+    var siteN = function (f) { return S.bookings.filter(function (b) { return f(b) && b.source !== 'partner'; }).length; };
+    var tv = vis(keys), tn = siteN(inC), ptv = vis(pkeys), ptn = siteN(inPv), cv = tv ? tn / tv : 0, pcv = ptv ? ptn / ptv : 0;
     var convRows = keys.map(function (k) {
-      var v = S.visits[k] || 0, n = S.bookings.filter(function (b) { return ym(b.date) === k && b.source !== 'partner'; }).length;
+      var v = S.visits[k] || 0, n = S.bookings.filter(function (b) { return ym(b.date) === k && b.date <= t0 && b.source !== 'partner'; }).length;
       return [mlong(k), num(v), num(n), v ? pct(n / v) : '–'];
     });
-    var tv = keys.reduce(function (s, k) { return s + (S.visits[k] || 0); }, 0), tn = S.bookings.filter(function (b) { return inP(b) && b.source !== 'partner'; }).length;
     main.appendChild(h('div', { class: 'grid2' }, [
-      card(tr('sources'), [hbars(srcD, num, function (d) { return ' · ' + pct(bk.length ? d.v / bk.length : 0); })]),
-      card(tr('conv'), [kpis([[tr('visitors'), num(tv)], [tr('site_bk'), num(tn)], [tr('rate'), tv ? pct(tn / tv) : '–']]), details([tr('period'), tr('visitors'), tr('site_bk'), tr('rate')], convRows)])
+      card(tr('sources'), [srcD.length ? qa(tr('q_src'), tf('a_src', { s: srcD[0].label, p: pct(srcD[0].v / bk.length), g: pct(gShare) }), 'info', true) : null,
+        hbars(srcD, num, function (d) { return ' · ' + pct(bk.length ? d.v / bk.length : 0); })]),
+      card(tr('conv'), [Math.abs(cv - pcv) < 0.001 ? qa(tr('q_conv'), tf('a_conv_same', { p: pct(cv) }), 'info', true) : qa(tr('q_conv'), tf(cv > pcv ? 'a_conv_up' : 'a_conv_down', { p: pct(cv), p2: pct(pcv) }), cv > pcv ? 'good' : 'warn', true),
+        kpis([{ l: tr('visitors'), v: num(tv), ctx: [dl(tv, ptv)] }, { l: tr('site_bk'), v: num(tn), ctx: [dl(tn, ptn)] }, { l: tr('rate'), v: tv ? pct(cv) : '–', ctx: [dl(cv, pcv)] }]),
+        details([tr('period'), tr('visitors'), tr('site_bk'), tr('rate')], convRows)])
     ]));
+    var pBk = bk.filter(function (b) { return b.partner; }), pRev = revOf(pBk), pCom = comOf(pBk);
     var pRows = S.partners.map(function (p) {
       var l = bk.filter(function (b) { return b.partner === p.id; });
-      return [p.name, num(l.length), eur(revOf(l)), eur(l.reduce(function (s, b) { return s + (b.commission || 0); }, 0))];
+      return [p.name, num(l.length), eur(revOf(l)), eur(comOf(l))];
     });
-    var vRows = S.vehicles.map(function (v) {
-      var l = bk.filter(function (b) { return b.vehicle === v.id; }), c = cs.filter(function (x) { return x.vehicle === v.id; }).reduce(function (s, x) { return s + x.amount; }, 0);
-      var r = revOf(l), cm = l.reduce(function (s, b) { return s + (b.commission || 0); }, 0);
-      return [v.name + ' · ' + v.plate, num(l.length), num(l.reduce(function (s, b) { return s + (b.km || 0); }, 0)), eur(r), eur(c + cm), eur(r - c - cm)];
+    var vData = S.vehicles.map(function (v) {
+      var l = bk.filter(function (b) { return b.vehicle === v.id; }), c = sumC(cs.filter(function (x) { return x.vehicle === v.id; }));
+      var r = revOf(l), cm = comOf(l), k = l.reduce(function (s, b) { return s + (b.km || 0); }, 0);
+      return { v: v, n: l.length, km: k, r: r, c: c + cm, p: r - c - cm };
     });
-    main.appendChild(card(tr('partners'), [table([tr('partner'), tr('rides'), tr('revenue'), tr('commission')], pRows)]));
-    main.appendChild(card(tr('per_vehicle'), [table([tr('vehicle'), tr('rides'), tr('km'), tr('revenue'), tr('costs'), tr('profit')], vRows, 'tbl-m')]));
+    var bestV = vData.slice().sort(function (a, b) { return b.p - a.p; })[0];
+    main.appendChild(card(tr('partners'), [pBk.length ? qa(tr('q_part'), tf('a_part', { r: eur(pRev), c: eur(pCom), p: pct(pRev ? pCom / pRev : 0) }), 'good', true) : null,
+      table([tr('partner'), tr('rides'), tr('revenue'), tr('commission')], pRows)]));
+    main.appendChild(card(tr('per_vehicle'), [bestV && bestV.n ? qa(tr('q_veh'), tf('a_veh', { v: bestV.v.name, d: eur(bestV.p), k: eur2(bestV.km ? bestV.p / bestV.km : 0) }), 'info', true) : null,
+      table([tr('vehicle'), tr('rides'), tr('km'), tr('revenue'), tr('costs'), tr('profit')], vData.map(function (x) { return [x.v.name + ' · ' + x.v.plate, num(x.n), num(x.km), eur(x.r), eur(x.c), eur(x.p)]; }), 'tbl-m')]));
   };
 
   var csState = { m: '', v: '' };
@@ -560,8 +720,11 @@
     } }, [field(tr('date'), nf.date), field(tr('vehicle'), nf.vehicle), field(tr('kind'), nf.kind), field(tr('amount') + ' €', nf.amount), field(tr('notes'), nf.note, 'grow'), h('button', { class: 'btn', type: 'submit', text: tr('add') })])]));
     main.appendChild(h('div', { class: 'filters' }, [field(tr('month'), mSel), field(tr('vehicle'), vSel)]));
     var tot = list.reduce(function (s, c) { return s + c.amount; }, 0);
+    var lyTot = sumC(S.costs.filter(function (c) { return ym(c.date) === shiftY(csState.m) && (!csState.v || c.vehicle === csState.v); }));
+    var topK = KINDS.filter(function (k) { return byK[k]; }).sort(function (a, b) { return byK[b] - byK[a]; })[0];
     main.appendChild(h('div', { class: 'grid2' }, [
-      card(tr('total') + ': ' + eur(tot), [hbars(KINDS.filter(function (k) { return byK[k]; }).map(function (k) { return { label: tr('c_' + k), v: byK[k] }; }), eur)]),
+      card(tr('total') + ': ' + eur(tot), [topK ? qa(tr('q_costk'), tf('a_costk', { k: tr('c_' + topK), p: pct(byK[topK] / tot) }), 'info', true) : null,
+        lyTot && csState.m !== ym(today()) ? h('p', { class: 'kpi-c' }, [dl(tot, lyTot, false), h('span', { text: tf('prev', { v: eur(lyTot) }) })]) : null, hbars(KINDS.filter(function (k) { return byK[k]; }).map(function (k) { return { label: tr('c_' + k), v: byK[k] }; }), eur)]),
       card(tr('costs'), [list.length ? h('ul', { class: 'costs' }, list.map(function (c) {
         return h('li', null, [h('span', null, [h('strong', { text: tr('c_' + c.kind) }), h('span', { class: 'muted', text: ' · ' + fdate(c.date) + ' · ' + vehName(c.vehicle) + (c.note ? ' · ' + c.note : '') })]),
           h('span', { class: 'r' }, [eur(c.amount), h('button', { class: 'btn btn-sm btn-ghost', type: 'button', 'aria-label': tr('del') + ': ' + tr('c_' + c.kind) + ' ' + eur(c.amount), text: '×', onclick: function () { S.costs.splice(S.costs.indexOf(c), 1); save(tr('deleted')); route(); } })])]);
