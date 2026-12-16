@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://makesitefor.me/qr-meni/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/qr-meni/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/qr-menu/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/qr-menyu/"/>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://makesitefor.me/en/qr-menu/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/qr-meni/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/qr-menu/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/qr-menyu/"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://makesitefor.me/ru/qr-menyu/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/qr-meni/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/qr-menu/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/qr-menyu/"/>
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://makesitefor.me/sajt-za-salon-ljepote/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-salon-ljepote/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/beauty-salon-website/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-salona-krasoty/"/>
@@ -154,7 +154,7 @@
   </url>
   <url>
     <loc>https://makesitefor.me/en/beauty-salon-website/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-salon-ljepote/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/beauty-salon-website/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-salona-krasoty/"/>
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://makesitefor.me/ru/sajt-dlya-salona-krasoty/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/sajt-za-salon-ljepote/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/beauty-salon-website/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/sajt-dlya-salona-krasoty/"/>
@@ -194,7 +194,7 @@
   </url>
   <url>
     <loc>https://makesitefor.me/radovi/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/"/>
@@ -202,7 +202,7 @@
   </url>
   <url>
     <loc>https://makesitefor.me/en/portfolio/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/"/>
@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://makesitefor.me/ru/portfolio/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/radovi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/portfolio/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/portfolio/"/>
@@ -311,6 +311,30 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/voprosy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/pitanja/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/reklama-google-facebook-instagram/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/reklama-google-facebook-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/google-facebook-instagram-ads/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/reklama-google-facebook-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/reklama-google-facebook-instagram/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/en/google-facebook-instagram-ads/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/reklama-google-facebook-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/google-facebook-instagram-ads/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/reklama-google-facebook-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/reklama-google-facebook-instagram/"/>
+  </url>
+  <url>
+    <loc>https://makesitefor.me/ru/reklama-google-facebook-instagram/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-ME" href="https://makesitefor.me/reklama-google-facebook-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://makesitefor.me/en/google-facebook-instagram-ads/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://makesitefor.me/ru/reklama-google-facebook-instagram/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://makesitefor.me/reklama-google-facebook-instagram/"/>
   </url>
   <url>
     <loc>https://makesitefor.me/rezervacije-crm/</loc>
