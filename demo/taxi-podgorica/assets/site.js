@@ -154,20 +154,26 @@
 
   function show(name, on) { f.querySelector('[data-f=' + name + ']').hidden = !on; }
   function label(v) { return TP.airports[v] || TP.places[v] || t.f_other; }
+  var AIR = TP.air || ['TGD', 'TIV'], tl = f.querySelector('label[for=b-time]');
+  function isAir(v) { return AIR.indexOf(v) >= 0; }
+  function carOf(pax) { return pax > 19 ? 'bus' : pax > 8 ? 'minibus' : pax > 4 ? 'minivan' : 'sedan'; }
+  var Q = null;
   function calc() {
-    var from = $('from').value, dest = $('to').value, pax = +$('pax').value;
-    show('pickup', from === 'other'); show('dropoff', dest === 'other');
+    var from = $('from').value, dest = $('to').value, pax = +$('pax').value, air = isAir(from);
+    show('pickup', !air); show('dropoff', !isAir(dest)); show('flight', air);
+    tl.textContent = air ? t.f_time_land : t.f_time_pick;
     show('childage', $('child').checked);
     f.querySelector('[data-ret]').hidden = !$('ret').checked;
     sum.querySelector('[data-s-ret]').hidden = !$('ret').checked;
-    var car = pax > 8 ? 'bus' : pax > 4 ? 'minivan' : 'sedan';
+    var car = carOf(pax);
     S('route').textContent = label(from) + ' → ' + label(dest);
-    S('car').textContent = car === 'bus' ? $('pax').selectedOptions[0].textContent : (car === 'minivan' ? t.minivan : t.sedan) + ' · ' + pax;
-    var r = car === 'bus' ? null : find(from, dest);
-    var price = r ? (car === 'minivan' ? r[2] : r[1]) : 0;
+    S('car').textContent = car === 'sedan' || car === 'minivan' ? t[car] + ' · ' + pax : $('pax').selectedOptions[0].textContent;
+    Q = window.TPS && ST ? TPS.quote(ST, from, dest, car) : null;
+    S('dist').textContent = Q && Q.km ? '≈ ' + Q.km + ' ' + t.km + ' · ' + dur(Q.min) : '–';
+    var price = Q ? Q.price : 0;
     S('ret').textContent = $('ret').checked ? label(dest) + ' → ' + label(from) : '';
     if (price) flap(S('total'), money($('ret').checked ? price * 2 : price));
-    else { S('total').dataset.v = ''; S('total').textContent = t.s_on_request; }
+    else { S('total').dataset.v = ''; S('total').removeAttribute('aria-label'); S('total').textContent = '–'; }
     return price;
   }
   f.addEventListener('change', calc);
@@ -179,9 +185,7 @@
     email: function (v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : t.e_email; },
     date: function (v) { return v ? '' : t.e_date; },
     time: function (v) { return v ? '' : t.e_time; },
-    pickup: function (v) { return $('from').value !== 'other' || v.trim() ? '' : t.e_place; },
-    dropoff: function (v) { return $('to').value !== 'other' || v.trim() ? '' : t.e_place; },
-    to: function (v) { return v !== $('from').value || v === 'other' ? '' : t.e_same; },
+    to: function (v) { return v !== $('from').value ? '' : t.e_same; },
     rdate: function (v) { return !$('ret').checked || v ? '' : t.e_date; },
     rtime: function (v) { return !$('ret').checked || v ? '' : t.e_time; }
   };
@@ -208,19 +212,19 @@
     var d = new Date($('date').value + 'T00:00');
     var date = d.toLocaleDateString(TP.lang === 'me' ? 'sr-Latn-ME' : TP.lang, { day: 'numeric', month: 'long' });
     if (window.TPS) {
-      var s2 = TPS.load(), pr = calc(), pax = +$('pax').value, src = 'direct';
+      var s2 = TPS.load(), pr = calc(), pax = +$('pax').value, src = 'direct', air = isAir($('from').value), rt = $('ret').checked ? 2 : 1;
       try { src = sessionStorage.getItem('tp-src') || 'direct'; } catch (e) {}
       TPS.add(s2, {
         date: $('date').value, time: $('time').value, from: $('from').value, to: $('to').value,
-        pickup: $('pickup').value, dropoff: $('dropoff').value, car: pax > 8 ? 'bus' : pax > 4 ? 'minivan' : 'sedan', pax: pax,
-        flight: $('flight').value, name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(),
+        pickup: air ? '' : $('pickup').value.trim(), dropoff: isAir($('to').value) ? '' : $('dropoff').value.trim(), car: carOf(pax), pax: pax,
+        flight: air ? $('flight').value.trim() : '', name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(),
         notes: $('notes').value.trim(), ret: $('ret').checked, rdate: $('rdate').value, rtime: $('rtime').value,
-        child: $('child').checked, price: pr ? ($('ret').checked ? pr * 2 : pr) : 0, source: src,
-        partner: '', commission: 0, vehicle: '', km: 0, lang: TP.lang, site: true
+        child: $('child').checked, price: pr * rt, source: src,
+        partner: '', commission: 0, vehicle: '', km: Q ? Q.km * rt : 0, lang: TP.lang, site: true
       });
     }
     if (TP.wa) {
-      var lines = [route, $('date').value + ' ' + $('time').value, $('flight').value, $('pax').value + ' pax, ' + $('bags').value + ' bags', $('name').value, $('phone').value, $('email').value, $('notes').value].filter(Boolean);
+      var lines = [route, $('date').value + ' ' + $('time').value, isAir($('from').value) ? $('flight').value : '', $('pax').value + ' pax, ' + $('bags').value + ' bags', $('name').value, $('phone').value, $('email').value, $('notes').value].filter(Boolean);
       window.open('https://wa.me/' + TP.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     }
     setTimeout(function () {

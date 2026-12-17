@@ -133,11 +133,48 @@
     });
     return ch;
   }
+  var TAR = { sedan: [10, 0.7, 15], minivan: [15, 0.85, 25], minibus: [30, 1.3, 60], bus: [60, 2.2, 120], round: 5 };
+  function tariff(s) {
+    if (s.tariff) return false;
+    s.tariff = JSON.parse(JSON.stringify(TAR));
+    return true;
+  }
+  function carOf(pax) { return pax > 19 ? 'bus' : pax > 8 ? 'minibus' : pax > 4 ? 'minivan' : 'sedan'; }
+  function fixed(s, a, b, any) {
+    var R = s.routes || {}, l, i;
+    l = R[a]; if (l) for (i = 0; i < l.length; i++) if (l[i][0] === b && (any || l[i][5])) return l[i];
+    l = R[b]; if (l) for (i = 0; i < l.length; i++) if (l[i][0] === a && (any || l[i][5])) return l[i];
+    return null;
+  }
+  function mins(km) { return Math.max(10, Math.round((km / 55 * 60 + 5) / 5) * 5); }
+  function dist(s, a, b) {
+    var r = fixed(s, a, b, true);
+    if (r && r[3]) return { km: r[3], min: r[4] || mins(r[3]), est: false };
+    var d = B.dist && B.dist[a] && B.dist[a][b];
+    if (d) return { km: d[0], min: d[1], est: false };
+    var best = 0;
+    Object.keys(s.routes || {}).forEach(function (x) {
+      var ka = x === a ? 0 : (fixed(s, x, a, true) || [])[3], kb = x === b ? 0 : (fixed(s, x, b, true) || [])[3];
+      if (ka == null || kb == null || ka + kb === 0) return;
+      if (!best || ka + kb < best) best = ka + kb;
+    });
+    return best ? { km: best, min: mins(best), est: true } : null;
+  }
+  function quote(s, a, b, car) {
+    if (!a || !b || a === b) return null;
+    var T = s.tariff || TAR, d = dist(s, a, b);
+    var r = car === 'sedan' || car === 'minivan' ? fixed(s, a, b) : null, fp = r ? (car === 'minivan' ? r[2] : r[1]) : 0;
+    if (fp > 0) return { price: fp, km: r[3] || (d ? d.km : 0), min: r[4] || (d ? d.min : 0), fixed: true };
+    if (!d) return null;
+    var t = T[car] || T.sedan, rd = +T.round || 1, raw = t[0] + d.km * t[1];
+    return { price: Math.max(t[2], Math.round(raw / rd) * rd), km: d.km, min: d.min, fixed: false, est: d.est, base: t[0], perKm: t[1], minP: t[2], raw: raw, round: rd };
+  }
+
   function load() {
     var s = null;
     try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
-    if (!s || s.v !== 2) { s = seed(); fin(s); save(s); }
-    else if (fin(s)) save(s);
+    if (!s || s.v !== 2) { s = seed(); fin(s); tariff(s); save(s); }
+    else { var c1 = fin(s), c2 = tariff(s); if (c1 || c2) save(s); }
     return s;
   }
   function save(s) {
@@ -166,5 +203,5 @@
     return save(s);
   }
 
-  window.TPS = { nextMonthDay: nextMonthDay, load: load, save: save, reset: reset, routes: routes, name: name, add: add, iso: iso };
+  window.TPS = { quote: quote, carOf: carOf, TAR: TAR, nextMonthDay: nextMonthDay, load: load, save: save, reset: reset, routes: routes, name: name, add: add, iso: iso };
 })();
