@@ -96,10 +96,48 @@
     return s;
   }
 
+  function nextMonthDay(d, day) { return new Date(d.getFullYear(), d.getMonth() + 1, Math.min(28, day)); }
+  function fin(s) {
+    var ch = false, now = new Date(), td = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (!s.fin) {
+      var r = rnd(20261217), start = new Date(now.getFullYear() - 2, now.getMonth(), 1);
+      var BUY = { v1: [36000, 7, 1250], v2: [21500, 30, 1050], v3: [34000, 11, 1500] };
+      s.vehicles.forEach(function (v) {
+        var b = BUY[v.id]; if (!b) return;
+        v.purchase = b[0]; v.bought = iso(new Date(start.getFullYear(), start.getMonth() - b[1], 1));
+        v.incomeBefore = Math.round(b[1] * b[2] * (0.9 + r() * 0.2) / 10) * 10;
+        v.costsBefore = Math.round(v.incomeBefore * 0.32 / 10) * 10;
+      });
+      s.income = [];
+      for (var d = new Date(start); d <= now; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+        var k = Math.floor(SEASON[d.getMonth()] / 35 + r());
+        for (var i = 0; i < k; i++) {
+          var dd = new Date(d.getFullYear(), d.getMonth(), 1 + Math.floor(r() * 27));
+          if (dd > now) continue;
+          s.income.push({ id: 'i' + s.income.length, date: iso(dd), vehicle: r() < 0.6 ? 'v1' : 'v3', kind: 'tour', amount: Math.round((90 + r() * 110) / 10) * 10, note: '' });
+        }
+        var d12 = new Date(d.getFullYear(), d.getMonth(), 12);
+        if (r() < 0.45 && d12 <= now) s.income.push({ id: 'i' + s.income.length, date: iso(d12), vehicle: 'v2', kind: 'parcel', amount: 20 + Math.round(r() * 3) * 10, note: '' });
+      }
+      s.recurring = [['Knjigovođa', 'acct', 120, 5], ['Telefon i internet', 'phone', 35, 10], ['Google oglasi', 'ads', 150, 1], ['Garaža', 'rent', 90, 1]].map(function (x, i) {
+        return { id: 'rp' + i, name: x[0], kind: x[1], amount: x[2], day: x[3], vehicle: '', next: iso(new Date(start.getFullYear(), start.getMonth(), x[3])), on: true };
+      });
+      s.fin = 1; ch = true;
+    }
+    (s.recurring || []).forEach(function (rp) {
+      var d = rp.next ? new Date(rp.next + 'T00:00') : null, guard = 0;
+      while (rp.on && d && d <= td && guard++ < 40) {
+        s.costs.push({ id: 'r' + rp.id + iso(d), date: iso(d), vehicle: rp.vehicle || '', kind: rp.kind, amount: rp.amount, note: rp.name, rec: rp.id });
+        d = nextMonthDay(d, rp.day); rp.next = iso(d); ch = true;
+      }
+    });
+    return ch;
+  }
   function load() {
     var s = null;
     try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
-    if (!s || s.v !== 2) { s = seed(); save(s); }
+    if (!s || s.v !== 2) { s = seed(); fin(s); save(s); }
+    else if (fin(s)) save(s);
     return s;
   }
   function save(s) {
@@ -128,5 +166,5 @@
     return save(s);
   }
 
-  window.TPS = { load: load, save: save, reset: reset, routes: routes, name: name, add: add, iso: iso };
+  window.TPS = { nextMonthDay: nextMonthDay, load: load, save: save, reset: reset, routes: routes, name: name, add: add, iso: iso };
 })();
