@@ -107,7 +107,7 @@
       q_pend: 'Treba li nešto uraditi?', a_pend: 'Da, potvrdite rezervacije: {n}', a_pend_none: 'Ne, sve je potvrđeno',
       q_year: 'Raste li prihod iz godine u godinu?', a_year_up: 'Da, {p} u odnosu na godinu ranije', a_year_down: 'Ne, {p} u odnosu na godinu ranije',
       leg_now: 'Ovaj period', leg_prev: 'Godinu ranije',
-      q_an_rides: 'Raste li posao?', a_rides_up: 'Da, {n} vožnji više ({p})', a_rides_down: 'Ne, {n} vožnji manje ({p})',
+      q_an_rides: 'Raste li posao?', a_rides_up: 'Da, {n} {u} više ({p})', a_rides_down: 'Ne, {n} {u} manje ({p})',
       q_an_rev: 'Raste li prihod?', a_rev_up: 'Da, {d} više ({p})', a_rev_down: 'Ne, {d} manje ({p})',
       q_com: 'Koliko odlazi agencijama?', a_com: '{p} prihoda, ranije {p2}', share_rev: '{p} prihoda',
       q_cost: 'Jesu li troškovi pod kontrolom?', a_cost_ok: 'Da: troškovi {c}, prihod {r}', a_cost_bad: 'Ne: troškovi {c}, prihod {r}',
@@ -130,7 +130,7 @@
       q_pend: 'Anything to do?', a_pend: 'Yes, confirm bookings: {n}', a_pend_none: 'No, everything is confirmed',
       q_year: 'Is revenue growing year on year?', a_year_up: 'Yes, {p} on a year earlier', a_year_down: 'No, {p} on a year earlier',
       leg_now: 'This period', leg_prev: 'A year earlier',
-      q_an_rides: 'Is the business growing?', a_rides_up: 'Yes, {n} more rides ({p})', a_rides_down: 'No, {n} fewer rides ({p})',
+      q_an_rides: 'Is the business growing?', a_rides_up: 'Yes, {n} more {u} ({p})', a_rides_down: 'No, {n} fewer {u} ({p})',
       q_an_rev: 'Is revenue growing?', a_rev_up: 'Yes, {d} more ({p})', a_rev_down: 'No, {d} less ({p})',
       q_com: 'How much goes to agencies?', a_com: '{p} of revenue, before {p2}', share_rev: '{p} of revenue',
       q_cost: 'Are costs under control?', a_cost_ok: 'Yes: costs {c}, revenue {r}', a_cost_bad: 'No: costs {c}, revenue {r}',
@@ -153,7 +153,7 @@
       q_pend: 'Нужно что-то сделать?', a_pend: 'Да, подтвердите брони: {n}', a_pend_none: 'Нет, всё подтверждено',
       q_year: 'Растёт ли выручка год к году?', a_year_up: 'Да, {p} к году назад', a_year_down: 'Нет, {p} к году назад',
       leg_now: 'Этот период', leg_prev: 'Год назад',
-      q_an_rides: 'Бизнес растёт?', a_rides_up: 'Да, на {n} поездок больше ({p})', a_rides_down: 'Нет, на {n} поездок меньше ({p})',
+      q_an_rides: 'Бизнес растёт?', a_rides_up: 'Да, на {n} {u} больше ({p})', a_rides_down: 'Нет, на {n} {u} меньше ({p})',
       q_an_rev: 'Выручка растёт?', a_rev_up: 'Да, на {d} больше ({p})', a_rev_down: 'Нет, на {d} меньше ({p})',
       q_com: 'Сколько уходит агентствам?', a_com: '{p} выручки, раньше {p2}', share_rev: '{p} выручки',
       q_cost: 'Расходы под контролем?', a_cost_ok: 'Да: расходы {c}, выручка {r}', a_cost_bad: 'Нет: расходы {c}, выручка {r}',
@@ -170,10 +170,73 @@
     }
   };
   Object.keys(IQ).forEach(function (l) { Object.keys(IQ[l]).forEach(function (k) { I[l][k] = IQ[l][k]; }); });
+  var IF = {
+    me: {
+      p_today: 'Danas', p_month: 'Ovaj mjesec', p_prev: 'Prošli mjesec', p_season: 'Sezona: {s}', p_half: 'Pola godine', p_year: 'Godina {y}', p_all: 'Sve vrijeme', p_custom: 'Svoji datumi', p_from: 'Od', p_to: 'Do', p_label: 'Period',
+      se_winter: 'zima', se_spring: 'proljeće', se_summer: 'ljeto', se_autumn: 'jesen', add_inc: 'Dodaj prihod',
+      fin_lead: 'Prihod se računa iz vožnji do danas, troškove i ostale prihode unosite vi. Poređenje je sa istim danima prošle godine.',
+      l12: 'zadnjih 12 mj. prema prethodnih 12', nocmp: 'nema podataka za isti period prošle godine', a_avg_m: 'U prosjeku {v} mjesečno', a_today0: 'Danas još nema vožnji ni troškova', q_today: 'Kakav je ovaj dan?', a_day: 'Prosječan dan zadnjih 30 dana: {v}',
+      of_oth: 'od toga ostali prihodi {v}', planned: '+ {v} potvrđeno do kraja perioda', of_com: 'od toga provizije {v}',
+      veh_h: 'Vozila: zarada i otplata', payback: 'Otplata vozila', paid_off: 'otplaćeno', months_left: 'još ~{n} mj.', pay_none: 'Upišite cijenu u Podešavanjima', pay_stuck_s: 'zarada ne pokriva otplatu',
+      q_pay: 'Kada će se vozila otplatiti?', a_pay: '{v} se najduže otplaćuje: {p}, još ~{n} mj.', a_pay_stuck: '{v} trenutno ne zarađuje dovoljno za otplatu', a_pay_all: 'Sva vozila su otplaćena',
+      oth_inc: 'Ostali prihodi', oth_sub: 'nisu vezani za vozilo', gen_cost: 'Opšti troškovi', gen_sub: 'knjigovođa, telefon, oglasi, garaža', rec_in: 'od toga stalna plaćanja {s} mjesečno',
+      rec_h: 'Stalna plaćanja', rec_add: 'Dodaj plaćanje', rec_lead: 'Knjigovođa, telefon, oglasi, garaža. Svakog mjeseca, na svoj dan, sami se upisuju u troškove.',
+      rec_day: '{d}. u mj.', rec_dayl: 'Dan u mjesecu (1–28)', rec_next: 'sljedeće {d}', rec_off: 'pauzirano', rec_tot: 'Ukupno mjesečno', rec_name: 'Naziv', rec_name_ph: 'Npr. Knjigovođa', rec_nocar: 'Nije vezano za vozilo', rec_on: 'Aktivno', rec_need: 'Upišite naziv.',
+      rec_note: 'Trošak se sam upisuje na izabrani dan svakog mjeseca. Za plaćanje vezano za vozilo (npr. lizing) izaberite vozilo.', rec_del_q: 'Obrisati ovo plaćanje? Već upisani troškovi ostaju.',
+      q_rec: 'Koliko košta mjesec i bez vožnji?', a_rec: '{s} stalnih troškova, to je ~{n} prosječnih vožnji',
+      ch_h: 'Finansije po mjesecima', ch_show: 'Šta prikazati', ch_all: 'Sve zajedno', ch_n: 'Broj vožnji', ch_part: 'mjesec traje',
+      q_ch: 'Kako idu zadnjih 6 mjeseci?', a_ch: '{s}: {v}, {p} prema istim mjesecima prošle godine', a_ch0: '{s}: {v} za 6 mjeseci',
+      recent_ops: 'Posljednje stavke', photo: 'Fotografija računa', photo_v: 'Račun',
+      i_tour: 'Izlet ili vožnja po satu', i_parcel: 'Dostava paketa', i_damage: 'Naknada štete', i_other: 'Ostalo', inc_nocar: 'Nije vezano za vozilo',
+      c_repair: 'Popravka', c_salary: 'Plata vozača', c_acct: 'Knjigovođa', c_rent: 'Garaža i parking', c_ads: 'Oglasi', c_phone: 'Telefon i internet', c_leasing: 'Lizing', c_fees: 'Provizija banke',
+      purchase: 'Cijena kupovine, €', bought: 'Datum kupovine', amount_need: 'Upišite iznos.', a_conv_now: '{p} posjetilaca rezerviše'
+    },
+    en: {
+      p_today: 'Today', p_month: 'This month', p_prev: 'Last month', p_season: 'Season: {s}', p_half: 'Half a year', p_year: 'Year {y}', p_all: 'All time', p_custom: 'Custom dates', p_from: 'From', p_to: 'To', p_label: 'Period',
+      se_winter: 'winter', se_spring: 'spring', se_summer: 'summer', se_autumn: 'autumn', add_inc: 'Add income',
+      fin_lead: 'Revenue comes from rides up to today; you enter costs and other income. Compared with the same days last year.',
+      l12: 'last 12 months vs the 12 before', nocmp: 'no data for the same period last year', a_avg_m: 'On average {v} a month', a_today0: 'No rides or costs yet today', q_today: 'How is today going?', a_day: 'Average day over the last 30 days: {v}',
+      of_oth: 'of which other income {v}', planned: '+ {v} confirmed until the period ends', of_com: 'of which commissions {v}',
+      veh_h: 'Vehicles: profit and payback', payback: 'Payback', paid_off: 'paid off', months_left: '~{n} more mo.', pay_none: 'Enter the price in Settings', pay_stuck_s: 'profit does not cover it',
+      q_pay: 'When will the cars pay for themselves?', a_pay: '{v} takes longest: {p}, ~{n} more months', a_pay_stuck: '{v} is not earning enough to pay itself off right now', a_pay_all: 'All vehicles are paid off',
+      oth_inc: 'Other income', oth_sub: 'not tied to a vehicle', gen_cost: 'General costs', gen_sub: 'accountant, phone, ads, garage', rec_in: 'including fixed payments {s} a month',
+      rec_h: 'Fixed payments', rec_add: 'Add payment', rec_lead: 'Accountant, phone, ads, garage. Each month, on their day, they are added to costs automatically.',
+      rec_day: 'day {d}', rec_dayl: 'Day of month (1–28)', rec_next: 'next {d}', rec_off: 'paused', rec_tot: 'Total per month', rec_name: 'Name', rec_name_ph: 'E.g. Accountant', rec_nocar: 'Not tied to a vehicle', rec_on: 'Active', rec_need: 'Enter a name.',
+      rec_note: 'The cost is added automatically on the chosen day each month. For a payment tied to a vehicle (for example leasing), pick the vehicle.', rec_del_q: 'Delete this payment? Costs already added stay.',
+      q_rec: 'What does a month cost with no rides?', a_rec: '{s} in fixed costs, about {n} average rides',
+      ch_h: 'Money by month', ch_show: 'Show', ch_all: 'All together', ch_n: 'Number of rides', ch_part: 'month in progress',
+      q_ch: 'How are the last 6 months going?', a_ch: '{s}: {v}, {p} on the same months last year', a_ch0: '{s}: {v} in 6 months',
+      recent_ops: 'Latest entries', photo: 'Receipt photo', photo_v: 'Receipt',
+      i_tour: 'Excursion or hourly hire', i_parcel: 'Parcel delivery', i_damage: 'Damage compensation', i_other: 'Other', inc_nocar: 'Not tied to a vehicle',
+      c_repair: 'Repair', c_salary: 'Driver salary', c_acct: 'Accountant', c_rent: 'Garage and parking', c_ads: 'Advertising', c_phone: 'Phone and internet', c_leasing: 'Leasing', c_fees: 'Bank fees',
+      purchase: 'Purchase price, €', bought: 'Purchase date', amount_need: 'Enter an amount.', a_conv_now: '{p} of visitors book'
+    },
+    ru: {
+      p_today: 'Сегодня', p_month: 'Этот месяц', p_prev: 'Прошлый месяц', p_season: 'Сезон: {s}', p_half: 'Полгода', p_year: '{y} год', p_all: 'Всё время', p_custom: 'Свои даты', p_from: 'С', p_to: 'По', p_label: 'Период',
+      se_winter: 'зима', se_spring: 'весна', se_summer: 'лето', se_autumn: 'осень', add_inc: 'Добавить доход',
+      fin_lead: 'Доход считается по поездкам до сегодняшнего дня, расходы и другие доходы вносите вы. Сравнение с теми же днями прошлого года.',
+      l12: 'последние 12 мес. к предыдущим 12', nocmp: 'нет данных за тот же период прошлого года', a_avg_m: 'В среднем {v} в месяц', a_today0: 'Сегодня ещё нет поездок и расходов', q_today: 'Как идёт день?', a_day: 'Средний день за последние 30 дней: {v}',
+      of_oth: 'из них другие доходы {v}', planned: '+ {v} подтверждено до конца периода', of_com: 'из них комиссии {v}',
+      veh_h: 'Машины: прибыль и окупаемость', payback: 'Окупаемость', paid_off: 'окупилась', months_left: 'ещё ~{n} мес.', pay_none: 'Укажите цену в настройках', pay_stuck_s: 'прибыль не покрывает',
+      q_pay: 'Когда окупятся машины?', a_pay: 'Дольше всех {v}: {p}, ещё ~{n} мес.', a_pay_stuck: '{v} сейчас не зарабатывает на окупаемость', a_pay_all: 'Все машины окупились',
+      oth_inc: 'Другие доходы', oth_sub: 'не привязаны к машине', gen_cost: 'Общие расходы', gen_sub: 'бухгалтер, телефон, реклама, гараж', rec_in: 'из них постоянные платежи {s} в месяц',
+      rec_h: 'Постоянные платежи', rec_add: 'Добавить платёж', rec_lead: 'Бухгалтер, телефон, реклама, гараж. Каждый месяц в свой день они сами попадают в расходы.',
+      rec_day: '{d} числа', rec_dayl: 'День месяца (1–28)', rec_next: 'следующий {d}', rec_off: 'на паузе', rec_tot: 'Итого в месяц', rec_name: 'Название', rec_name_ph: 'Например, бухгалтер', rec_nocar: 'Не к машине', rec_on: 'Активен', rec_need: 'Укажите название.',
+      rec_note: 'Расход записывается сам в выбранный день каждого месяца. Для платежа по машине (например, лизинг) выберите машину.', rec_del_q: 'Удалить платёж? Уже записанные расходы останутся.',
+      q_rec: 'Сколько стоит месяц без поездок?', a_rec: '{s} постоянных расходов, это ~{n} средних поездок',
+      ch_h: 'Финансы по месяцам', ch_show: 'Что показать', ch_all: 'Всё вместе', ch_n: 'Количество поездок', ch_part: 'месяц идёт',
+      q_ch: 'Как идут последние 6 месяцев?', a_ch: '{s}: {v}, {p} к тем же месяцам прошлого года', a_ch0: '{s}: {v} за 6 месяцев',
+      recent_ops: 'Последние операции', photo: 'Фото чека', photo_v: 'Чек',
+      i_tour: 'Экскурсия или почасовая аренда', i_parcel: 'Доставка посылки', i_damage: 'Возмещение ущерба', i_other: 'Прочее', inc_nocar: 'Не к машине',
+      c_repair: 'Ремонт', c_salary: 'Зарплата водителя', c_acct: 'Бухгалтер', c_rent: 'Гараж и парковка', c_ads: 'Реклама', c_phone: 'Телефон и интернет', c_leasing: 'Лизинг', c_fees: 'Комиссия банка',
+      purchase: 'Цена покупки, €', bought: 'Дата покупки', amount_need: 'Укажите сумму.', a_conv_now: 'Бронируют {p} посетителей'
+    }
+  };
+  Object.keys(IF).forEach(function (l) { Object.keys(IF[l]).forEach(function (k) { I[l][k] = IF[l][k]; }); });
   var LOC = { me: 'sr-Latn-ME', en: 'en-GB', ru: 'ru-RU' };
   var TABS = ['ov', 'bk', 'pr', 'md', 'an', 'cs', 'st'];
   var STATUSES = ['new', 'ok', 'done', 'cancel'];
-  var KINDS = ['fuel', 'toll', 'service', 'wash', 'insurance', 'other'];
+  var KINDS = ['fuel', 'toll', 'service', 'repair', 'wash', 'insurance', 'salary', 'acct', 'rent', 'ads', 'phone', 'leasing', 'fees', 'other'];
   var SRC = ['google', 'ads', 'maps', 'partner', 'ref', 'repeat', 'direct'];
 
   function tr(k) { return (I[L] && I[L][k]) || I.en[k] || k; }
@@ -186,6 +249,12 @@
   function apct(v) { return Math.abs(Math.round(v * 100)) + (L === 'en' ? '%' : '\u00a0%'); }
   function rel(c, p) { return p ? (c - p) / p : (c ? 1 : 0); }
   function shiftY(x) { return (+x.slice(0, 4) - 1) + x.slice(4); }
+  function rideUnit(n) {
+    var a = n % 10, b = n % 100;
+    if (L === 'en') return n === 1 ? 'ride' : 'rides';
+    if (L === 'ru') return a === 1 && b !== 11 ? 'поездку' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'поездки' : 'поездок';
+    return a === 1 && b !== 11 ? 'vožnja' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'vožnje' : 'vožnji';
+  }
   function dayUnit(n) {
     if (L === 'en') return n === 1 ? 'day' : 'days';
     if (L === 'ru') { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'день' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'дня' : 'дней'; }
@@ -615,99 +684,398 @@
         h('a', { href: B.site[mdLang], target: '_blank', rel: 'noopener', text: tr('site') })])]));
   };
 
-  var anPer = '12';
+  var FP = { p: 'month', a: '', b: '', ch: 'all' };
+  var INCK = ['tour', 'parcel', 'damage', 'other'];
+  var RECK = ['acct', 'phone', 'ads', 'rent', 'salary', 'leasing', 'insurance', 'other'];
+  var CHK = ['rev', 'cost', 'prof', 'n'];
+  function ymd(y, m, d) { return TPS.iso(new Date(y, m, d || 1)); }
+  function nextM(k) { var y = +k.slice(0, 4), m = +k.slice(5, 7); return ymd(y, m, 1); }
+  function seasonStart(m) { return m === 11 ? 11 : (m < 2 ? -1 : Math.floor((m - 2) / 3) * 3 + 2); }
+  function seasonKey(m) { var x = seasonStart(m); return x === 11 || x === -1 ? 'winter' : (x === 2 ? 'spring' : (x === 5 ? 'summer' : 'autumn')); }
+  function dataStart() { var d = today(); S.bookings.forEach(function (b) { if (b.date < d) d = b.date; }); return d; }
+  function period() {
+    var n = new Date(), y = n.getFullYear(), m = n.getMonth(), t0 = today();
+    if (FP.p === 'today') return [t0, addDays(t0, 1)];
+    if (FP.p === 'prev') return [ymd(y, m - 1), ymd(y, m)];
+    if (FP.p === 'season') { var s = seasonStart(m); return [ymd(y, s), ymd(y, s + 3)]; }
+    if (FP.p === 'half') return [ymd(y, m - 5), ymd(y, m + 1)];
+    if (FP.p === 'year') return [ymd(y, 0), ymd(y + 1, 0)];
+    if (FP.p === 'all') return [dataStart(), addDays(t0, 1)];
+    if (FP.p === 'custom') {
+      var a = FP.a || ymd(y, m), b = FP.b || t0;
+      if (b < a) { var x = a; a = b; b = x; }
+      return [a, addDays(b, 1)];
+    }
+    return [ymd(y, m), ymd(y, m + 1)];
+  }
+  function perTxt(p) {
+    var o = { day: 'numeric', month: 'short', year: 'numeric' }, e = addDays(p[1], -1);
+    return p[0] === e ? fdate(p[0], o) : fdate(p[0], o) + ' – ' + fdate(e, o);
+  }
+  function agg(a, b) {
+    var inR = function (x) { return x.date >= a && x.date < b; };
+    var bk = S.bookings.filter(function (x) { return live(x) && inR(x); }), inc = (S.income || []).filter(inR), cs = S.costs.filter(inR);
+    var r = revOf(bk), o = sumC(inc), c = sumC(cs), cm = comOf(bk);
+    return { bk: bk, inc: inc, cs: cs, n: bk.length, ride: r, oth: o, rev: r + o, com: cm, cost: c + cm, prof: r + o - c - cm };
+  }
+  function kcomp(v) {
+    var a = Math.abs(v), s = a >= 1000 ? (Math.round(a / 100) / 10).toLocaleString(LOC[L]) + 'k' : num(a);
+    return (v < 0 ? '\u2212' : '') + s;
+  }
+  function ecomp(v) { return L === 'en' ? (v < 0 ? '\u2212€' + kcomp(-v) : '€' + kcomp(v)) : kcomp(v) + '\u00a0€'; }
+  function sgnPct(v) { return (v < 0 ? '\u2212' : '') + Math.abs(Math.round(v * 100)) + (L === 'en' ? '%' : '\u00a0%'); }
+  function kindName(k, inc) { return tr((inc ? 'i_' : 'c_') + k); }
+  function vehOrGen(id, inc) { return id ? vehName(id) : tr(inc ? 'oth_inc' : 'gen_cost'); }
+  function headRow(title, btns) { return h('div', { class: 'card-h' }, [h('h2', { text: title }), btns ? h('div', { class: 'card-a' }, btns) : null]); }
+  function avgRide() {
+    var t1 = addDays(today(), 1), l = S.bookings.filter(function (b) { return live(b) && b.date < t1 && b.date >= shiftY(t1); });
+    return l.length ? revOf(l) / l.length : 0;
+  }
+
   VIEWS.an = function () {
-    var t0 = today(), lyT = shiftY(t0);
-    var keys = anPer === '12' ? months(12) : months(new Date().getMonth() + 1), pkeys = keys.map(shiftY);
-    var inC = function (x) { return keys.indexOf(ym(x.date)) >= 0 && x.date <= t0; };
-    var inPv = function (x) { return pkeys.indexOf(ym(x.date)) >= 0 && x.date <= lyT; };
-    var bk = S.bookings.filter(function (b) { return inC(b) && live(b); }), pb = S.bookings.filter(function (b) { return inPv(b) && live(b); });
-    var cs = S.costs.filter(inC), pc = S.costs.filter(inPv);
-    var rev = revOf(bk), prev = revOf(pb), com = comOf(bk), pcom = comOf(pb), cost = sumC(cs), pcost = sumC(pc);
-    var prof = rev - com - cost, pprof = prev - pcom - pcost, dn = bk.length - pb.length, rr = rel(rev, prev), cr = rel(cost, pcost);
-    var shC = rev ? com / rev : 0, shP = prev ? pcom / prev : 0;
-    var per = sel([['12', tr('last12')], ['y', tr('year')]], anPer, { onchange: function (ev) { anPer = ev.target.value; route(); } });
-    main.appendChild(h('div', { class: 'filters' }, [field(tr('period'), per)]));
-    main.appendChild(kpis([
-      { l: tr('rides'), v: num(bk.length), ctx: [dl(bk.length, pb.length), tf('prev', { v: num(pb.length) })], q: tr('q_an_rides'),
-        a: tf(dn >= 0 ? 'a_rides_up' : 'a_rides_down', { n: num(Math.abs(dn)), p: sgn(rel(bk.length, pb.length)) }), tone: dn >= 0 ? 'good' : 'warn' },
-      { l: tr('revenue'), v: eur(rev), ctx: [dl(rev, prev), tf('prev', { v: eur(prev) })], q: tr('q_an_rev'),
-        a: tf(rev >= prev ? 'a_rev_up' : 'a_rev_down', { d: eur(Math.abs(rev - prev)), p: sgn(rr) }), tone: rev >= prev ? 'good' : 'warn' },
-      { l: tr('commissions'), v: eur(com), ctx: [tf('share_rev', { p: pct(shC) })], q: tr('q_com'),
-        a: tf('a_com', { p: pct(shC), p2: pct(shP) }), tone: shC - shP > 0.005 ? 'warn' : shP - shC > 0.005 ? 'good' : 'info' },
-      { l: tr('costs'), v: eur(cost), ctx: [dl(cost, pcost, false), tf('share_rev', { p: pct(rev ? cost / rev : 0) })], q: tr('q_cost'),
-        a: tf(cr <= rr ? 'a_cost_ok' : 'a_cost_bad', { c: sgn(cr), r: sgn(rr) }), tone: cr <= rr ? 'good' : 'warn' },
-      { l: tr('profit'), v: eur(prof), ctx: [dl(prof, pprof), tf('margin', { p: pct(rev ? prof / rev : 0) })], q: tr('q_profit'),
-        a: tf(prof >= pprof ? 'a_profit_up' : 'a_profit_down', { d: eur(Math.abs(prof - pprof)), p: sgn(rel(prof, pprof)) }), tone: prof >= pprof ? 'good' : 'warn' }
+    var t0 = today(), t1 = addDays(t0, 1), P = period(), end = P[1] < t1 ? P[1] : t1, ds = dataStart(), all = FP.p === 'all';
+    var C = agg(P[0], end), X = C, Y = null;
+    if (all) { X = agg(shiftY(t1), t1); Y = shiftY(shiftY(t1)) >= ds ? agg(shiftY(shiftY(t1)), shiftY(t1)) : null; }
+    else if (shiftY(P[0]) >= ds && P[0] < t1) Y = agg(shiftY(P[0]), shiftY(end));
+    var plan = P[1] > t1 ? revOf(S.bookings.filter(function (b) { return live(b) && b.date >= t1 && b.date < P[1]; })) : 0;
+    var mo = Math.max(1, Math.round((new Date(end + 'T00:00') - new Date(P[0] + 'T00:00')) / 864e5 / 30.4));
+
+    var n = new Date(), pers = [['today', tr('p_today')], ['month', tr('p_month')], ['prev', tr('p_prev')], ['season', tf('p_season', { s: tr('se_' + seasonKey(n.getMonth())) })], ['half', tr('p_half')], ['year', tf('p_year', { y: n.getFullYear() })], ['all', tr('p_all')], ['custom', tr('p_custom')]];
+    main.appendChild(h('div', { class: 'fin-top' }, [
+      h('div', { class: 'seg', role: 'group', 'aria-label': tr('p_label') }, pers.map(function (x) {
+        return h('button', { type: 'button', 'aria-pressed': FP.p === x[0] ? 'true' : 'false', 'data-p': x[0], text: x[1], onclick: function () { FP.p = x[0]; route(); var nb = main.querySelector('[data-p="' + x[0] + '"]'); if (nb) nb.focus(); } });
+      })),
+      h('div', { class: 'card-a' }, [
+        h('button', { class: 'btn btn-ghost', type: 'button', text: '+ ' + tr('add_inc'), onclick: function () { incDlg(); } }),
+        h('button', { class: 'btn', type: 'button', text: '+ ' + tr('add_cost'), onclick: function () { costDlg(); } })
+      ])
     ]));
-    var mRev = function (k) { return revOf(S.bookings.filter(upto(t0, k))); }, mN = function (k) { return S.bookings.filter(upto(t0, k)).length; };
-    var rs = monthSeries(keys, mRev, mRev), cs2 = monthSeries(keys, mN, mN);
-    var top3 = rs.slice().sort(function (a, b) { return b.v - a.v; }).slice(0, 3).sort(function (a, b) { return a.k < b.k ? -1 : 1; });
-    var full = cs2.filter(function (d) { return !d.part && d.prev; }), up = full.filter(function (d) { return d.v > d.prev; }).length;
-    main.appendChild(h('div', { class: 'grid2' }, [
-      card(tr('rev_months'), [keys.length >= 4 ? qa(tr('q_peak'), tf('a_peak', { m: top3.map(function (d) { return d.mname; }).join(', '), p: pct(rev ? top3.reduce(function (x, d) { return x + d.v; }, 0) / rev : 0) }), 'info', true) : null,
-        vbars(rs, eur), details([tr('period'), tr('revenue'), tr('leg_prev')], rs.map(function (d) { return [d.full, eur(d.v), eur(d.prev)]; }))]),
-      card(tr('rides_months'), [full.length ? qa(tr('q_rides_trend'), tf('a_rt', { n: up, t: full.length }), up * 2 >= full.length ? 'good' : 'warn', true) : null,
-        vbars(cs2, num), details([tr('period'), tr('rides'), tr('leg_prev')], cs2.map(function (d) { return [d.full, num(d.v), num(d.prev)]; }))])
-    ]));
+    if (FP.p === 'custom') {
+      var fa = h('input', { type: 'date', value: P[0], onchange: function (ev) { FP.a = ev.target.value; FP.b = FP.b || addDays(P[1], -1); route(); } });
+      var fb = h('input', { type: 'date', value: addDays(P[1], -1), onchange: function (ev) { FP.b = ev.target.value; FP.a = FP.a || P[0]; route(); } });
+      main.appendChild(h('div', { class: 'filters' }, [field(tr('p_from'), fa), field(tr('p_to'), fb)]));
+    }
+    main.appendChild(h('p', { class: 'muted fin-range', text: perTxt(P).replace(/\.$/, '') + '. ' + tr('fin_lead') }));
+
+    var cx = function (k, fmt, upGood) { return Y ? [dl(X[k], Y[k], upGood), all ? tr('l12') : tf('prev', { v: fmt(Y[k]) })] : []; };
+    var tiles = [
+      { l: tr('rides'), v: num(C.n), ctx: cx('n', num), q: tr('q_an_rides') },
+      { l: tr('revenue'), v: eur(C.rev), ctx: cx('rev', eur).concat([C.oth ? tf('of_oth', { v: eur(C.oth) }) : null, plan ? tf('planned', { v: eur(plan) }) : null]), q: tr('q_an_rev') },
+      { l: tr('costs'), v: eur(C.cost), ctx: cx('cost', eur, false).concat([tf('share_rev', { p: pct(C.rev ? C.cost / C.rev : 0) }), C.com ? tf('of_com', { v: eur(C.com) }) : null]), q: tr('q_cost') },
+      { l: tr('profit'), v: eur(C.prof), ctx: cx('prof', eur).concat([tf('margin', { p: pct(C.rev ? C.prof / C.rev : 0) })]), q: tr('q_profit') }
+    ];
+    if (Y) {
+      var dn = X.n - Y.n, rr = rel(X.rev, Y.rev), cr = rel(X.cost, Y.cost), pr = rel(X.prof, Y.prof);
+      tiles[0].a = tf(dn >= 0 ? 'a_rides_up' : 'a_rides_down', { n: num(Math.abs(dn)), u: rideUnit(Math.abs(dn)), p: sgn(rel(X.n, Y.n)) }); tiles[0].tone = dn >= 0 ? 'good' : 'warn';
+      tiles[1].a = tf(X.rev >= Y.rev ? 'a_rev_up' : 'a_rev_down', { d: eur(Math.abs(X.rev - Y.rev)), p: sgn(rr) }); tiles[1].tone = X.rev >= Y.rev ? 'good' : 'warn';
+      var cOk = Math.round(cr * 100) <= Math.round(rr * 100); tiles[2].a = tf(cOk ? 'a_cost_ok' : 'a_cost_bad', { c: sgn(cr), r: sgn(rr) }); tiles[2].tone = cOk ? 'good' : 'warn';
+      tiles[3].a = tf(X.prof >= Y.prof ? 'a_profit_up' : 'a_profit_down', { d: eur(Math.abs(X.prof - Y.prof)), p: Y.prof > 0 ? sgn(pr) : '–' }); tiles[3].tone = X.prof >= Y.prof ? 'good' : 'warn';
+    } else {
+      tiles[0].a = tf('a_avg_m', { v: num(C.n / mo) }); tiles[1].a = tf('a_avg_m', { v: eur(C.rev / mo) });
+      tiles[2].a = tf('a_avg_m', { v: eur(C.cost / mo) }); tiles[3].a = tf('a_avg_m', { v: eur(C.prof / mo) });
+      tiles.forEach(function (x) { x.tone = 'info'; x.ctx.unshift(tr('nocmp')); });
+    }
+    if (FP.p === 'today') {
+      var D30 = agg(addDays(t0, -30), t0), dk = ['n', 'rev', 'cost', 'prof'];
+      tiles.forEach(function (x, i) {
+        x.ctx = x.ctx.filter(function (c) { return typeof c === 'string' && c.indexOf(tf('prev', { v: '' }).trim()) !== 0; });
+        x.q = tr('q_today'); x.tone = 'info';
+        x.a = !C.n && !C.rev && !C.cost ? tr('a_today0') : tf('a_day', { v: i ? eur(D30[dk[i]] / 30) : (Math.round(D30.n / 3) / 10).toLocaleString(LOC[L]) });
+      });
+    }
+    main.appendChild(kpis(tiles));
+
+    main.appendChild(vehCard(C, t0));
+    main.appendChild(h('div', { class: 'grid2' }, [chCard(), recCard()]));
+    main.appendChild(opsCard(t0));
+    anExtra(C, Y && !all ? agg(shiftY(P[0]), shiftY(end)) : null, P[0], end);
+  };
+
+  function life(v, t0) {
+    var bk = S.bookings.filter(function (b) { return b.vehicle === v.id && live(b) && b.date <= t0; });
+    var inc = sumC((S.income || []).filter(function (x) { return x.vehicle === v.id && x.date <= t0; }));
+    var cs = sumC(S.costs.filter(function (x) { return x.vehicle === v.id && x.date <= t0; }));
+    var net = (v.incomeBefore || 0) - (v.costsBefore || 0) + revOf(bk) + inc - cs - comOf(bk);
+    var b = v.bought ? new Date(v.bought + 'T00:00') : new Date(), n = new Date();
+    var mo = Math.max(1, (n.getFullYear() - b.getFullYear()) * 12 + n.getMonth() - b.getMonth());
+    var pc = v.purchase ? net / v.purchase : null, perM = net / mo;
+    return { pc: pc, left: v.purchase && pc < 1 && perM > 0 ? Math.ceil((v.purchase - net) / perM) : null, stuck: !!(v.purchase && pc < 1 && perM <= 0) };
+  }
+  function vehCard(C, t0) {
+    var rows = S.vehicles.map(function (v) {
+      var bk = C.bk.filter(function (b) { return b.vehicle === v.id; });
+      var inc = sumC(C.inc.filter(function (x) { return x.vehicle === v.id; })), cs = sumC(C.cs.filter(function (x) { return x.vehicle === v.id; }));
+      var r = revOf(bk) + inc, c = cs + comOf(bk);
+      return { v: v, n: bk.length, km: bk.reduce(function (s, b) { return s + (b.km || 0); }, 0), r: r, c: c, p: r - c, lf: life(v, t0) };
+    }).sort(function (a, b) { return b.p - a.p; });
+    var ids = S.vehicles.map(function (v) { return v.id; });
+    var un = C.bk.filter(function (b) { return ids.indexOf(b.vehicle) < 0; });
+    var othV = sumC(C.inc.filter(function (x) { return ids.indexOf(x.vehicle) < 0; })), genC = sumC(C.cs.filter(function (x) { return ids.indexOf(x.vehicle) < 0; }));
+    var recM = sumC((S.recurring || []).filter(function (r) { return r.on && !r.vehicle; }));
+    var H = [tr('vehicle'), tr('rides'), tr('km'), tr('revenue'), tr('costs'), tr('profit'), tr('payback')];
+    var payCell = function (lf) {
+      if (lf.pc === null) return [h('span', { class: 'muted', text: tr('pay_none') })];
+      var w = Math.max(0, Math.min(100, lf.pc * 100));
+      return [h('span', { class: 'pay' }, [h('span', { class: 'pay-bar', 'aria-hidden': 'true' }, [h('span', { class: lf.pc >= 1 ? 'done' : '', style: 'width:' + w + '%' })]),
+        h('span', { text: sgnPct(lf.pc) + (lf.pc >= 1 ? ', ' + tr('paid_off') : lf.left ? ', ' + tf('months_left', { n: lf.left }) : lf.stuck ? ', ' + tr('pay_stuck_s') : '') })])];
+    };
+    var td = function (i, kids, cls) { return h('td', { class: 'r' + (cls ? ' ' + cls : ''), 'data-l': H[i] }, typeof kids === 'string' ? (kids ? [kids] : []) : kids); };
+    var body = rows.map(function (x) {
+      return h('tr', null, [h('th', { scope: 'row' }, [x.v.name || tr('not_set'), h('small', { text: [x.v.plate, x.v.purchase ? eur(x.v.purchase) : ''].filter(Boolean).join(' · ') })]),
+        td(1, num(x.n)), td(2, num(x.km)), td(3, eur(x.r)), td(4, eur(x.c)), td(5, eur(x.p), x.p < 0 ? 'neg' : ''), td(6, payCell(x.lf), 'pay-td')]);
+    });
+    if (un.length) body.push(h('tr', { class: 'gen' }, [h('th', { scope: 'row' }, [tr('not_set')]), td(1, num(un.length)), td(2, ''), td(3, eur(revOf(un))), td(4, eur(comOf(un))), td(5, eur(revOf(un) - comOf(un))), td(6, '')]));
+    if (othV) body.push(h('tr', { class: 'gen' }, [h('th', { scope: 'row' }, [tr('oth_inc'), h('small', { text: tr('oth_sub') })]), td(1, ''), td(2, ''), td(3, eur(othV)), td(4, ''), td(5, eur(othV)), td(6, '')]));
+    if (genC) body.push(h('tr', { class: 'gen' }, [h('th', { scope: 'row' }, [tr('gen_cost'), h('small', { text: tr('gen_sub') + (recM ? ', ' + tf('rec_in', { s: eur(recM) }) : '') })]), td(1, ''), td(2, ''), td(3, ''), td(4, eur(genC)), td(5, eur(-genC), 'neg'), td(6, '')]));
+    var tbl = h('div', { class: 'tw' }, [h('table', { class: 'tbl tbl-m tbl-fin' }, [
+      h('thead', null, [h('tr', null, H.map(function (x, i) { return h('th', { scope: 'col', class: i && i < 6 ? 'r' : '', text: x }); }))]),
+      h('tbody', null, body),
+      h('tfoot', null, [h('tr', null, [h('th', { scope: 'row', text: tr('total') }), td(1, num(C.n)), td(2, ''), td(3, eur(C.rev)), td(4, eur(C.cost)), td(5, eur(C.prof), C.prof < 0 ? 'neg' : ''), td(6, '')])])
+    ])]);
+    var best = rows[0], qs = [];
+    if (best && best.n) qs.push(qa(tr('q_veh'), tf('a_veh', { v: best.v.name, d: eur(best.p), k: eur2(best.km ? best.p / best.km : 0) }), 'info', true));
+    var withP = rows.filter(function (x) { return x.lf.pc !== null; });
+    if (withP.length) {
+      var stuck = withP.filter(function (x) { return x.lf.stuck; })[0], open = withP.filter(function (x) { return x.lf.pc < 1 && x.lf.left; }).sort(function (a, b) { return b.lf.left - a.lf.left || a.lf.pc - b.lf.pc; })[0];
+      if (stuck) qs.push(qa(tr('q_pay'), tf('a_pay_stuck', { v: stuck.v.name }), 'warn', true));
+      else if (open) qs.push(qa(tr('q_pay'), tf('a_pay', { v: open.v.name, p: sgnPct(open.lf.pc), n: open.lf.left }), 'info', true));
+      else qs.push(qa(tr('q_pay'), tr('a_pay_all'), 'good', true));
+    }
+    return h('section', { class: 'card card-flush' }, [h('div', { class: 'card-in' }, [h('h2', { text: tr('veh_h') })].concat(qs)), tbl]);
+  }
+
+  function chData() {
+    var t1 = addDays(today(), 1);
+    return months(6).map(function (k) {
+      var a = k + '-01', b = nextM(k), e = b < t1 ? b : t1, c = agg(a, e), p = agg(shiftY(a), shiftY(e));
+      return { k: k, label: mshort(k), full: mlong(k), part: e < b, rev: c.rev, cost: c.cost, prof: c.prof, n: c.n, p: { rev: p.rev, cost: p.cost, prof: p.prof, n: p.n } };
+    });
+  }
+  function chName(k) { return tr({ rev: 'revenue', cost: 'costs', prof: 'profit', n: 'rides' }[k]); }
+  function chFmt(k, v) { return k === 'n' ? num(v) : eur(v); }
+  function niceStep(x) { var e = Math.pow(10, Math.floor(Math.log(x) / Math.LN10)), f = x / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; }
+  function chPlot(d, keys, hgt, o) {
+    var vals = [];
+    keys.forEach(function (k) { d.forEach(function (x) { vals.push(x[k]); if (o.prev) vals.push(x.p[k]); }); });
+    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(1, Math.max.apply(null, vals)), tk = [];
+    if (o.ticks) { var st = niceStep((hi - lo) / 4); lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st; for (var x = lo; x <= hi + st / 2; x += st) tk.push(x); }
+    else { hi = hi * 1.22; if (lo < 0) lo = lo * 1.3; tk = [0]; }
+    var sp = hi - lo, pc = function (v) { return 100 * (v - lo) / sp; }, N = d.length, K = keys.length;
+    var cols = h('div', { class: 'ch-cols' }, d.map(function (x, i) {
+      var tip = h('span', { class: 'ch-tip' }, [h('b', { text: x.full + (x.part ? ' · ' + tr('ch_part') : '') })].concat(CHK.map(function (k, j) {
+        return h('span', { class: 'ch-tl' }, [h('i', { class: 'sw cs' + j }), h('span', { text: chName(k) }), h('b', { text: chFmt(k, x[k]) }), h('em', { text: tf('prev', { v: chFmt(k, x.p[k]) }) })]);
+      })));
+      return h('div', { class: 'ch-col' + (x.part ? ' part' : ''), tabindex: o.notip ? null : '0' }, [o.notip ? null : tip, h('span', { class: 'ch-bars' }, keys.map(function (k) {
+        var v = x[k], neg = v < 0, b = pc(Math.min(v, 0)), ht = Math.abs(v) / sp * 100;
+        return h('span', { class: 'ch-slot' }, [
+          h('i', { class: 'cs' + CHK.indexOf(k) + (neg ? ' neg' : ''), style: 'bottom:' + b.toFixed(2) + '%;height:' + ht.toFixed(2) + '%' }),
+          o.prev && x.p[k] ? h('span', { class: 'ch-p', style: 'bottom:' + pc(x.p[k]).toFixed(2) + '%' }) : null,
+          o.labels ? h('b', { class: 'ch-v', style: neg ? 'top:' + (100 - b).toFixed(2) + '%' : 'bottom:' + Math.max(b + ht, o.prev && x.p[k] ? pc(x.p[k]) : 0).toFixed(2) + '%', text: k === 'n' ? num(v) : ecomp(v) }) : null
+        ]);
+      }))]);
+    }));
+    if (o.trend) {
+      var svg = '<svg class="ch-tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + keys.map(function (k, j) {
+        return '<polyline class="tl' + CHK.indexOf(k) + '" vector-effect="non-scaling-stroke" points="' + d.map(function (x, i) {
+          return ((i + 0.14 + 0.72 * (j + 0.5) / K) / N * 100).toFixed(2) + ',' + (100 - pc(x[k])).toFixed(2);
+        }).join(' ') + '"/>';
+      }).join('') + '</svg>';
+      var w = document.createElement('div'); w.innerHTML = svg; cols.appendChild(w.firstChild);
+      keys.forEach(function (k, j) {
+        d.forEach(function (x, i) { cols.appendChild(h('span', { class: 'ch-dot tl' + CHK.indexOf(k), style: 'left:' + ((i + 0.14 + 0.72 * (j + 0.5) / K) / N * 100).toFixed(2) + '%;bottom:' + pc(x[k]).toFixed(2) + '%' })); });
+      });
+    }
+    var grid = h('div', { class: 'ch-grid', 'aria-hidden': 'true' }, tk.map(function (x) { return h('span', { class: 'ch-tk' + (x === 0 ? ' z' : ''), style: 'bottom:' + pc(x).toFixed(2) + '%' }, [o.ticks ? h('em', { text: kcomp(x) }) : null]); }));
+    return h('div', { class: 'ch-plot' + (o.gut ? ' gut' : ''), style: 'height:' + hgt + 'px', role: 'img', 'aria-label': d.map(function (x) { return x.full + ': ' + keys.map(function (k) { return chName(k) + ' ' + chFmt(k, x[k]); }).join(', '); }).join('; ') }, [grid, cols]);
+  }
+  function chCard() {
+    var d = chData(), mode = FP.ch, allM = mode === 'all', key = allM ? 'prof' : mode;
+    var c = d.reduce(function (s, x) { return s + x[key]; }, 0), p = d.reduce(function (s, x) { return s + x.p[key]; }, 0), r = rel(c, p), good = key === 'cost' ? c <= p : c >= p;
+    var ans = p ? qa(tr('q_ch'), tf('a_ch', { s: chName(key), v: chFmt(key, c), p: sgn(r) }), good ? 'good' : 'warn', true) : qa(tr('q_ch'), tf('a_ch0', { s: chName(key), v: chFmt(key, c) }), 'info', true);
+    var chips = h('div', { class: 'seg seg-sm', role: 'group', 'aria-label': tr('ch_show') }, ['all'].concat(CHK).map(function (k) {
+      return h('button', { type: 'button', 'aria-pressed': mode === k ? 'true' : 'false', 'data-ch': k, onclick: function () { FP.ch = k; var nc = chCard(); el.replaceWith(nc); var nb = nc.querySelector('[data-ch="' + k + '"]'); if (nb) nb.focus(); } },
+        [k === 'all' ? null : h('i', { class: 'sw cs' + CHK.indexOf(k) }), k === 'all' ? tr('ch_all') : chName(k)]);
+    }));
+    var xr = function (gut) { return h('div', { class: 'ch-x' + (gut ? ' gut' : ''), 'aria-hidden': 'true' }, d.map(function (x) { return h('span', { text: x.label }); })); };
+    var body = allM ? [chPlot(d, ['rev', 'cost', 'prof'], 220, { ticks: true, gut: true, trend: true }), h('p', { class: 'ch-sub', text: tr('ch_n') }), chPlot(d, ['n'], 64, { labels: true, gut: true, notip: true }), xr(true)]
+      : [chPlot(d, [mode], 220, { labels: true, prev: true, trend: true }), xr(false)];
+    var lg = allM ? h('p', { class: 'lg', 'aria-hidden': 'true' }, CHK.map(function (k, j) { return h('span', { class: 'lg-s' }, [h('i', { class: 'sw cs' + j }), chName(k)]); }))
+      : h('p', { class: 'lg', 'aria-hidden': 'true' }, [h('span', { class: 'lg-s' }, [h('i', { class: 'sw cs' + CHK.indexOf(mode) }), tr('leg_now')]), h('span', { class: 'lg-prev', text: tr('leg_prev') })]);
+    var el = h('section', { class: 'card ch-card' }, [h('h2', { text: tr('ch_h') }), ans, chips, h('div', { class: 'ch-body' }, body), lg,
+      details([tr('period'), tr('revenue'), tr('costs'), tr('profit'), tr('rides'), tr('profit') + ', ' + tr('leg_prev').toLowerCase()], d.map(function (x) { return [x.full, eur(x.rev), eur(x.cost), eur(x.prof), num(x.n), eur(x.p.prof)]; }))]);
+    return el;
+  }
+
+  function recCard() {
+    var rs = S.recurring || [], tot = sumC(rs.filter(function (r) { return r.on; })), ar = avgRide();
+    return h('section', { class: 'card' }, [headRow(tr('rec_h'), [h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: '+ ' + tr('rec_add'), onclick: function () { recDlg(null); } })]),
+      tot && ar ? qa(tr('q_rec'), tf('a_rec', { s: eur(tot), n: num(Math.ceil(tot / ar)) }), 'info', true) : null,
+      h('p', { class: 'muted small', text: tr('rec_lead') }),
+      rs.length ? h('ul', { class: 'ops' }, rs.map(function (r) {
+        return h('li', null, [h('button', { type: 'button', class: 'op' + (r.on ? '' : ' off'), onclick: function () { recDlg(r); } }, [
+          h('span', { class: 'op-d', text: tf('rec_day', { d: r.day }) }),
+          h('span', { class: 'op-m' }, [h('span', { text: r.name }), h('small', { text: [kindName(r.kind) !== r.name ? kindName(r.kind) : '', r.vehicle ? vehName(r.vehicle) : '', r.on ? tf('rec_next', { d: fdate(r.next) }) : tr('rec_off')].filter(Boolean).join(' · ') })]),
+          h('span', { class: 'op-v', text: eur(r.amount) })])]);
+      })) : h('p', { class: 'muted', text: tr('none') }),
+      rs.length ? h('p', { class: 'op-tot' }, [h('span', { text: tr('rec_tot') }), h('b', { text: eur(tot) })]) : null]);
+  }
+  function opsCard(t0) {
+    var ops = S.costs.filter(function (k) { return k.date <= t0; }).map(function (k) { return { k: k, inc: false }; })
+      .concat((S.income || []).filter(function (k) { return k.date <= t0; }).map(function (k) { return { k: k, inc: true }; }))
+      .sort(function (a, b) { return a.k.date < b.k.date ? 1 : a.k.date > b.k.date ? -1 : 0; }).slice(0, 10);
+    return h('section', { class: 'card' }, [h('h2', { text: tr('recent_ops') }), h('ul', { class: 'ops' }, ops.map(function (x) {
+      var k = x.k;
+      return h('li', { class: 'op' }, [h('span', { class: 'op-d', text: fdate(k.date) }),
+        h('span', { class: 'op-m' }, [h('span', { text: vehOrGen(k.vehicle, x.inc) }), h('small', { text: kindName(k.kind, x.inc) + (k.note && k.note !== kindName(k.kind, x.inc) ? ' · ' + k.note : '') })]),
+        k.photo ? h('button', { class: 'btn btn-sm btn-ghost', type: 'button', text: tr('photo_v'), onclick: function () { photoDlg(k); } }) : null,
+        h('span', { class: 'op-v ' + (x.inc ? 'pos' : 'neg'), text: (x.inc ? '+' : '\u2212') + eur(k.amount) })]);
+    }))]);
+  }
+  function anExtra(C, Yp, a, b) {
+    var bk = C.bk, rev = C.ride;
     var byR = {};
-    bk.forEach(function (b) { var k = routeLabel(b.from === 'TGD' || b.from === 'TIV' ? b : { from: b.to, to: b.from }); byR[k] = (byR[k] || 0) + b.price; });
-    var allR = Object.keys(byR).map(function (k) { return { label: k, v: byR[k] }; }).sort(function (a, b) { return b.v - a.v; }), top = allR.slice(0, 8);
+    bk.forEach(function (x) { var k = routeLabel(x.from === 'TGD' || x.from === 'TIV' ? x : { from: x.to, to: x.from }); byR[k] = (byR[k] || 0) + x.price; });
+    var allR = Object.keys(byR).map(function (k) { return { label: k, v: byR[k] }; }).sort(function (x, y) { return y.v - x.v; }), top = allR.slice(0, 8);
     var byA = { TGD: 0, TIV: 0, x: 0 };
-    bk.forEach(function (b) { var a = b.from === 'TGD' || b.to === 'TGD' ? 'TGD' : b.from === 'TIV' || b.to === 'TIV' ? 'TIV' : 'x'; byA[a] += b.price; });
+    bk.forEach(function (x) { var k = x.from === 'TGD' || x.to === 'TGD' ? 'TGD' : x.from === 'TIV' || x.to === 'TIV' ? 'TIV' : 'x'; byA[k] += x.price; });
     var air = [{ label: place('TGD'), v: byA.TGD }, { label: place('TIV'), v: byA.TIV }].concat(byA.x ? [{ label: tr('no_airport'), v: byA.x }] : []);
-    var bestA = air.slice().sort(function (a, b) { return b.v - a.v; })[0];
+    var bestA = air.slice().sort(function (x, y) { return y.v - x.v; })[0];
+    if (!bk.length) return;
     main.appendChild(h('div', { class: 'grid2' }, [
-      card(tr('top_routes'), [top.length ? qa(tr('q_routes'), tf('a_routes', { r: top[0].label, p: pct(rev ? top[0].v / rev : 0), p5: pct(rev ? allR.slice(0, 5).reduce(function (x, d) { return x + d.v; }, 0) / rev : 0) }), 'info', true) : null, hbars(top, eur)]),
+      card(tr('top_routes'), [qa(tr('q_routes'), tf('a_routes', { r: top[0].label, p: pct(rev ? top[0].v / rev : 0), p5: pct(rev ? allR.slice(0, 5).reduce(function (x, d) { return x + d.v; }, 0) / rev : 0) }), 'info', true), hbars(top, eur)]),
       card(tr('by_airport'), [qa(tr('q_air'), tf('a_air', { a: bestA.label, p: pct(rev ? bestA.v / rev : 0) }), 'info', true), hbars(air, eur, function (d) { return ' · ' + pct(rev ? d.v / rev : 0); })])
     ]));
     var bySrc = {};
-    bk.forEach(function (b) { var k = b.source || 'direct'; bySrc[k] = (bySrc[k] || 0) + 1; });
-    var srcD = SRC.filter(function (k) { return bySrc[k]; }).map(function (k) { return { label: tr('src_' + k), v: bySrc[k] }; }).sort(function (a, b) { return b.v - a.v; });
-    var gShare = bk.length ? ((bySrc.google || 0) + (bySrc.ads || 0) + (bySrc.maps || 0)) / bk.length : 0;
-    var vis = function (ks) { return ks.reduce(function (x, k) { return x + (S.visits[k] || 0); }, 0); };
-    var siteN = function (f) { return S.bookings.filter(function (b) { return f(b) && b.source !== 'partner'; }).length; };
-    var tv = vis(keys), tn = siteN(inC), ptv = vis(pkeys), ptn = siteN(inPv), cv = tv ? tn / tv : 0, pcv = ptv ? ptn / ptv : 0;
-    var convRows = keys.map(function (k) {
-      var v = S.visits[k] || 0, n = S.bookings.filter(function (b) { return ym(b.date) === k && b.date <= t0 && b.source !== 'partner'; }).length;
-      return [mlong(k), num(v), num(n), v ? pct(n / v) : '–'];
+    bk.forEach(function (x) { var k = x.source || 'direct'; bySrc[k] = (bySrc[k] || 0) + 1; });
+    var srcD = SRC.filter(function (k) { return bySrc[k]; }).map(function (k) { return { label: tr('src_' + k), v: bySrc[k] }; }).sort(function (x, y) { return y.v - x.v; });
+    var gShare = ((bySrc.google || 0) + (bySrc.ads || 0) + (bySrc.maps || 0)) / bk.length;
+    var keys = [], k0 = ym(a), kEnd = ym(addDays(b, -1));
+    for (var k = k0, g = 0; k <= kEnd && g < 40; k = ym(nextM(k)), g++) keys.push(k);
+    var vis = function (ks) { return ks.reduce(function (x, q) { return x + (S.visits[q] || 0); }, 0); };
+    var siteN = function (ks, lim) { return S.bookings.filter(function (x) { return ks.indexOf(ym(x.date)) >= 0 && x.date <= lim && live(x) && x.source !== 'partner'; }).length; };
+    var t0 = today(), pkeys = keys.map(shiftY);
+    var tv = vis(keys), tn = siteN(keys, t0), ptv = vis(pkeys), ptn = siteN(pkeys, shiftY(t0)), cv = tv ? tn / tv : 0, pcv = ptv ? ptn / ptv : 0;
+    var convRows = keys.map(function (q) {
+      var v = S.visits[q] || 0, nn = siteN([q], t0);
+      return [mlong(q), num(v), num(nn), v ? pct(nn / v) : '–'];
     });
+    var convQ = !ptv ? qa(tr('q_conv'), tf('a_conv_now', { p: pct(cv) }), 'info', true) : Math.abs(cv - pcv) < 0.001 ? qa(tr('q_conv'), tf('a_conv_same', { p: pct(cv) }), 'info', true) : qa(tr('q_conv'), tf(cv > pcv ? 'a_conv_up' : 'a_conv_down', { p: pct(cv), p2: pct(pcv) }), cv > pcv ? 'good' : 'warn', true);
     main.appendChild(h('div', { class: 'grid2' }, [
-      card(tr('sources'), [srcD.length ? qa(tr('q_src'), tf('a_src', { s: srcD[0].label, p: pct(srcD[0].v / bk.length), g: pct(gShare) }), 'info', true) : null,
-        hbars(srcD, num, function (d) { return ' · ' + pct(bk.length ? d.v / bk.length : 0); })]),
-      card(tr('conv'), [Math.abs(cv - pcv) < 0.001 ? qa(tr('q_conv'), tf('a_conv_same', { p: pct(cv) }), 'info', true) : qa(tr('q_conv'), tf(cv > pcv ? 'a_conv_up' : 'a_conv_down', { p: pct(cv), p2: pct(pcv) }), cv > pcv ? 'good' : 'warn', true),
+      card(tr('sources'), [qa(tr('q_src'), tf('a_src', { s: srcD[0].label, p: pct(srcD[0].v / bk.length), g: pct(gShare) }), 'info', true),
+        hbars(srcD, num, function (d) { return ' · ' + pct(d.v / bk.length); })]),
+      card(tr('conv'), [convQ,
         kpis([{ l: tr('visitors'), v: num(tv), ctx: [dl(tv, ptv)] }, { l: tr('site_bk'), v: num(tn), ctx: [dl(tn, ptn)] }, { l: tr('rate'), v: tv ? pct(cv) : '–', ctx: [dl(cv, pcv)] }]),
         details([tr('period'), tr('visitors'), tr('site_bk'), tr('rate')], convRows)])
     ]));
-    var pBk = bk.filter(function (b) { return b.partner; }), pRev = revOf(pBk), pCom = comOf(pBk);
-    var pRows = S.partners.map(function (p) {
-      var l = bk.filter(function (b) { return b.partner === p.id; });
-      return [p.name, num(l.length), eur(revOf(l)), eur(comOf(l))];
+    var pBk = bk.filter(function (x) { return x.partner; }), pRev = revOf(pBk), pCom = comOf(pBk);
+    if (pBk.length) main.appendChild(card(tr('partners'), [qa(tr('q_part'), tf('a_part', { r: eur(pRev), c: eur(pCom), p: pct(pRev ? pCom / pRev : 0) }), 'good', true),
+      table([tr('partner'), tr('rides'), tr('revenue'), tr('commission')], S.partners.map(function (p) { var l = bk.filter(function (x) { return x.partner === p.id; }); return [p.name, num(l.length), eur(revOf(l)), eur(comOf(l))]; }))]));
+  }
+
+  function dlgShell(title, fields, onSave, extra) {
+    var dlg = h('dialog', { class: 'dlg', 'aria-labelledby': 'dlg-h' }), warn = h('p', { class: 'warn-t', role: 'alert' });
+    var form = h('form', { method: 'dialog', novalidate: true, onsubmit: function (ev) { ev.preventDefault(); if (onSave(warn) !== false) { dlg.close(); route(); } } }, [
+      h('div', { class: 'dlg-h' }, [h('h2', { id: 'dlg-h', text: title })]),
+      h('div', { class: 'fgrid' }, fields), extra || null, warn,
+      h('div', { class: 'dlg-a' }, [h('button', { class: 'btn', type: 'submit', text: tr('save') })].concat(dlgShell.more || []).concat([h('button', { class: 'btn btn-ghost', type: 'button', text: tr('close'), onclick: function () { dlg.close(); } })]))
+    ]);
+    dlgShell.more = null;
+    form.addEventListener('input', function () { warn.textContent = ''; });
+    dlg.appendChild(form);
+    dlg.addEventListener('close', function () { dlg.remove(); });
+    document.body.appendChild(dlg);
+    dlg.showModal();
+    return dlg;
+  }
+  function vehOpts(none) { return [['', tr(none)]].concat(S.vehicles.map(function (v) { return [v.id, v.name + (v.plate ? ' · ' + v.plate : '')]; })); }
+  function costDlg() {
+    var photo = '', prev = h('span', { class: 'ph-prev' });
+    var f = { vehicle: sel(vehOpts('gen_cost'), S.vehicles[0] ? S.vehicles[0].id : ''), kind: sel(KINDS.map(function (k) { return [k, tr('c_' + k)]; }), 'fuel'),
+      date: h('input', { type: 'date', value: today(), required: true }), amount: h('input', { type: 'number', min: '1', step: '1', inputmode: 'numeric', required: true }), note: h('input', { type: 'text' }) };
+    var file = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'sr', id: 'ph-in' });
+    var phRow = h('div', { class: 'ph-row' }, [h('label', { class: 'btn btn-ghost', for: 'ph-in', text: tr('photo') }), file, prev]);
+    var dlg = dlgShell(tr('add_cost'), [field(tr('vehicle'), f.vehicle), field(tr('kind'), f.kind), field(tr('date'), f.date), field(tr('amount') + ' €', f.amount), field(tr('notes'), f.note, 'wide')], function (w) {
+      var a = Math.round(+f.amount.value || 0); if (a <= 0) { w.textContent = tr('amount_need'); f.amount.focus(); return false; }
+      var rec = { id: 'c' + Date.now().toString(36), date: f.date.value || today(), vehicle: f.vehicle.value, kind: f.kind.value, amount: a, note: f.note.value.trim() };
+      if (photo) rec.photo = photo;
+      S.costs.push(rec);
+      if (!TPS.save(S)) { S.costs.pop(); w.textContent = tr('too_big'); return false; }
+      toast(tr('saved'));
+    }, phRow);
+    file.addEventListener('change', function () {
+      var fl = file.files && file.files[0]; if (!fl) return;
+      var rd = new FileReader(), img = new Image();
+      rd.onload = function () {
+        img.onload = function () {
+          var wd = Math.min(900, img.width), ht = Math.round(img.height * wd / img.width), cv = document.createElement('canvas');
+          cv.width = wd; cv.height = ht; cv.getContext('2d').drawImage(img, 0, 0, wd, ht);
+          var data = cv.toDataURL('image/jpeg', 0.7);
+          if (data.length > 400000) { prev.textContent = tr('too_big'); return; }
+          photo = data; prev.textContent = '';
+          prev.appendChild(h('img', { src: data, alt: tr('photo'), width: '64', height: String(Math.round(64 * ht / wd)) }));
+        };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(fl);
     });
-    var vData = S.vehicles.map(function (v) {
-      var l = bk.filter(function (b) { return b.vehicle === v.id; }), c = sumC(cs.filter(function (x) { return x.vehicle === v.id; }));
-      var r = revOf(l), cm = comOf(l), k = l.reduce(function (s, b) { return s + (b.km || 0); }, 0);
-      return { v: v, n: l.length, km: k, r: r, c: c + cm, p: r - c - cm };
+    return dlg;
+  }
+  function incDlg() {
+    var f = { vehicle: sel(vehOpts('inc_nocar'), ''), kind: sel(INCK.map(function (k) { return [k, tr('i_' + k)]; }), 'tour'),
+      date: h('input', { type: 'date', value: today(), required: true }), amount: h('input', { type: 'number', min: '1', step: '1', inputmode: 'numeric', required: true }), note: h('input', { type: 'text' }) };
+    dlgShell(tr('add_inc'), [field(tr('vehicle'), f.vehicle), field(tr('kind'), f.kind), field(tr('date'), f.date), field(tr('amount') + ' €', f.amount), field(tr('notes'), f.note, 'wide')], function (w) {
+      var a = Math.round(+f.amount.value || 0); if (a <= 0) { w.textContent = tr('amount_need'); f.amount.focus(); return false; }
+      S.income = S.income || [];
+      S.income.push({ id: 'i' + Date.now().toString(36), date: f.date.value || today(), vehicle: f.vehicle.value, kind: f.kind.value, amount: a, note: f.note.value.trim() });
+      save();
     });
-    var bestV = vData.slice().sort(function (a, b) { return b.p - a.p; })[0];
-    main.appendChild(card(tr('partners'), [pBk.length ? qa(tr('q_part'), tf('a_part', { r: eur(pRev), c: eur(pCom), p: pct(pRev ? pCom / pRev : 0) }), 'good', true) : null,
-      table([tr('partner'), tr('rides'), tr('revenue'), tr('commission')], pRows)]));
-    main.appendChild(card(tr('per_vehicle'), [bestV && bestV.n ? qa(tr('q_veh'), tf('a_veh', { v: bestV.v.name, d: eur(bestV.p), k: eur2(bestV.km ? bestV.p / bestV.km : 0) }), 'info', true) : null,
-      table([tr('vehicle'), tr('rides'), tr('km'), tr('revenue'), tr('costs'), tr('profit')], vData.map(function (x) { return [x.v.name + ' · ' + x.v.plate, num(x.n), num(x.km), eur(x.r), eur(x.c), eur(x.p)]; }), 'tbl-m')]));
-  };
+  }
+  function recDlg(r) {
+    S.recurring = S.recurring || [];
+    var x = r || { name: '', kind: 'acct', amount: '', day: 5, vehicle: '', on: true };
+    var f = { name: h('input', { type: 'text', value: x.name, placeholder: tr('rec_name_ph'), required: true }), kind: sel(RECK.map(function (k) { return [k, tr('c_' + k)]; }), x.kind),
+      amount: h('input', { type: 'number', min: '1', step: '1', inputmode: 'numeric', value: x.amount, required: true }), day: h('input', { type: 'number', min: '1', max: '28', step: '1', value: x.day }),
+      vehicle: sel(vehOpts('rec_nocar'), x.vehicle), on: h('input', { type: 'checkbox', checked: x.on }) };
+    if (r) dlgShell.more = [h('button', { class: 'btn btn-ghost danger', type: 'button', text: tr('del'), onclick: function () {
+      if (!window.confirm(tr('rec_del_q'))) return;
+      S.recurring.splice(S.recurring.indexOf(r), 1); save(tr('deleted')); var d = document.querySelector('dialog.dlg'); if (d) d.close(); route();
+    } })];
+    dlgShell(r ? r.name : tr('rec_add'), [field(tr('rec_name'), f.name, 'wide'), field(tr('kind'), f.kind), field(tr('amount') + ' €', f.amount), field(tr('rec_dayl'), f.day), field(tr('vehicle'), f.vehicle),
+      h('label', { class: 'chk' }, [f.on, tr('rec_on')]), h('p', { class: 'muted small wide', text: tr('rec_note') })], function (w) {
+      var a = Math.round(+f.amount.value || 0), d = Math.max(1, Math.min(28, Math.round(+f.day.value || 1)));
+      if (!f.name.value.trim()) { w.textContent = tr('rec_need'); f.name.focus(); return false; }
+      if (a <= 0) { w.textContent = tr('amount_need'); f.amount.focus(); return false; }
+      var n = new Date(), td = new Date(n.getFullYear(), n.getMonth(), n.getDate()), first = new Date(td.getFullYear(), td.getMonth(), d);
+      if (first < td) first = TPS.nextMonthDay(first, d);
+      if (!r) { x.id = 'rp' + Date.now().toString(36); x.next = TPS.iso(first); S.recurring.push(x); }
+      else if (x.day !== d || (!x.on && f.on.checked)) x.next = TPS.iso(first);
+      x.name = f.name.value.trim(); x.kind = f.kind.value; x.amount = a; x.day = d; x.vehicle = f.vehicle.value; x.on = f.on.checked;
+      save();
+    });
+  }
+  function photoDlg(k) {
+    var dlg = h('dialog', { class: 'dlg', 'aria-labelledby': 'dlg-h' });
+    dlg.appendChild(h('div', { class: 'dlg-in' }, [h('div', { class: 'dlg-h' }, [h('h2', { id: 'dlg-h', text: tr('photo') + ', ' + fdate(k.date) })]),
+      h('img', { class: 'ph-full', src: k.photo, alt: tr('photo') + ': ' + vehOrGen(k.vehicle) + ', ' + kindName(k.kind) + ', ' + eur(k.amount) }),
+      h('div', { class: 'dlg-a' }, [h('button', { class: 'btn btn-ghost', type: 'button', text: tr('close'), onclick: function () { dlg.close(); } })])]));
+    dlg.addEventListener('close', function () { dlg.remove(); });
+    document.body.appendChild(dlg);
+    dlg.showModal();
+  }
 
   var csState = { m: '', v: '' };
   VIEWS.cs = function () {
     var ms = months(13).reverse();
     if (!csState.m) csState.m = ms[0];
     var mSel = sel(ms.map(function (k) { return [k, mlong(k)]; }), csState.m, { onchange: function (ev) { csState.m = ev.target.value; route(); } });
-    var vSel = sel([['', tr('all_veh')]].concat(S.vehicles.map(function (v) { return [v.id, v.name]; })), csState.v, { onchange: function (ev) { csState.v = ev.target.value; route(); } });
-    var list = S.costs.filter(function (c) { return ym(c.date) === csState.m && (!csState.v || c.vehicle === csState.v); }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var vSel = sel([['', tr('all_veh')], ['-', tr('gen_cost')]].concat(S.vehicles.map(function (v) { return [v.id, v.name]; })), csState.v, { onchange: function (ev) { csState.v = ev.target.value; route(); } });
+    var vOk = function (c) { return !csState.v || (csState.v === '-' ? !c.vehicle : c.vehicle === csState.v); };
+    var list = S.costs.filter(function (c) { return ym(c.date) === csState.m && vOk(c); }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     var byK = {};
     list.forEach(function (c) { byK[c.kind] = (byK[c.kind] || 0) + c.amount; });
     var nf = {
       date: h('input', { type: 'date', value: today(), required: true }),
-      vehicle: sel(S.vehicles.map(function (v) { return [v.id, v.name]; }), csState.v || S.vehicles[0] && S.vehicles[0].id),
+      vehicle: sel(vehOpts('gen_cost'), csState.v === '-' ? '' : (csState.v || (S.vehicles[0] ? S.vehicles[0].id : ''))),
       kind: sel(KINDS.map(function (k) { return [k, tr('c_' + k)]; }), 'fuel'),
       amount: h('input', { type: 'number', min: '1', step: '1', required: true }), note: h('input', { type: 'text' })
     };
@@ -720,14 +1088,14 @@
     } }, [field(tr('date'), nf.date), field(tr('vehicle'), nf.vehicle), field(tr('kind'), nf.kind), field(tr('amount') + ' €', nf.amount), field(tr('notes'), nf.note, 'grow'), h('button', { class: 'btn', type: 'submit', text: tr('add') })])]));
     main.appendChild(h('div', { class: 'filters' }, [field(tr('month'), mSel), field(tr('vehicle'), vSel)]));
     var tot = list.reduce(function (s, c) { return s + c.amount; }, 0);
-    var lyTot = sumC(S.costs.filter(function (c) { return ym(c.date) === shiftY(csState.m) && (!csState.v || c.vehicle === csState.v); }));
+    var lyTot = sumC(S.costs.filter(function (c) { return ym(c.date) === shiftY(csState.m) && vOk(c); }));
     var topK = KINDS.filter(function (k) { return byK[k]; }).sort(function (a, b) { return byK[b] - byK[a]; })[0];
     main.appendChild(h('div', { class: 'grid2' }, [
       card(tr('total') + ': ' + eur(tot), [topK ? qa(tr('q_costk'), tf('a_costk', { k: tr('c_' + topK), p: pct(byK[topK] / tot) }), 'info', true) : null,
         lyTot && csState.m !== ym(today()) ? h('p', { class: 'kpi-c' }, [dl(tot, lyTot, false), h('span', { text: tf('prev', { v: eur(lyTot) }) })]) : null, hbars(KINDS.filter(function (k) { return byK[k]; }).map(function (k) { return { label: tr('c_' + k), v: byK[k] }; }), eur)]),
       card(tr('costs'), [list.length ? h('ul', { class: 'costs' }, list.map(function (c) {
-        return h('li', null, [h('span', null, [h('strong', { text: tr('c_' + c.kind) }), h('span', { class: 'muted', text: ' · ' + fdate(c.date) + ' · ' + vehName(c.vehicle) + (c.note ? ' · ' + c.note : '') })]),
-          h('span', { class: 'r' }, [eur(c.amount), h('button', { class: 'btn btn-sm btn-ghost', type: 'button', 'aria-label': tr('del') + ': ' + tr('c_' + c.kind) + ' ' + eur(c.amount), text: '×', onclick: function () { S.costs.splice(S.costs.indexOf(c), 1); save(tr('deleted')); route(); } })])]);
+        return h('li', null, [h('span', null, [h('strong', { text: tr('c_' + c.kind) }), h('span', { class: 'muted', text: ' · ' + fdate(c.date) + ' · ' + vehOrGen(c.vehicle) + (c.note && c.note !== tr('c_' + c.kind) ? ' · ' + c.note : '') })]),
+          h('span', { class: 'r' }, [c.photo ? h('button', { class: 'btn btn-sm btn-ghost', type: 'button', text: tr('photo_v'), onclick: function () { photoDlg(c); } }) : null, eur(c.amount), h('button', { class: 'btn btn-sm btn-ghost', type: 'button', 'aria-label': tr('del') + ': ' + tr('c_' + c.kind) + ' ' + eur(c.amount), text: '×', onclick: function () { S.costs.splice(S.costs.indexOf(c), 1); save(tr('deleted')); route(); } })])]);
       })) : h('p', { class: 'muted', text: tr('none') })])
     ]));
   };
@@ -741,7 +1109,9 @@
       return h('li', null, [
         field(tr('car'), h('input', { type: 'text', value: v.name, oninput: function (ev) { v.name = ev.target.value; deb(); } }), 'grow'),
         field(tr('plate'), h('input', { type: 'text', value: v.plate, oninput: function (ev) { v.plate = ev.target.value; deb(); } })),
-        field(tr('type'), sel([['sedan', tr('sedan')], ['minivan', tr('minivan')]], v.kind, { onchange: function (ev) { v.kind = ev.target.value; deb(); } }))
+        field(tr('type'), sel([['sedan', tr('sedan')], ['minivan', tr('minivan')]], v.kind, { onchange: function (ev) { v.kind = ev.target.value; deb(); } })),
+        field(tr('purchase'), h('input', { type: 'number', min: '0', step: '100', inputmode: 'numeric', value: v.purchase || '', oninput: function (ev) { v.purchase = Math.max(0, Math.round(+ev.target.value || 0)); deb(); } })),
+        field(tr('bought'), h('input', { type: 'date', value: v.bought || '', onchange: function (ev) { v.bought = ev.target.value; deb(); } }))
       ]);
     })), h('button', { class: 'btn btn-ghost', type: 'button', text: tr('add_vehicle'), onclick: function () { S.vehicles.push({ id: 'v' + Date.now().toString(36), name: '', plate: '', kind: 'sedan' }); save(); route(); } })]));
     main.appendChild(card(tr('partners'), [h('ul', { class: 'edit-list' }, S.partners.map(function (p) {
