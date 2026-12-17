@@ -37,7 +37,7 @@
       v: 2, routes: baseRoutes(), names: {}, photos: {}, texts: {}, settings: { wa: '', email: '' },
       vehicles: [
         { id: 'v1', name: 'Mercedes E 220d', plate: 'PG AA101', kind: 'sedan' },
-        { id: 'v2', name: 'Škoda Superb', plate: 'PG AA202', kind: 'sedan' },
+        { id: 'v2', name: 'Mercedes C 220d', plate: 'PG AA202', kind: 'sedan' },
         { id: 'v3', name: 'Mercedes Vito', plate: 'PG AA303', kind: 'minivan' }
       ],
       partners: [
@@ -139,6 +139,19 @@
     s.tariff = JSON.parse(JSON.stringify(TAR));
     return true;
   }
+  function fleet(s) {
+    if (s.fleet) return false;
+    var n = new Date(), d = function (k) { return iso(new Date(n.getFullYear(), n.getMonth(), n.getDate() + k)); };
+    var X = { v1: [4, 2021, 74, 203, 18], v2: [4, 2019, 12, 141, 96], v3: [8, 2020, 211, 9, -4] };
+    s.vehicles.forEach(function (v) {
+      var x = X[v.id]; if (!x) return;
+      if (v.id === 'v2' && v.name === 'Škoda Superb') v.name = 'Mercedes C 220d';
+      v.seats = v.seats || x[0]; v.year = v.year || x[1]; v.fuel = v.fuel || 'diesel';
+      v.reg = v.reg || d(x[2]); v.ins = v.ins || d(x[3]); v.svc = v.svc || d(x[4]);
+    });
+    s.fleet = 1;
+    return true;
+  }
   function carOf(pax) { return pax > 19 ? 'bus' : pax > 8 ? 'minibus' : pax > 4 ? 'minivan' : 'sedan'; }
   function fixed(s, a, b, any) {
     var R = s.routes || {}, l, i;
@@ -173,8 +186,8 @@
   function load() {
     var s = null;
     try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
-    if (!s || s.v !== 2) { s = seed(); fin(s); tariff(s); save(s); }
-    else { var c1 = fin(s), c2 = tariff(s); if (c1 || c2) save(s); }
+    if (!s || s.v !== 2) { s = seed(); fin(s); tariff(s); fleet(s); save(s); }
+    else { var c1 = fin(s), c2 = tariff(s), c3 = fleet(s); if (c1 || c2 || c3) save(s); }
     return s;
   }
   function save(s) {

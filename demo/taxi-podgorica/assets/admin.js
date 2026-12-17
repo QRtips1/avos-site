@@ -245,8 +245,71 @@
     }
   };
   Object.keys(IF).forEach(function (l) { Object.keys(IF[l]).forEach(function (k) { I[l][k] = IF[l][k]; }); });
+  var IV = {
+    me: {
+      veh: 'Vozila', r_up: 'Predstojeće', r_past: 'Prethodne', edit_v: 'Uredi podatke',
+      sec_main: 'Glavno', sec_fleet: 'Vozni park', sec_site: 'Sajt', menu: 'Meni', close_menu: 'Zatvori meni', collapse: 'Skupi meni', expand: 'Proširi meni', veh_list: 'Vozila u meniju',
+      search_go: 'Traži rezervaciju', acct: 'Demo nalog',
+      fleet_lead: 'Otvorite vozilo da vidite njegove podatke i analitiku samo za njega.', back_veh: 'Sva vozila', v_new: 'Novo vozilo', v_edit: 'Podaci o vozilu',
+      v_add_ph: 'Dodaj fotografiju', v_ch_ph: 'Promijeni fotografiju', v_rm_ph: 'Ukloni fotografiju', no_photo: 'Još nema fotografije',
+      seats: 'Broj mjesta', v_year: 'Godište', fuel_t: 'Gorivo', f_diesel: 'Dizel', f_petrol: 'Benzin', f_hybrid: 'Hibrid', f_ev: 'Struja',
+      reg: 'Registracija važi do', ins: 'Osiguranje važi do', svc: 'Sljedeći servis', w_reg: 'Registracija', w_ins: 'Osiguranje', w_svc: 'Servis',
+      docs_h: 'Dokumenti i servis', q_docs: 'Da li je sve u roku?', a_docs_ok: 'Sve u roku. Najbliže: {w} za {n} {d}', a_docs_soon: '{w}: još {n} {d}',
+      a_docs_late: '{w}: rok je prošao prije {n} {d}', a_docs_none: 'Upišite datume registracije, osiguranja i servisa', d_left: 'još {n} {d}', d_late: 'kasni {n} {d}',
+      km_l: 'Pređeno', perkm: 'Zarada po km', busy: 'Dani sa vožnjama',
+      q_perkm: 'Zarađuje li kao ostala vozila?', a_perkm_up: '{p} više po km od prosjeka vozila ({f})', a_perkm_down: '{p} manje po km od prosjeka vozila ({f})', a_perkm_eq: 'Kao prosjek vozila ({f})',
+      q_busy: 'Koliko je vozilo zauzeto?', a_busy: 'Prosjek vozila: {f}', q_km: 'Koliko je prešlo?', a_km: '{v} km po vožnji u prosjeku',
+      cost_by: 'Troškovi po vrsti', q_vck: 'Gdje odlazi novac?', a_vck: 'Najviše: {k}, {p} troškova', a_vck0: 'Nema troškova u ovom periodu',
+      top_r: 'Najčešće rute', q_vr: 'Gdje najviše vozi?', a_vr: '{r}: {p} vožnji, {v}',
+      pay_h: 'Otplata vozila', pay_txt: 'Kupljeno {d} za {p}. Do sada zaradilo {e}.', pay_none: 'Upišite cijenu kupovine u podacima vozila',
+      q_pay1: 'Kada će se vozilo otplatiti?', a_pay1: '{p} otplaćeno, još ~{n} mj.', a_pay1_done: 'Vozilo je otplaćeno', a_pay1_stuck: 'Trenutno ne zarađuje dovoljno za otplatu',
+      rides_v: 'Vožnje ovog vozila', del_veh: 'Obriši vozilo', del_veh_q: 'Obrisati ovo vozilo? Vožnje i troškovi ostaju, ali bez vozila.', v_name: 'Naziv vozila',
+      fleet_q: 'Koje vozilo traži pažnju?', a_fleet_ok: 'Sva dokumenta i servisi su u roku'
+    },
+    en: {
+      veh: 'Vehicles', r_up: 'Upcoming', r_past: 'Past', edit_v: 'Edit details',
+      sec_main: 'Main', sec_fleet: 'Fleet', sec_site: 'Website', menu: 'Menu', close_menu: 'Close menu', collapse: 'Collapse menu', expand: 'Expand menu', veh_list: 'Vehicles in the menu',
+      search_go: 'Find a booking', acct: 'Demo account',
+      fleet_lead: 'Open a vehicle to see its details and analytics for that car only.', back_veh: 'All vehicles', v_new: 'New vehicle', v_edit: 'Vehicle details',
+      v_add_ph: 'Add a photo', v_ch_ph: 'Change photo', v_rm_ph: 'Remove photo', no_photo: 'No photo yet',
+      seats: 'Seats', v_year: 'Year', fuel_t: 'Fuel', f_diesel: 'Diesel', f_petrol: 'Petrol', f_hybrid: 'Hybrid', f_ev: 'Electric',
+      reg: 'Registration valid until', ins: 'Insurance valid until', svc: 'Next service', w_reg: 'Registration', w_ins: 'Insurance', w_svc: 'Service',
+      docs_h: 'Documents and service', q_docs: 'Is everything up to date?', a_docs_ok: 'All up to date. Next: {w} in {n} {d}', a_docs_soon: '{w}: {n} {d} left',
+      a_docs_late: '{w}: overdue by {n} {d}', a_docs_none: 'Add registration, insurance and service dates', d_left: '{n} {d} left', d_late: '{n} {d} overdue',
+      km_l: 'Distance', perkm: 'Profit per km', busy: 'Days with rides',
+      q_perkm: 'Does it earn like the other cars?', a_perkm_up: '{p} more per km than the fleet average ({f})', a_perkm_down: '{p} less per km than the fleet average ({f})', a_perkm_eq: 'Same as the fleet average ({f})',
+      q_busy: 'How busy is it?', a_busy: 'Fleet average: {f}', q_km: 'How far did it go?', a_km: '{v} km per ride on average',
+      cost_by: 'Costs by type', q_vck: 'Where does the money go?', a_vck: 'Mostly {k}: {p} of costs', a_vck0: 'No costs in this period',
+      top_r: 'Top routes', q_vr: 'Where does it drive most?', a_vr: '{r}: {p} of rides, {v}',
+      pay_h: 'Payback', pay_txt: 'Bought {d} for {p}. Earned so far: {e}.', pay_none: 'Enter the purchase price in the vehicle details',
+      q_pay1: 'When will it pay for itself?', a_pay1: '{p} paid off, ~{n} more months', a_pay1_done: 'Paid off', a_pay1_stuck: 'Not earning enough to pay itself off right now',
+      rides_v: 'This vehicle’s rides', del_veh: 'Delete vehicle', del_veh_q: 'Delete this vehicle? Rides and costs stay, without a vehicle.', v_name: 'Vehicle name',
+      fleet_q: 'Which car needs attention?', a_fleet_ok: 'All documents and services are up to date'
+    },
+    ru: {
+      veh: 'Машины', r_up: 'Предстоящие', r_past: 'Прошедшие', edit_v: 'Изменить данные',
+      sec_main: 'Главное', sec_fleet: 'Автопарк', sec_site: 'Сайт', menu: 'Меню', close_menu: 'Закрыть меню', collapse: 'Свернуть меню', expand: 'Развернуть меню', veh_list: 'Машины в меню',
+      search_go: 'Найти бронь', acct: 'Демо-аккаунт',
+      fleet_lead: 'Откройте машину, чтобы увидеть её данные и аналитику только по ней.', back_veh: 'Все машины', v_new: 'Новая машина', v_edit: 'Данные машины',
+      v_add_ph: 'Добавить фото', v_ch_ph: 'Сменить фото', v_rm_ph: 'Убрать фото', no_photo: 'Фото пока нет',
+      seats: 'Мест', v_year: 'Год выпуска', fuel_t: 'Топливо', f_diesel: 'Дизель', f_petrol: 'Бензин', f_hybrid: 'Гибрид', f_ev: 'Электро',
+      reg: 'Регистрация до', ins: 'Страховка до', svc: 'Следующее ТО', w_reg: 'Регистрация', w_ins: 'Страховка', w_svc: 'ТО',
+      docs_h: 'Документы и ТО', q_docs: 'Всё ли в сроке?', a_docs_ok: 'Всё в сроке. Ближайшее: {w} через {n} {d}', a_docs_soon: '{w}: осталось {n} {d}',
+      a_docs_late: '{w}: просрочено на {n} {d}', a_docs_none: 'Укажите даты регистрации, страховки и ТО', d_left: 'осталось {n} {d}', d_late: 'просрочено на {n} {d}',
+      km_l: 'Пробег', perkm: 'Прибыль на км', busy: 'Дни с поездками',
+      q_perkm: 'Зарабатывает ли как остальные?', a_perkm_up: 'На {p} больше на км, чем в среднем по парку ({f})', a_perkm_down: 'На {p} меньше на км, чем в среднем по парку ({f})', a_perkm_eq: 'Как в среднем по парку ({f})',
+      q_busy: 'Насколько загружена?', a_busy: 'В среднем по парку: {f}', q_km: 'Сколько проехала?', a_km: '{v} км на поездку в среднем',
+      cost_by: 'Расходы по видам', q_vck: 'Куда уходят деньги?', a_vck: 'Больше всего: {k}, {p} расходов', a_vck0: 'Расходов за период нет',
+      top_r: 'Частые маршруты', q_vr: 'Куда ездит чаще всего?', a_vr: '{r}: {p} поездок, {v}',
+      pay_h: 'Окупаемость', pay_txt: 'Куплена {d} за {p}. Заработала на сегодня: {e}.', pay_none: 'Укажите цену покупки в данных машины',
+      q_pay1: 'Когда окупится?', a_pay1: 'Окупилось {p}, ещё ~{n} мес.', a_pay1_done: 'Машина окупилась', a_pay1_stuck: 'Сейчас не зарабатывает на окупаемость',
+      rides_v: 'Поездки этой машины', del_veh: 'Удалить машину', del_veh_q: 'Удалить машину? Поездки и расходы останутся, без машины.', v_name: 'Название машины',
+      fleet_q: 'Какой машине нужно внимание?', a_fleet_ok: 'Все документы и ТО в сроке'
+    }
+  };
+  Object.keys(IV).forEach(function (l) { Object.keys(IV[l]).forEach(function (k) { I[l][k] = IV[l][k]; }); });
   var LOC = { me: 'sr-Latn-ME', en: 'en-GB', ru: 'ru-RU' };
-  var TABS = ['ov', 'bk', 'pr', 'md', 'an', 'cs', 'st'];
+  var TABS = ['ov', 'bk', 'pr', 'an', 'veh', 'cs', 'md', 'st'];
   var STATUSES = ['new', 'ok', 'done', 'cancel'];
   var KINDS = ['fuel', 'toll', 'service', 'repair', 'wash', 'insurance', 'salary', 'acct', 'rent', 'ads', 'phone', 'leasing', 'fees', 'other'];
   var SRC = ['google', 'ads', 'maps', 'partner', 'ref', 'repeat', 'direct'];
@@ -315,7 +378,7 @@
     return s;
   }
   function field(label, input, cls) {
-    var id = 'f' + Math.random().toString(36).slice(2, 8);
+    var id = input.id || ('f' + Math.random().toString(36).slice(2, 8));
     input.id = id;
     return h('div', { class: 'fld ' + (cls || '') }, [h('label', { for: id, text: label }), input]);
   }
@@ -365,6 +428,7 @@
 
   function login() {
     document.documentElement.lang = tr('html');
+    main = null; app.className = '';
     var em = h('input', { type: 'email', value: 'demo@taxipodgorica.me', autocomplete: 'username' });
     var pw = h('input', { type: 'password', value: 'demo-demo', autocomplete: 'current-password' });
     app.textContent = '';
@@ -377,44 +441,141 @@
     ]));
   }
   function brand() {
-    return h('span', { class: 'brand', translate: 'no' }, [h('span', { class: 'mark', 'aria-hidden': 'true' }), 'Taxi Podgorica', h('small', { text: tr('admin') })]);
+    return h('span', { class: 'brand', translate: 'no' }, [h('span', { class: 'mark', 'aria-hidden': 'true' }), h('span', { class: 'bt' }, ['Taxi Podgorica', h('small', { text: tr('admin') })])]);
   }
   function langs() {
     return h('div', { class: 'langs', role: 'group', 'aria-label': tr('lang') }, ['me', 'en', 'ru'].map(function (x) {
-      return h('button', { type: 'button', 'aria-pressed': x === L ? 'true' : 'false', text: x.toUpperCase(), onclick: function () {
-        L = x; pref.lang = x; try { localStorage.setItem('tp-admin', JSON.stringify(pref)); } catch (e) {}
+      return h('button', { type: 'button', 'aria-pressed': x === L ? 'true' : 'false', 'data-tip': x.toUpperCase(), text: x.toUpperCase(), onclick: function () {
+        L = x; pref.lang = x; savePref();
         start();
       } });
     }));
   }
 
-  var main, navEl;
+  var ICO = {
+    ov: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+    bk: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
+    pr: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10.5h.01M12 10.5h.01M16 10.5h.01M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 18.5h.01M12 18.5h4"/>',
+    an: '<path d="M3 3v18h18"/><path d="m7 15 4-5 4 3 5-7"/>',
+    veh: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+    cs: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/>',
+    md: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+    st: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+    panel: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    ext: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+    back: '<path d="m15 18-6-6 6-6"/>',
+    right: '<path d="m9 18 6-6-6-6"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    cam: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>'
+  };
+  function ico(n) {
+    var s = h('span', { class: 'ico', 'aria-hidden': 'true' });
+    s.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + (ICO[n] || '') + '</svg>';
+    return s;
+  }
+  function savePref() { try { localStorage.setItem('tp-admin', JSON.stringify(pref)); } catch (e) {} }
+  function newCount() { var t = today(); return S.bookings.filter(function (b) { return b.status === 'new' && b.date >= t; }).length; }
+  function vdot(v) { var i = S.vehicles.indexOf(v); return h('i', { class: 'dot cs' + ((i < 0 ? 0 : i) % 4), 'aria-hidden': 'true' }); }
+
+  var main, navEl, sideEl, menuBtn, wrapEl, topEl, tipEl, lastFocus, VF = '';
+  var NAV = [['sec_main', ['ov', 'bk', 'pr', 'an']], ['sec_fleet', ['veh', 'cs']], ['sec_site', ['md', 'st']]];
+  var mq = window.matchMedia('(max-width: 899px)');
+  function navItem(k) {
+    var a = h('a', { class: 'nv', href: '#' + k, 'data-k': k, 'data-tip': tr(k) }, [ico(k), h('span', { class: 'nv-t', text: tr(k) })]);
+    if (k === 'bk') a.appendChild(h('span', { class: 'nv-b', hidden: true }));
+    if (k !== 'veh') return h('li', null, [a]);
+    var open = pref.vopen !== false;
+    var sub = h('ul', { class: 'nv-sub', id: 'nv-sub', hidden: !open }, S.vehicles.map(function (v) {
+      return h('li', null, [h('a', { class: 'nv-s', href: '#veh/' + v.id, 'data-v': v.id }, [vdot(v), h('span', { text: v.name || tr('not_set') })])]);
+    }));
+    var tg = h('button', { class: 'ib nv-tg', type: 'button', 'aria-expanded': String(open), 'aria-controls': 'nv-sub', 'aria-label': tr('veh_list') }, [ico('down')]);
+    tg.addEventListener('click', function () { var o = sub.hidden; sub.hidden = !o; tg.setAttribute('aria-expanded', String(o)); pref.vopen = o; savePref(); });
+    return h('li', { class: 'nv-grp' }, [h('div', { class: 'nv-row' }, [a, tg]), sub]);
+  }
+  function paintBadge() {
+    var b = navEl && navEl.querySelector('.nv-b'); if (!b) return;
+    var n = newCount(); b.hidden = !n; b.textContent = '';
+    if (n) { b.appendChild(document.createTextNode(String(n))); b.appendChild(h('span', { class: 'sr', text: ' ' + tr('k_new').toLowerCase() })); }
+  }
   function shell() {
     document.documentElement.lang = tr('html');
     app.textContent = '';
+    app.className = 'app' + (pref.mini ? ' mini' : '');
     var siteLang = L === 'en' ? 'en' : L;
-    navEl = h('nav', { class: 'tabs', 'aria-label': tr('admin') }, TABS.map(function (k) { return h('a', { href: '#' + k, 'data-k': k, text: tr(k) }); }));
+    var q = h('input', { type: 'search', placeholder: tr('search_ph'), 'aria-label': tr('search_go'), enterkeyhint: 'search', value: bkState.q });
+    var search = h('form', { class: 'sb-q', role: 'search', onsubmit: function (ev) {
+      ev.preventDefault(); bkState.q = q.value.trim(); if (bkState.q) { bkState.per = 'all'; bkState.st = ''; }
+      if (location.hash === '#bk') route(); else location.hash = '#bk';
+    } }, [ico('search'), q]);
+    navEl = h('nav', { class: 'sb-nav', 'aria-label': tr('admin') }, NAV.map(function (g, i) {
+      return h('div', { class: 'sb-sec' }, [h('p', { class: 'sb-l', id: 'sbl' + i, text: tr(g[0]) }), h('ul', { 'aria-labelledby': 'sbl' + i }, g[1].map(navItem))]);
+    }));
+    var col = h('button', { class: 'ib sb-col', type: 'button' }, [ico('panel')]);
+    var colTxt = function () { var t = tr(pref.mini ? 'expand' : 'collapse'); col.setAttribute('aria-label', t); col.setAttribute('data-tip', t); };
+    col.addEventListener('click', function () { pref.mini = !pref.mini; savePref(); app.classList.toggle('mini', pref.mini); colTxt(); tipOff(); });
+    colTxt();
+    var user = h('div', { class: 'sb-user' }, [h('span', { class: 'av', 'aria-hidden': 'true', text: 'TP' }),
+      h('span', { class: 'sb-u' }, [h('b', { text: tr('acct') }), h('small', { text: 'demo@taxipodgorica.me' })]),
+      h('button', { class: 'ib', type: 'button', 'aria-label': tr('logout'), 'data-tip': tr('logout'), onclick: function () { try { sessionStorage.removeItem('tp-admin-in'); } catch (e) {} login(); } }, [ico('out')])]);
+    sideEl = h('aside', { class: 'sb', id: 'sb', 'aria-label': tr('menu') }, [
+      h('div', { class: 'sb-h' }, [h('a', { class: 'sb-brand', href: '#ov', 'data-tip': 'Taxi Podgorica' }, [brand()]), col,
+        h('button', { class: 'ib sb-x', type: 'button', 'aria-label': tr('close_menu'), onclick: function () { closeNav(); } }, [ico('x')])]),
+      search, navEl,
+      h('div', { class: 'sb-f' }, [h('a', { class: 'nv', href: B.site[siteLang], target: '_blank', rel: 'noopener', 'data-tip': tr('site') }, [ico('ext'), h('span', { class: 'nv-t', text: tr('site') })]), langs(), user])
+    ]);
+    tipEl = h('div', { class: 'tip', 'aria-hidden': 'true', hidden: true });
+    sideEl.addEventListener('mouseover', tipOn); sideEl.addEventListener('focusin', tipOn);
+    sideEl.addEventListener('mouseout', tipOff); sideEl.addEventListener('focusout', tipOff);
+    sideEl.addEventListener('scroll', tipOff, { passive: true });
+    menuBtn = h('button', { class: 'ib', type: 'button', 'aria-label': tr('menu'), 'aria-controls': 'sb', 'aria-expanded': 'false', onclick: openNav }, [ico('menu')]);
+    topEl = h('header', { class: 'tb' }, [menuBtn, h('a', { class: 'sb-brand', href: '#ov' }, [brand()])]);
     main = h('main', { class: 'main', id: 'main', tabindex: '-1' });
-    app.appendChild(h('header', { class: 'bar' }, [
-      brand(),
-      h('div', { class: 'bar-r' }, [langs(), h('a', { class: 'btn btn-ghost', href: B.site[siteLang], target: '_blank', rel: 'noopener', text: tr('site') }),
-        h('button', { class: 'btn btn-ghost', type: 'button', text: tr('logout'), onclick: function () { try { sessionStorage.removeItem('tp-admin-in'); } catch (e) {} login(); } })])
-    ]));
-    app.appendChild(h('p', { class: 'demo-note', text: tr('demo') }));
-    app.appendChild(navEl);
-    app.appendChild(main);
+    wrapEl = h('div', { class: 'wrap' }, [h('p', { class: 'demo-note', text: tr('demo') }), main]);
+    [topEl, sideEl, h('div', { class: 'scrim', onclick: function () { closeNav(); } }), wrapEl, tipEl].forEach(function (x) { app.appendChild(x); });
     route();
   }
+  function tipOn(ev) {
+    var t = ev.target.closest ? ev.target.closest('[data-tip]') : null;
+    if (!t || !app.classList.contains('mini') || mq.matches) return;
+    var r = t.getBoundingClientRect();
+    tipEl.textContent = t.getAttribute('data-tip'); tipEl.style.top = Math.round(r.top + r.height / 2) + 'px'; tipEl.style.left = Math.round(r.right + 12) + 'px'; tipEl.hidden = false;
+  }
+  function tipOff() { if (tipEl) tipEl.hidden = true; }
+  function openNav() {
+    lastFocus = document.activeElement; app.classList.add('nav-open'); menuBtn.setAttribute('aria-expanded', 'true');
+    wrapEl.inert = true; topEl.inert = true;
+    var x = sideEl.querySelector('.sb-x'); if (x) setTimeout(function () { x.focus(); }, 30);
+  }
+  function closeNav(back) {
+    if (!app.classList.contains('nav-open')) return;
+    app.classList.remove('nav-open'); menuBtn.setAttribute('aria-expanded', 'false'); wrapEl.inert = false; topEl.inert = false;
+    if (back !== false && lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && app.classList.contains('nav-open')) closeNav(); });
+  var mqOff = function () { if (!mq.matches) closeNav(false); };
+  if (mq.addEventListener) mq.addEventListener('change', mqOff); else if (mq.addListener) mq.addListener(mqOff);
   function route() {
     if (!main) return;
-    var k = (location.hash || '#ov').slice(1);
-    if (TABS.indexOf(k) < 0) k = 'ov';
-    [].forEach.call(navEl.children, function (a) { if (a.dataset.k === k) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var p = (location.hash || '#ov').slice(1).split('/'), k = p[0], sub = p[1] || '';
+    if (TABS.indexOf(k) < 0) { k = 'ov'; sub = ''; }
+    var v = k === 'veh' && sub ? S.vehicles.filter(function (x) { return x.id === sub; })[0] : null;
+    VF = v ? v.id : '';
+    [].forEach.call(navEl.querySelectorAll('a[data-k]'), function (a) {
+      if (a.dataset.k === k && !v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      a.classList.toggle('in', a.dataset.k === k && !!v);
+    });
+    [].forEach.call(navEl.querySelectorAll('a[data-v]'), function (a) { if (v && a.dataset.v === v.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    paintBadge(); closeNav(false); tipOff();
     main.textContent = '';
-    main.appendChild(h('h1', { class: 'sr', text: tr(k) }));
-    VIEWS[k]();
+    if (!v) main.appendChild(h('h1', { class: 'pg-h', text: tr(k) }));
+    VIEWS[k](v);
   }
-  window.addEventListener('hashchange', function () { route(); if (main) main.focus({ preventScroll: true }); });
+  window.addEventListener('hashchange', function () { route(); if (main) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); } });
 
   function dl(c, p, upGood) {
     if (!p) return null;
@@ -793,11 +954,12 @@
     return p[0] === e ? fdate(p[0], o) : fdate(p[0], o) + ' – ' + fdate(e, o);
   }
   function agg(a, b) {
-    var inR = function (x) { return x.date >= a && x.date < b; };
-    var bk = S.bookings.filter(function (x) { return live(x) && inR(x); }), inc = (S.income || []).filter(inR), cs = S.costs.filter(inR);
+    var inR = function (x) { return x.date >= a && x.date < b; }, vOk = function (x) { return !VF || x.vehicle === VF; };
+    var bk = S.bookings.filter(function (x) { return live(x) && inR(x) && vOk(x); }), inc = (S.income || []).filter(function (x) { return inR(x) && vOk(x); }), cs = S.costs.filter(function (x) { return inR(x) && vOk(x); });
     var r = revOf(bk), o = sumC(inc), c = sumC(cs), cm = comOf(bk);
     return { bk: bk, inc: inc, cs: cs, n: bk.length, ride: r, oth: o, rev: r + o, com: cm, cost: c + cm, prof: r + o - c - cm };
   }
+  function aggV(id, r) { var o = VF; VF = id; var x = agg(r[0], r[1]); VF = o; return x; }
   function kcomp(v) {
     var a = Math.abs(v), s = a >= 1000 ? (Math.round(a / 100) / 10).toLocaleString(LOC[L]) + 'k' : num(a);
     return (v < 0 ? '\u2212' : '') + s;
@@ -811,24 +973,20 @@
     var t1 = addDays(today(), 1), l = S.bookings.filter(function (b) { return live(b) && b.date < t1 && b.date >= shiftY(t1); });
     return l.length ? revOf(l) / l.length : 0;
   }
+  function incBtn(vid) { return h('button', { class: 'btn btn-ghost', type: 'button', text: '+ ' + tr('add_inc'), onclick: function () { incDlg(vid); } }); }
+  function costBtn(vid) { return h('button', { class: 'btn', type: 'button', text: '+ ' + tr('add_cost'), onclick: function () { costDlg(vid); } }); }
 
-  VIEWS.an = function () {
+  function finBase(btns) {
     var t0 = today(), t1 = addDays(t0, 1), P = period(), end = P[1] < t1 ? P[1] : t1, ds = dataStart(), all = FP.p === 'all';
-    var C = agg(P[0], end), X = C, Y = null;
-    if (all) { X = agg(shiftY(t1), t1); Y = shiftY(shiftY(t1)) >= ds ? agg(shiftY(shiftY(t1)), shiftY(t1)) : null; }
-    else if (shiftY(P[0]) >= ds && P[0] < t1) Y = agg(shiftY(P[0]), shiftY(end));
-    var plan = P[1] > t1 ? revOf(S.bookings.filter(function (b) { return live(b) && b.date >= t1 && b.date < P[1]; })) : 0;
-    var mo = Math.max(1, Math.round((new Date(end + 'T00:00') - new Date(P[0] + 'T00:00')) / 864e5 / 30.4));
-
+    var R = { t0: t0, t1: t1, P: P, end: end, all: all, cr: [P[0], end], xr: [P[0], end], yr: null };
+    if (all) { R.xr = [shiftY(t1), t1]; if (shiftY(shiftY(t1)) >= ds) R.yr = [shiftY(shiftY(t1)), shiftY(t1)]; }
+    else if (shiftY(P[0]) >= ds && P[0] < t1) R.yr = [shiftY(P[0]), shiftY(end)];
     var n = new Date(), pers = [['today', tr('p_today')], ['month', tr('p_month')], ['prev', tr('p_prev')], ['season', tf('p_season', { s: tr('se_' + seasonKey(n.getMonth())) })], ['half', tr('p_half')], ['year', tf('p_year', { y: n.getFullYear() })], ['all', tr('p_all')], ['custom', tr('p_custom')]];
     main.appendChild(h('div', { class: 'fin-top' }, [
       h('div', { class: 'seg', role: 'group', 'aria-label': tr('p_label') }, pers.map(function (x) {
-        return h('button', { type: 'button', 'aria-pressed': FP.p === x[0] ? 'true' : 'false', 'data-p': x[0], text: x[1], onclick: function () { FP.p = x[0]; route(); var nb = main.querySelector('[data-p="' + x[0] + '"]'); if (nb) nb.focus(); } });
+        return h('button', { type: 'button', 'aria-pressed': FP.p === x[0] ? 'true' : 'false', 'data-p': x[0], text: x[1], onclick: function () { var y = window.scrollY; FP.p = x[0]; route(); window.scrollTo(0, y); var nb = main.querySelector('[data-p="' + x[0] + '"]'); if (nb) nb.focus({ preventScroll: true }); } });
       })),
-      h('div', { class: 'card-a' }, [
-        h('button', { class: 'btn btn-ghost', type: 'button', text: '+ ' + tr('add_inc'), onclick: function () { incDlg(); } }),
-        h('button', { class: 'btn', type: 'button', text: '+ ' + tr('add_cost'), onclick: function () { costDlg(); } })
-      ])
+      btns && btns.length ? h('div', { class: 'card-a' }, btns) : null
     ]));
     if (FP.p === 'custom') {
       var fa = h('input', { type: 'date', value: P[0], onchange: function (ev) { FP.a = ev.target.value; FP.b = FP.b || addDays(P[1], -1); route(); } });
@@ -836,7 +994,13 @@
       main.appendChild(h('div', { class: 'filters' }, [field(tr('p_from'), fa), field(tr('p_to'), fb)]));
     }
     main.appendChild(h('p', { class: 'muted fin-range', text: perTxt(P).replace(/\.$/, '') + '. ' + tr('fin_lead') }));
-
+    return R;
+  }
+  function finTiles(R) {
+    var t0 = R.t0, t1 = R.t1, P = R.P, end = R.end, all = R.all;
+    var C = agg(R.cr[0], R.cr[1]), X = all ? agg(R.xr[0], R.xr[1]) : C, Y = R.yr ? agg(R.yr[0], R.yr[1]) : null;
+    var plan = P[1] > t1 ? revOf(S.bookings.filter(function (b) { return live(b) && b.date >= t1 && b.date < P[1] && (!VF || b.vehicle === VF); })) : 0;
+    var mo = Math.max(1, Math.round((new Date(end + 'T00:00') - new Date(P[0] + 'T00:00')) / 864e5 / 30.4));
     var cx = function (k, fmt, upGood) { return Y ? [dl(X[k], Y[k], upGood), all ? tr('l12') : tf('prev', { v: fmt(Y[k]) })] : []; };
     var tiles = [
       { l: tr('rides'), v: num(C.n), ctx: cx('n', num), q: tr('q_an_rides') },
@@ -864,11 +1028,15 @@
       });
     }
     main.appendChild(kpis(tiles));
+    return { C: C, X: X, Y: Y };
+  }
 
-    main.appendChild(vehCard(C, t0));
+  VIEWS.an = function () {
+    var R = finBase([incBtn(''), costBtn()]), T = finTiles(R);
+    main.appendChild(vehCard(T.C, R.t0));
     main.appendChild(h('div', { class: 'grid2' }, [chCard(), recCard()]));
-    main.appendChild(opsCard(t0));
-    anExtra(C, Y && !all ? agg(shiftY(P[0]), shiftY(end)) : null, P[0], end);
+    main.appendChild(opsCard(R.t0));
+    anExtra(T.C, T.Y && !R.all ? T.Y : null, R.P[0], R.end);
   };
 
   function life(v, t0) {
@@ -879,7 +1047,7 @@
     var b = v.bought ? new Date(v.bought + 'T00:00') : new Date(), n = new Date();
     var mo = Math.max(1, (n.getFullYear() - b.getFullYear()) * 12 + n.getMonth() - b.getMonth());
     var pc = v.purchase ? net / v.purchase : null, perM = net / mo;
-    return { pc: pc, left: v.purchase && pc < 1 && perM > 0 ? Math.ceil((v.purchase - net) / perM) : null, stuck: !!(v.purchase && pc < 1 && perM <= 0) };
+    return { net: net, pc: pc, left: v.purchase && pc < 1 && perM > 0 ? Math.ceil((v.purchase - net) / perM) : null, stuck: !!(v.purchase && pc < 1 && perM <= 0) };
   }
   function vehCard(C, t0) {
     var rows = S.vehicles.map(function (v) {
@@ -901,7 +1069,7 @@
     };
     var td = function (i, kids, cls) { return h('td', { class: 'r' + (cls ? ' ' + cls : ''), 'data-l': H[i] }, typeof kids === 'string' ? (kids ? [kids] : []) : kids); };
     var body = rows.map(function (x) {
-      return h('tr', null, [h('th', { scope: 'row' }, [x.v.name || tr('not_set'), h('small', { text: [x.v.plate, x.v.purchase ? eur(x.v.purchase) : ''].filter(Boolean).join(' · ') })]),
+      return h('tr', null, [h('th', { scope: 'row' }, [h('a', { href: '#veh/' + x.v.id, text: x.v.name || tr('not_set') }), h('small', { text: [x.v.plate, x.v.purchase ? eur(x.v.purchase) : ''].filter(Boolean).join(' · ') })]),
         td(1, num(x.n)), td(2, num(x.km)), td(3, eur(x.r)), td(4, eur(x.c)), td(5, eur(x.p), x.p < 0 ? 'neg' : ''), td(6, payCell(x.lf), 'pay-td')]);
     });
     if (un.length) body.push(h('tr', { class: 'gen' }, [h('th', { scope: 'row' }, [tr('not_set')]), td(1, num(un.length)), td(2, ''), td(3, eur(revOf(un))), td(4, eur(comOf(un))), td(5, eur(revOf(un) - comOf(un))), td(6, '')]));
@@ -1052,6 +1220,211 @@
       table([tr('partner'), tr('rides'), tr('revenue'), tr('commission')], S.partners.map(function (p) { var l = bk.filter(function (x) { return x.partner === p.id; }); return [p.name, num(l.length), eur(revOf(l)), eur(comOf(l))]; }))]));
   }
 
+  var DOCS = ['reg', 'ins', 'svc'], FUELS = ['diesel', 'petrol', 'hybrid', 'ev'];
+  function vphoto(v) { return v.photo || (!v.nodef && B.vphotos && B.vphotos[v.id]) || ''; }
+  function vimg(v, cls, alt, eager) {
+    var src = vphoto(v);
+    if (src) return h('img', { class: cls, src: src, alt: alt || '', width: '800', height: '500', loading: eager ? null : 'lazy', decoding: 'async' });
+    return h('span', { class: cls + ' noph' }, [ico('cam'), h('span', { text: tr('no_photo') })]);
+  }
+  function seatTxt(n) {
+    if (L === 'en') return n + (n === 1 ? ' seat' : ' seats');
+    var a = n % 10, b = n % 100, one = a === 1 && b !== 11, few = a >= 2 && a <= 4 && (b < 12 || b > 14);
+    if (L === 'ru') return n + (one ? ' место' : few ? ' места' : ' мест');
+    return n + (one ? ' mjesto' : ' mjesta');
+  }
+  function metaTxt(v) { return [v.plate, tr(v.kind || 'sedan'), v.seats ? seatTxt(v.seats) : '', v.year ? String(v.year) : '', v.fuel ? tr('f_' + v.fuel) : ''].filter(Boolean).join(' · '); }
+  function docSt(v, t0) {
+    return DOCS.filter(function (k) { return v[k]; }).map(function (k) {
+      var d = Math.round((new Date(v[k] + 'T00:00') - new Date(t0 + 'T00:00')) / 864e5);
+      return { k: k, d: d, tone: d < 0 ? 'bad' : d <= 14 ? 'warn' : 'good' };
+    }).sort(function (a, b) { return a.d - b.d; });
+  }
+  function docTxt(x) { var n = Math.abs(x.d); return tr('w_' + x.k) + ': ' + tf(x.d < 0 ? 'd_late' : 'd_left', { n: n, d: dayUnit(n) }); }
+  function docAns(ds) {
+    if (!ds.length) return [tr('a_docs_none'), 'info'];
+    var x = ds[0], n = Math.abs(x.d), o = { w: tr('w_' + x.k), n: n, d: dayUnit(n) };
+    return x.tone === 'bad' ? [tf('a_docs_late', o), 'bad'] : x.tone === 'warn' ? [tf('a_docs_soon', o), 'warn'] : [tf('a_docs_ok', o), 'good'];
+  }
+  function chip(x) { return h('span', { class: 'chip chip-' + x.tone }, [h('i', { 'aria-hidden': 'true' }), docTxt(x)]); }
+  function payAns(lf) {
+    if (lf.pc === null) return [tr('pay_none'), 'info'];
+    if (lf.pc >= 1) return [tr('a_pay1_done'), 'good'];
+    if (lf.stuck) return [tr('a_pay1_stuck'), 'warn'];
+    return [tf('a_pay1', { p: apct(lf.pc), n: lf.left }), 'info'];
+  }
+  function payBar(lf) { return h('span', { class: 'pay-bar', 'aria-hidden': 'true' }, [h('span', { class: lf.pc >= 1 ? 'done' : '', style: 'width:' + Math.max(0, Math.min(100, lf.pc * 100)) + '%' })]); }
+  function kmOf(list) { return list.reduce(function (s, b) { return s + (b.km || 0); }, 0); }
+  function daysOf(list) { var o = {}; list.forEach(function (b) { o[b.date] = 1; }); return Object.keys(o).length; }
+  function shrink(fl, mx, cb) {
+    var rd = new FileReader(), img = new Image();
+    rd.onload = function () {
+      img.onload = function () {
+        var wd = Math.min(mx, img.width), ht = Math.round(img.height * wd / img.width), cv = document.createElement('canvas');
+        cv.width = wd; cv.height = ht; cv.getContext('2d').drawImage(img, 0, 0, wd, ht);
+        var data = cv.toDataURL('image/jpeg', 0.7);
+        cb(data.length > 400000 ? null : data, wd, ht);
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(fl);
+  }
+  function addVeh() {
+    var v = { id: 'v' + Date.now().toString(36), name: tr('v_new'), plate: '', kind: 'sedan', seats: 4, fuel: 'diesel' };
+    S.vehicles.push(v); save();
+    history.pushState(null, '', '#veh/' + v.id); shell();
+    var f = document.getElementById('v-name'); if (f) { f.focus(); f.select(); }
+  }
+
+  VIEWS.veh = function (v) { if (v) vehPage(v); else fleetPage(); };
+  function fleetPage() {
+    var R = finBase([h('button', { class: 'btn', type: 'button', text: '+ ' + tr('add_vehicle'), onclick: addVeh })]), t0 = R.t0;
+    var rows = S.vehicles.map(function (v) {
+      var C = aggV(v.id, R.cr), X = R.all ? aggV(v.id, R.xr) : C, Y = R.yr ? aggV(v.id, R.yr) : null;
+      return { v: v, C: C, X: X, Y: Y, km: kmOf(C.bk), lf: life(v, t0), ds: docSt(v, t0) };
+    });
+    var qs = [], best = rows.slice().sort(function (a, b) { return b.C.prof - a.C.prof; })[0];
+    if (best && best.C.n) qs.push(qa(tr('q_veh'), tf('a_veh', { v: best.v.name, d: eur(best.C.prof), k: eur2(best.km ? best.C.prof / best.km : 0) }), 'info', true));
+    var worst = null;
+    rows.forEach(function (x) { var d = x.ds[0]; if (d && d.tone !== 'good' && (!worst || d.d < worst.d.d)) worst = { v: x.v, d: d }; });
+    if (worst) qs.push(qa(tr('fleet_q'), worst.v.name + ', ' + docTxt(worst.d), worst.d.tone, true));
+    else if (rows.some(function (x) { return x.ds.length; })) qs.push(qa(tr('fleet_q'), tr('a_fleet_ok'), 'good', true));
+    if (qs.length) main.appendChild(h('div', { class: 'card fleet-a' }, qs));
+    main.appendChild(h('p', { class: 'muted', text: tr('fleet_lead') }));
+    var st = function (x, l, k, fmt) { return h('div', { class: 'vs' }, [h('span', { class: 'vs-l', text: l }), h('b', { text: fmt(x.C[k]) }), x.Y ? dl(x.X[k], x.Y[k]) : null]); };
+    main.appendChild(h('ul', { class: 'vgrid' }, rows.map(function (x) {
+      var v = x.v, pa = payAns(x.lf);
+      return h('li', { class: 'vcard' }, [
+        vimg(v, 'vc-img', ''),
+        h('div', { class: 'vc-b' }, [
+          h('h2', { class: 'vc-h' }, [vdot(v), h('a', { href: '#veh/' + v.id, text: v.name || tr('not_set') })]),
+          h('p', { class: 'muted vc-m', text: metaTxt(v) }),
+          h('div', { class: 'vs-row' }, [st(x, tr('rides'), 'n', num), st(x, tr('revenue'), 'rev', eur), st(x, tr('profit'), 'prof', eur)]),
+          x.lf.pc !== null ? h('div', { class: 'pay pay-lg' }, [payBar(x.lf), h('b', { text: apct(x.lf.pc) })]) : null,
+          qa(tr('q_pay1'), pa[0], pa[1]),
+          x.ds.length ? h('div', { class: 'chips' }, [chip(x.ds[0])]) : null
+        ])
+      ]);
+    }).concat([h('li', { class: 'vcard vadd' }, [h('button', { type: 'button', class: 'vadd-b', onclick: addVeh }, [ico('plus'), tr('add_vehicle')])])])));
+  }
+
+  function vehPage(v) {
+    var t0 = today();
+    var hh = h('h1', { text: v.name || tr('not_set') }), meta = h('p', { class: 'muted vh-m', text: metaTxt(v) }), docBox = h('div', { class: 'vh-docs' });
+    var paintDocs = function () {
+      var ds = docSt(v, today()), a = docAns(ds);
+      docBox.textContent = '';
+      docBox.appendChild(qa(tr('q_docs'), a[0], a[1]));
+      if (ds.length) docBox.appendChild(h('div', { class: 'chips' }, ds.map(chip)));
+    };
+    paintDocs();
+    main.appendChild(h('a', { class: 'back', href: '#veh' }, [ico('back'), tr('back_veh')]));
+    main.appendChild(h('section', { class: 'card vh' }, [
+      h('div', { class: 'vh-ph' }, [vimg(v, 'vh-img', v.name, true)]),
+      h('div', { class: 'vh-b' }, [h('p', { class: 'vh-k' }, [vdot(v), tr(v.kind || 'sedan')]), hh, meta, docBox,
+        h('div', { class: 'card-a' }, [h('button', { class: 'btn btn-ghost', type: 'button', onclick: function () {
+          var e = document.getElementById('v-edit'); if (e) e.scrollIntoView({ block: 'start' });
+          var f = document.getElementById('v-name'); if (f) f.focus({ preventScroll: true });
+        } }, [ico('st'), tr('edit_v')]), incBtn(v.id), costBtn(v.id)])])
+    ]));
+    var R = finBase(null), T = finTiles(R), C = T.C;
+    var km = kmOf(C.bk), Xkm = R.all ? kmOf(T.X.bk) : km, Ykm = T.Y ? kmOf(T.Y.bk) : 0;
+    var fl = S.vehicles.map(function (x) { var c = aggV(x.id, R.cr); return { prof: c.prof, km: kmOf(c.bk), days: daysOf(c.bk) }; });
+    var fk = fl.reduce(function (s, x) { return s + x.km; }, 0), fpk = fk ? fl.reduce(function (s, x) { return s + x.prof; }, 0) / fk : 0, pk = km ? C.prof / km : 0;
+    var nd = Math.max(1, Math.round((new Date(R.end + 'T00:00') - new Date(R.P[0] + 'T00:00')) / 864e5));
+    var days = daysOf(C.bk), fdays = fl.length ? fl.reduce(function (s, x) { return s + x.days; }, 0) / fl.length : 0;
+    var r = fpk ? (pk - fpk) / Math.abs(fpk) : 0, cmp = km && fpk && Math.abs(r) > 0.05;
+    main.appendChild(kpis([
+      { l: tr('km_l'), v: num(km) + ' ' + tr('km'), ctx: T.Y ? [dl(Xkm, Ykm), R.all ? tr('l12') : tf('prev', { v: num(Ykm) + ' ' + tr('km') })] : [], q: tr('q_km'), a: tf('a_km', { v: num(C.n ? km / C.n : 0) }), tone: 'info' },
+      { l: tr('perkm'), v: eur2(pk), ctx: [tr('profit') + ' / ' + tr('km')], q: tr('q_perkm'), a: cmp ? tf(r > 0 ? 'a_perkm_up' : 'a_perkm_down', { p: apct(r), f: eur2(fpk) }) : tf('a_perkm_eq', { f: eur2(fpk) }), tone: cmp ? (r > 0 ? 'good' : 'warn') : 'info' },
+      { l: tr('busy'), v: num(days) + ' / ' + num(nd), bar: days / nd, q: tr('q_busy'), a: tf('a_busy', { f: (Math.round(fdays * 10) / 10).toLocaleString(LOC[L]) + ' / ' + num(nd) }), tone: days >= fdays ? 'good' : 'warn' }
+    ]));
+    main.appendChild(h('div', { class: 'grid2' }, [chCard(), payCard(v, t0)]));
+    main.appendChild(h('div', { class: 'grid2' }, [costKCard(C), routesCard(C)]));
+    main.appendChild(ridesCard(v, t0));
+    main.appendChild(vehEdit(v, function () { hh.textContent = v.name || tr('not_set'); meta.textContent = metaTxt(v); var a = navEl.querySelector('a[data-v="' + v.id + '"] span'); if (a) a.textContent = v.name || tr('not_set'); }, paintDocs));
+  }
+  function payCard(v, t0) {
+    var lf = life(v, t0), a = payAns(lf);
+    return card(tr('pay_h'), [qa(tr('q_pay1'), a[0], a[1], true),
+      lf.pc !== null ? h('div', { class: 'pay pay-lg' }, [payBar(lf), h('b', { text: apct(lf.pc) })]) : null,
+      lf.pc !== null ? h('p', { class: 'muted', text: tf('pay_txt', { d: v.bought ? fdate(v.bought, { day: 'numeric', month: 'short', year: 'numeric' }) : '–', p: eur(v.purchase), e: eur(lf.net) }) }) : null]);
+  }
+  function costKCard(C) {
+    var by = {};
+    C.cs.forEach(function (c) { by[c.kind] = (by[c.kind] || 0) + c.amount; });
+    var d = Object.keys(by).map(function (k) { return { label: tr('c_' + k), v: by[k] }; });
+    if (C.com) d.push({ label: tr('commissions'), v: C.com });
+    d.sort(function (a, b) { return b.v - a.v; });
+    var tot = d.reduce(function (s, x) { return s + x.v; }, 0);
+    return card(tr('cost_by'), d.length ? [qa(tr('q_vck'), tf('a_vck', { k: d[0].label, p: pct(d[0].v / tot) }), 'info', true), hbars(d.slice(0, 8), eur, function (x) { return ' · ' + pct(x.v / tot); })]
+      : [qa(tr('q_vck'), tr('a_vck0'), 'info', true)]);
+  }
+  function routesCard(C) {
+    var by = {};
+    C.bk.forEach(function (x) {
+      var k = routeLabel(x.from === 'TGD' || x.from === 'TIV' ? x : { from: x.to, to: x.from }), o = by[k] || (by[k] = { label: k, v: 0, r: 0 });
+      o.v++; o.r += x.price || 0;
+    });
+    var d = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.v - a.v || b.r - a.r; });
+    return card(tr('top_r'), d.length ? [qa(tr('q_vr'), tf('a_vr', { r: d[0].label, p: pct(d[0].v / C.n), v: eur(d[0].r) }), 'info', true), hbars(d.slice(0, 6), num, function (x) { return ' · ' + eur(x.r); })]
+      : [h('p', { class: 'muted', text: tr('none') })]);
+  }
+  function ridesCard(v, t0) {
+    var mine = S.bookings.filter(function (b) { return b.vehicle === v.id; }), key = function (b) { return b.date + ' ' + b.time; };
+    var up = mine.filter(function (b) { return b.date >= t0 && b.status !== 'cancel'; }).sort(function (a, b) { return key(a) < key(b) ? -1 : 1; }).slice(0, 6);
+    var past = mine.filter(function (b) { return b.date < t0; }).sort(function (a, b) { return key(a) < key(b) ? 1 : -1; }).slice(0, 6);
+    var list = function (l) { return l.length ? h('ul', { class: 'rides' }, l.map(rideRow)) : h('p', { class: 'muted', text: tr('none') }); };
+    return card(tr('rides_v'), [h('h3', { class: 'sub-h', text: tr('r_up') }), list(up), h('h3', { class: 'sub-h', text: tr('r_past') }), list(past)]);
+  }
+  function vehEdit(v, paint, paintDocs) {
+    var timer, deb = function () { clearTimeout(timer); timer = setTimeout(function () { save(); }, 400); };
+    var txt = function (k, lab, cls, id) {
+      var el = h('input', { type: 'text', value: v[k] || '', id: id || null, autocomplete: 'off' });
+      el.addEventListener('input', function () { v[k] = el.value.trim(); paint(); deb(); });
+      return field(lab, el, cls);
+    };
+    var nm = function (k, lab, mn, mx, stp) {
+      var el = h('input', { type: 'number', min: mn, max: mx, step: stp || 1, inputmode: 'numeric', value: v[k] || '' });
+      el.addEventListener('input', function () { var x = Math.round(+el.value || 0); if (x > 0) v[k] = x; else delete v[k]; paint(); deb(); });
+      return field(lab, el);
+    };
+    var dt = function (k, lab) {
+      var el = h('input', { type: 'date', value: v[k] || '' });
+      el.addEventListener('change', function () { if (el.value) v[k] = el.value; else delete v[k]; paintDocs(); save(); });
+      return field(lab, el);
+    };
+    var sl = function (k, lab, opts) {
+      var el = sel(opts, v[k] || opts[0][0]);
+      el.addEventListener('change', function () { v[k] = el.value; paint(); save(); });
+      return field(lab, el);
+    };
+    var file = h('input', { type: 'file', accept: 'image/*', hidden: true });
+    file.addEventListener('change', function () {
+      var fl = file.files && file.files[0]; if (!fl) return;
+      shrink(fl, 1200, function (data) {
+        if (!data) { toast(tr('too_big')); return; }
+        var old = v.photo, od = v.nodef; v.photo = data; delete v.nodef;
+        if (save()) route(); else { if (old) v.photo = old; else delete v.photo; if (od) v.nodef = od; }
+      });
+    });
+    var has = !!vphoto(v);
+    var ph = h('div', { class: 'vph' }, [vimg(v, 'vph-img', v.name),
+      h('div', { class: 'card-a' }, [h('button', { class: 'btn btn-ghost', type: 'button', onclick: function () { file.click(); } }, [ico('cam'), tr(has ? 'v_ch_ph' : 'v_add_ph')]),
+        has ? h('button', { class: 'btn btn-ghost', type: 'button', text: tr('v_rm_ph'), onclick: function () { delete v.photo; v.nodef = true; save(); route(); } }) : null, file])]);
+    return h('section', { class: 'card', id: 'v-edit' }, [h('h2', { text: tr('v_edit') }), ph,
+      h('div', { class: 'fgrid' }, [txt('name', tr('v_name'), 'wide', 'v-name'), txt('plate', tr('plate')),
+        sl('kind', tr('type'), CARS.map(function (c) { return [c, tr(c)]; })), nm('seats', tr('seats'), 1, 60), nm('year', tr('v_year'), 1990, 2035),
+        sl('fuel', tr('fuel_t'), FUELS.map(function (f) { return [f, tr('f_' + f)]; })), nm('purchase', tr('purchase'), 0, 500000, 100), dt('bought', tr('bought'))]),
+      h('h3', { class: 'sub-h', text: tr('docs_h') }),
+      h('div', { class: 'fgrid' }, [dt('reg', tr('reg')), dt('ins', tr('ins')), dt('svc', tr('svc'))]),
+      h('div', { class: 'card-a v-del' }, [h('button', { class: 'btn btn-ghost danger', type: 'button', text: tr('del_veh'), onclick: function () {
+        if (!window.confirm(tr('del_veh_q'))) return;
+        S.vehicles.splice(S.vehicles.indexOf(v), 1); save(tr('deleted'));
+        history.replaceState(null, '', '#veh'); shell();
+      } })])]);
+  }
+
   function dlgShell(title, fields, onSave, extra) {
     var dlg = h('dialog', { class: 'dlg', 'aria-labelledby': 'dlg-h' }), warn = h('p', { class: 'warn-t', role: 'alert' });
     var form = h('form', { method: 'dialog', novalidate: true, onsubmit: function (ev) { ev.preventDefault(); if (onSave(warn) !== false) { dlg.close(); route(); } } }, [
@@ -1068,9 +1441,9 @@
     return dlg;
   }
   function vehOpts(none) { return [['', tr(none)]].concat(S.vehicles.map(function (v) { return [v.id, v.name + (v.plate ? ' · ' + v.plate : '')]; })); }
-  function costDlg() {
+  function costDlg(vid) {
     var photo = '', prev = h('span', { class: 'ph-prev' });
-    var f = { vehicle: sel(vehOpts('gen_cost'), S.vehicles[0] ? S.vehicles[0].id : ''), kind: sel(KINDS.map(function (k) { return [k, tr('c_' + k)]; }), 'fuel'),
+    var f = { vehicle: sel(vehOpts('gen_cost'), vid !== undefined ? vid : (S.vehicles[0] ? S.vehicles[0].id : '')), kind: sel(KINDS.map(function (k) { return [k, tr('c_' + k)]; }), 'fuel'),
       date: h('input', { type: 'date', value: today(), required: true }), amount: h('input', { type: 'number', min: '1', step: '1', inputmode: 'numeric', required: true }), note: h('input', { type: 'text' }) };
     var file = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'sr', id: 'ph-in' });
     var phRow = h('div', { class: 'ph-row' }, [h('label', { class: 'btn btn-ghost', for: 'ph-in', text: tr('photo') }), file, prev]);
@@ -1084,24 +1457,16 @@
     }, phRow);
     file.addEventListener('change', function () {
       var fl = file.files && file.files[0]; if (!fl) return;
-      var rd = new FileReader(), img = new Image();
-      rd.onload = function () {
-        img.onload = function () {
-          var wd = Math.min(900, img.width), ht = Math.round(img.height * wd / img.width), cv = document.createElement('canvas');
-          cv.width = wd; cv.height = ht; cv.getContext('2d').drawImage(img, 0, 0, wd, ht);
-          var data = cv.toDataURL('image/jpeg', 0.7);
-          if (data.length > 400000) { prev.textContent = tr('too_big'); return; }
-          photo = data; prev.textContent = '';
-          prev.appendChild(h('img', { src: data, alt: tr('photo'), width: '64', height: String(Math.round(64 * ht / wd)) }));
-        };
-        img.src = rd.result;
-      };
-      rd.readAsDataURL(fl);
+      shrink(fl, 900, function (data, wd, ht) {
+        if (!data) { prev.textContent = tr('too_big'); return; }
+        photo = data; prev.textContent = '';
+        prev.appendChild(h('img', { src: data, alt: tr('photo'), width: '64', height: String(Math.round(64 * ht / wd)) }));
+      });
     });
     return dlg;
   }
-  function incDlg() {
-    var f = { vehicle: sel(vehOpts('inc_nocar'), ''), kind: sel(INCK.map(function (k) { return [k, tr('i_' + k)]; }), 'tour'),
+  function incDlg(vid) {
+    var f = { vehicle: sel(vehOpts('inc_nocar'), vid || ''), kind: sel(INCK.map(function (k) { return [k, tr('i_' + k)]; }), 'tour'),
       date: h('input', { type: 'date', value: today(), required: true }), amount: h('input', { type: 'number', min: '1', step: '1', inputmode: 'numeric', required: true }), note: h('input', { type: 'text' }) };
     dlgShell(tr('add_inc'), [field(tr('vehicle'), f.vehicle), field(tr('kind'), f.kind), field(tr('date'), f.date), field(tr('amount') + ' €', f.amount), field(tr('notes'), f.note, 'wide')], function (w) {
       var a = Math.round(+f.amount.value || 0); if (a <= 0) { w.textContent = tr('amount_need'); f.amount.focus(); return false; }
@@ -1185,15 +1550,9 @@
     var wa = h('input', { type: 'tel', value: S.settings.wa || '', placeholder: '+382 …', oninput: function (ev) { S.settings.wa = ev.target.value.trim(); deb(); } });
     var em = h('input', { type: 'email', value: S.settings.email || '', oninput: function (ev) { S.settings.email = ev.target.value.trim(); deb(); } });
     main.appendChild(card(null, [field(tr('wa_set'), wa, 'wide'), h('p', { class: 'muted', text: tr('wa_help') }), field(tr('mail_set'), em, 'wide')]));
-    main.appendChild(card(tr('vehicles'), [h('ul', { class: 'edit-list' }, S.vehicles.map(function (v) {
-      return h('li', null, [
-        field(tr('car'), h('input', { type: 'text', value: v.name, oninput: function (ev) { v.name = ev.target.value; deb(); } }), 'grow'),
-        field(tr('plate'), h('input', { type: 'text', value: v.plate, oninput: function (ev) { v.plate = ev.target.value; deb(); } })),
-        field(tr('type'), sel([['sedan', tr('sedan')], ['minivan', tr('minivan')]], v.kind, { onchange: function (ev) { v.kind = ev.target.value; deb(); } })),
-        field(tr('purchase'), h('input', { type: 'number', min: '0', step: '100', inputmode: 'numeric', value: v.purchase || '', oninput: function (ev) { v.purchase = Math.max(0, Math.round(+ev.target.value || 0)); deb(); } })),
-        field(tr('bought'), h('input', { type: 'date', value: v.bought || '', onchange: function (ev) { v.bought = ev.target.value; deb(); } }))
-      ]);
-    })), h('button', { class: 'btn btn-ghost', type: 'button', text: tr('add_vehicle'), onclick: function () { S.vehicles.push({ id: 'v' + Date.now().toString(36), name: '', plate: '', kind: 'sedan' }); save(); route(); } })]));
+    main.appendChild(card(tr('vehicles'), [h('ul', { class: 'vlinks' }, S.vehicles.map(function (v) {
+      return h('li', null, [h('a', { href: '#veh/' + v.id }, [vdot(v), h('span', { class: 'vl-t' }, [h('b', { text: v.name || tr('not_set') }), h('small', { text: metaTxt(v) })]), ico('right')])]);
+    })), h('button', { class: 'btn btn-ghost', type: 'button', text: tr('add_vehicle'), onclick: addVeh })]));
     main.appendChild(card(tr('partners'), [h('ul', { class: 'edit-list' }, S.partners.map(function (p) {
       return h('li', null, [
         field(tr('partner'), h('input', { type: 'text', value: p.name, oninput: function (ev) { p.name = ev.target.value; deb(); } }), 'grow'),
@@ -1206,6 +1565,7 @@
     } }));
   };
 
+  if (B.bg) document.body.style.setProperty('--bgimg', 'url("' + B.bg + '")');
   function start() {
     var inside = false;
     try { inside = sessionStorage.getItem('tp-admin-in') === '1'; } catch (e) {}
