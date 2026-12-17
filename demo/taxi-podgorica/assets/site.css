@@ -59,8 +59,15 @@ p{margin:0 0 1em}
 .seg span{display:flex;align-items:center;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:.9375rem;font-weight:500;line-height:1.25}
 .seg input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
 .seg input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
-.row2,.row3{display:grid;gap:14px}
-@media (min-width:600px){.row2{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr 1fr}}
+.row2,.row3{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.row3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row3>[data-f=flight]{grid-column:1/-1}
+@media (min-width:600px){.row2{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:repeat(3,minmax(0,1fr))}.row3>[data-f=flight]{grid-column:auto}.row3:has(>[data-f=flight][hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fld{min-width:0}
+input[type=date],input[type=time]{display:block;min-width:0;max-width:100%}
+@supports (-webkit-touch-callout:none){input[type=date],input[type=time]{-webkit-appearance:none;appearance:none}}
+::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+.hint{margin:-4px 0 0;font-size:.875rem;color:var(--muted)}
 .quote .row2{grid-template-columns:1fr}
 select,input[type=text],input[type=tel],input[type=email],input[type=date],input[type=time],input[type=number],textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid #BDB6AA;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:1rem}
 textarea{min-height:96px;resize:vertical}

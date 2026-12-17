@@ -20,8 +20,12 @@
       date: 'Datum', time: 'Vrijeme', route: 'Ruta', from: 'Polazak', to: 'Odredište', car: 'Vozilo', pax: 'Putnici', client: 'Klijent', name: 'Ime i prezime', phone: 'Telefon',
       flight: 'Let', price: 'Cijena', source: 'Izvor', partner: 'Partner', commission: 'Provizija', vehicle: 'Auto', notes: 'Napomena', ret: 'Sa povratkom',
       add_bk: 'Nova rezervacija', edit_bk: 'Rezervacija', save: 'Sačuvaj', close: 'Zatvori', del: 'Obriši', wa: 'WhatsApp klijentu', more: 'Prikaži još',
-      count: '{n} rezervacija · {sum}', sedan: 'Sedan', minivan: 'Minivan', bus: 'Kombi / bus', other: 'Druga adresa', no_partner: 'Bez partnera', not_set: 'Nije dodijeljeno',
+      count: '{n} rezervacija · {sum}', sedan: 'Sedan', minivan: 'Minivan', bus: 'Autobus', other: 'Druga adresa', no_partner: 'Bez partnera', not_set: 'Nije dodijeljeno',
       from_site: 'Sa sajta', saved: 'Sačuvano', deleted: 'Obrisano', del_q: 'Obrisati ovu rezervaciju?',
+      minibus: 'Minibus', hr: 'h', fix_h: 'Fiksne cijene od aerodroma', calc_h: 'Kalkulator cijene', calc_p: 'Izaberite relaciju i vozilo: ovo je cijena koju gost vidi na sajtu.',
+      tar_h: 'Tarifa za ostale relacije', tar_p: 'Važi za svaku relaciju koje nema u listi fiksnih cijena, i za minibus i autobus. Zato sajt uvijek pokazuje cijenu, nikad „na upit“.',
+      t_start: 'Polazak €', t_km: '€ po km', t_min: 'Minimum €', t_round: 'Zaokruži na', c_fixed: 'Fiksna cijena iz liste ispod.', c_tar: 'Po tarifi: {b} + {km} km × {k} = {raw}',
+      c_rnd: 'zaokruženo na {p}', c_min: 'manje od minimuma, uzima se {p}', c_est: 'Razdaljina je procjena preko aerodroma.', c_add: 'Dodaj u fiksne cijene', c_same: 'Izaberite dva različita mjesta.', c_added: 'Dodato u fiksne cijene',
       pr_p: 'Cijena je za cijelo vozilo, u jednom smjeru. Izmjena se odmah vidi u cjenovniku, kalkulatoru i formi za rezervaciju.',
       dest: 'Destinacija', km: 'km', min: 'min', on_site: 'Na sajtu', remove: 'Ukloni', add_route: 'Dodaj rutu', new_place: 'Novo mjesto…', place_name: 'Naziv mjesta', add: 'Dodaj', see_prices: 'Pogledaj cjenovnik na sajtu',
       md_p: 'Zamijenite fotografiju i ona se odmah pojavi na sajtu. Najbolje je horizontalna fotografija, najmanje 1200 px širine.', replace: 'Zamijeni', restore: 'Vrati staru', changed: 'Izmijenjeno',
@@ -50,8 +54,12 @@
       date: 'Date', time: 'Time', route: 'Route', from: 'From', to: 'To', car: 'Vehicle', pax: 'Passengers', client: 'Client', name: 'Full name', phone: 'Phone',
       flight: 'Flight', price: 'Price', source: 'Source', partner: 'Partner', commission: 'Commission', vehicle: 'Car', notes: 'Note', ret: 'Return trip',
       add_bk: 'New booking', edit_bk: 'Booking', save: 'Save', close: 'Close', del: 'Delete', wa: 'WhatsApp the client', more: 'Show more',
-      count: '{n} bookings · {sum}', sedan: 'Sedan', minivan: 'Minivan', bus: 'Van / bus', other: 'Other address', no_partner: 'No partner', not_set: 'Not assigned',
+      count: '{n} bookings · {sum}', sedan: 'Sedan', minivan: 'Minivan', bus: 'Bus', other: 'Other address', no_partner: 'No partner', not_set: 'Not assigned',
       from_site: 'From the site', saved: 'Saved', deleted: 'Deleted', del_q: 'Delete this booking?',
+      minibus: 'Minibus', hr: 'h', fix_h: 'Fixed airport prices', calc_h: 'Price calculator', calc_p: 'Pick a route and a car: this is the price a guest sees on the site.',
+      tar_h: 'Tariff for all other routes', tar_p: 'Applies to every route that is not in the fixed price list, and to minibuses and buses. So the site always shows a price, never “on request”.',
+      t_start: 'Start €', t_km: '€ per km', t_min: 'Minimum €', t_round: 'Round to', c_fixed: 'Fixed price from the list below.', c_tar: 'By tariff: {b} + {km} km × {k} = {raw}',
+      c_rnd: 'rounded to {p}', c_min: 'below the minimum, so {p}', c_est: 'Distance estimated via the airport.', c_add: 'Add to fixed prices', c_same: 'Choose two different places.', c_added: 'Added to fixed prices',
       pr_p: 'Price per vehicle, one way. A change shows right away in the price list, the calculator and the booking form.',
       dest: 'Destination', km: 'km', min: 'min', on_site: 'On site', remove: 'Remove', add_route: 'Add a route', new_place: 'New place…', place_name: 'Place name', add: 'Add', see_prices: 'See the price list on the site',
       md_p: 'Replace a photo and it appears on the site right away. A landscape photo at least 1200 px wide works best.', replace: 'Replace', restore: 'Restore old', changed: 'Changed',
@@ -80,8 +88,12 @@
       date: 'Дата', time: 'Время', route: 'Маршрут', from: 'Откуда', to: 'Куда', car: 'Машина', pax: 'Пассажиры', client: 'Клиент', name: 'Имя и фамилия', phone: 'Телефон',
       flight: 'Рейс', price: 'Цена', source: 'Источник', partner: 'Партнёр', commission: 'Комиссия', vehicle: 'Авто', notes: 'Заметка', ret: 'С обратной дорогой',
       add_bk: 'Новая бронь', edit_bk: 'Бронь', save: 'Сохранить', close: 'Закрыть', del: 'Удалить', wa: 'WhatsApp клиенту', more: 'Показать ещё',
-      count: '{n} броней · {sum}', sedan: 'Седан', minivan: 'Минивэн', bus: 'Микроавтобус', other: 'Другой адрес', no_partner: 'Без партнёра', not_set: 'Не назначено',
+      count: '{n} броней · {sum}', sedan: 'Седан', minivan: 'Минивэн', bus: 'Автобус', other: 'Другой адрес', no_partner: 'Без партнёра', not_set: 'Не назначено',
       from_site: 'С сайта', saved: 'Сохранено', deleted: 'Удалено', del_q: 'Удалить эту бронь?',
+      minibus: 'Микроавтобус', hr: 'ч', fix_h: 'Фиксированные цены от аэропорта', calc_h: 'Калькулятор цены', calc_p: 'Выберите маршрут и машину: это цена, которую гость увидит на сайте.',
+      tar_h: 'Тариф для остальных маршрутов', tar_p: 'Действует для любого маршрута, которого нет в списке фиксированных цен, а также для микроавтобуса и автобуса. Поэтому сайт всегда показывает цену, а не «по запросу».',
+      t_start: 'Посадка €', t_km: '€ за км', t_min: 'Минимум €', t_round: 'Округлять до', c_fixed: 'Фиксированная цена из списка ниже.', c_tar: 'По тарифу: {b} + {km} км × {k} = {raw}',
+      c_rnd: 'округлено до {p}', c_min: 'меньше минимума, берём {p}', c_est: 'Расстояние оценено через аэропорт.', c_add: 'Добавить в фиксированные цены', c_same: 'Выберите два разных места.', c_added: 'Добавлено в фиксированные цены',
       pr_p: 'Цена за машину в одну сторону. Изменение сразу видно в прайсе, калькуляторе и форме брони.',
       dest: 'Направление', km: 'км', min: 'мин', on_site: 'На сайте', remove: 'Убрать', add_route: 'Добавить маршрут', new_place: 'Новое место…', place_name: 'Название места', add: 'Добавить', see_prices: 'Посмотреть прайс на сайте',
       md_p: 'Замените фото, и оно сразу появится на сайте. Лучше всего горизонтальное фото шириной от 1200 px.', replace: 'Заменить', restore: 'Вернуть старое', changed: 'Изменено',
@@ -529,6 +541,8 @@
     draw();
   };
 
+  var CARS = ['sedan', 'minivan', 'minibus', 'bus'], RANGE = { sedan: '1–4', minivan: '5–8', minibus: '9–19', bus: '20–52' }, AIR = B.air || ['TGD', 'TIV'];
+  function durTxt(m) { var hh = Math.floor(m / 60), mm = m % 60; return (hh ? hh + ' ' + tr('hr') + (mm ? ' ' : '') : '') + (mm || !hh ? mm + ' ' + tr('min') : ''); }
   function placeOpts() {
     var o = [['TGD', place('TGD')], ['TIV', place('TIV')]];
     Object.keys(B.names).concat(Object.keys(S.names || {})).forEach(function (k) { o.push([k, place(k)]); });
@@ -541,7 +555,7 @@
     var f = {
       date: h('input', { type: 'date', value: x.date, required: true }), time: h('input', { type: 'time', value: x.time, required: true }),
       from: sel(placeOpts(), x.from), to: sel(placeOpts(), x.to),
-      car: sel([['sedan', tr('sedan')], ['minivan', tr('minivan')], ['bus', tr('bus')]], x.car), pax: h('input', { type: 'number', min: '1', max: '60', value: x.pax }),
+      car: sel(CARS.map(function (c) { return [c, tr(c) + ' ' + RANGE[c]]; }), x.car), pax: h('input', { type: 'number', min: '1', max: '60', value: x.pax }),
       flight: h('input', { type: 'text', value: x.flight || '' }), name: h('input', { type: 'text', value: x.name || '', required: true, autocomplete: 'off' }),
       phone: h('input', { type: 'tel', value: x.phone || '', autocomplete: 'off' }), email: h('input', { type: 'email', value: x.email || '', autocomplete: 'off' }),
       price: h('input', { type: 'number', min: '0', step: '1', value: x.price || 0 }),
@@ -552,12 +566,15 @@
       ret: h('input', { type: 'checkbox', checked: x.ret }), notes: h('textarea', { rows: '2' })
     };
     f.notes.value = x.notes || '';
+    var flF;
     var autoPrice = function () {
-      var list = S.routes[f.from.value] || S.routes[f.to.value] || [], other = S.routes[f.from.value] ? f.to.value : f.from.value;
-      var r = list.find(function (y) { return y[0] === other; });
-      if (r && f.car.value !== 'bus') f.price.value = (f.car.value === 'minivan' ? r[2] : r[1]) * (f.ret.checked ? 2 : 1);
+      var q = TPS.quote(S, f.from.value, f.to.value, f.car.value);
+      if (q) f.price.value = q.price * (f.ret.checked ? 2 : 1);
     };
+    var airF = function () { if (flF) flF.hidden = AIR.indexOf(f.from.value) < 0 && !f.flight.value; };
+    f.pax.addEventListener('change', function () { f.car.value = TPS.carOf(+f.pax.value || 1); autoPrice(); });
     ['from', 'to', 'car', 'ret'].forEach(function (k) { f[k].addEventListener('change', autoPrice); });
+    f.from.addEventListener('change', airF);
     var dlg = h('dialog', { class: 'dlg', 'aria-labelledby': 'dlg-h' });
     var digits = (x.phone || '').replace(/\D/g, '');
     var form = h('form', { method: 'dialog', onsubmit: function (ev) {
@@ -573,7 +590,7 @@
       h('div', { class: 'dlg-h' }, [h('h2', { id: 'dlg-h', text: tr('edit_bk') + (x.id ? ' ' + x.id : '') }), x.site ? h('span', { class: 'pill pill-new', text: tr('from_site') }) : null]),
       h('div', { class: 'fgrid' }, [
         field(tr('date'), f.date), field(tr('time'), f.time), field(tr('from'), f.from), field(tr('to'), f.to),
-        field(tr('car'), f.car), field(tr('pax'), f.pax), field(tr('flight'), f.flight), field(tr('price') + ' €', f.price),
+        field(tr('car'), f.car), field(tr('pax'), f.pax), flF = field(tr('flight'), f.flight), field(tr('price') + ' €', f.price),
         field(tr('name'), f.name), field(tr('phone'), f.phone), field(tr('email'), f.email), field(tr('status'), f.status),
         field(tr('vehicle'), f.vehicle), field(tr('source'), f.source), field(tr('partner'), f.partner),
         h('label', { class: 'chk' }, [f.ret, tr('ret')]), field(tr('notes'), f.notes, 'wide')
@@ -594,8 +611,68 @@
     dlg.appendChild(form);
     dlg.addEventListener('close', function () { dlg.remove(); });
     document.body.appendChild(dlg);
+    airF();
     dlg.showModal();
     if (isNew) autoPrice();
+  }
+
+  var cq = { a: 'niksic', b: 'herceg-novi', car: 'sedan', ret: false };
+  function calcCard() {
+    var opts = placeOpts().filter(function (o) { return o[0] !== 'other'; });
+    var A = sel(opts, cq.a), Z = sel(opts, cq.b), C = sel(CARS.map(function (c) { return [c, tr(c) + ' ' + RANGE[c]]; }), cq.car);
+    var R = h('input', { type: 'checkbox', checked: cq.ret });
+    var big = h('p', { class: 'calc-p' }), meta = h('p', { class: 'calc-m' }), how = h('p', { class: 'calc-how' });
+    var addB = h('button', { class: 'btn btn-sm', type: 'button', text: tr('c_add') });
+    var last = null;
+    function upd() {
+      cq = { a: A.value, b: Z.value, car: C.value, ret: R.checked };
+      var q = TPS.quote(S, cq.a, cq.b, cq.car), m = cq.ret ? 2 : 1;
+      last = q; addB.hidden = true;
+      if (!q) { big.textContent = '–'; meta.textContent = ''; how.textContent = tr('c_same'); return; }
+      big.textContent = eur(q.price * m);
+      meta.textContent = '≈ ' + q.km + ' ' + tr('km') + ' · ' + durTxt(q.min) + (m > 1 ? ' · ' + tr('ret').toLowerCase() + ' ×2' : '');
+      if (q.fixed) { how.textContent = tr('c_fixed'); return; }
+      var rounded = Math.round(q.raw / q.round) * q.round;
+      how.textContent = tr('c_tar').replace('{b}', eur(q.base)).replace('{km}', q.km).replace('{k}', eur2(q.perKm)).replace('{raw}', eur2(q.raw)) + ', ' +
+        (rounded < q.minP ? tr('c_min') : tr('c_rnd')).replace('{p}', eur(q.price)) + '.' + (q.est ? ' ' + tr('c_est') : '');
+      addB.hidden = !(S.routes[cq.a] || S.routes[cq.b]) || (cq.car !== 'sedan' && cq.car !== 'minivan');
+    }
+    addB.addEventListener('click', function () {
+      if (!last) return;
+      var ap = S.routes[cq.a] ? cq.a : cq.b, other = ap === cq.a ? cq.b : cq.a, list = S.routes[ap];
+      var ps = TPS.quote(S, ap, other, 'sedan'), pm = TPS.quote(S, ap, other, 'minivan');
+      var r = list.find(function (y) { return y[0] === other; });
+      if (r) { r[1] = r[1] || ps.price; r[2] = r[2] || pm.price; r[3] = r[3] || last.km; r[4] = r[4] || last.min; r[5] = 1; }
+      else list.push([other, ps.price, pm.price, last.km, last.min, 1]);
+      prAir = ap; save(tr('c_added')); route();
+    });
+    [A, Z, C, R].forEach(function (x) { x.addEventListener('change', upd); });
+    upd();
+    return { upd: upd, el: card(tr('calc_h'), [
+      h('p', { class: 'muted', text: tr('calc_p') }),
+      h('div', { class: 'calc-f' }, [field(tr('from'), A), field(tr('to'), Z), field(tr('car'), C), h('label', { class: 'chk' }, [R, tr('ret')])]),
+      h('div', { class: 'calc-r', 'aria-live': 'polite' }, [big, meta, how, addB])
+    ], 'calc') };
+  }
+  function tarCard(onCh) {
+    var T = S.tariff, timer, cols = ['t_start', 't_km', 't_min'];
+    var rows = CARS.map(function (c) {
+      return h('tr', null, [h('th', { scope: 'row', text: tr(c) + ' ' + RANGE[c] })].concat(cols.map(function (k, i) {
+        return h('td', { 'data-l': tr(k) }, [h('input', { type: 'number', min: '0', step: i === 1 ? '0.05' : '1', inputmode: 'decimal', value: T[c][i], 'aria-label': tr(c) + ', ' + tr(k), oninput: function (ev) {
+          T[c][i] = Math.max(0, +ev.target.value || 0); onCh(); clearTimeout(timer); timer = setTimeout(function () { save(); }, 400);
+        } })]);
+      })));
+    });
+    var rd = sel([['1', '1 €'], ['5', '5 €'], ['10', '10 €']], T.round);
+    rd.addEventListener('change', function () { T.round = +rd.value; onCh(); save(); });
+    return card(tr('tar_h'), [
+      h('p', { class: 'muted', text: tr('tar_p') }),
+      h('div', { class: 'tw' }, [h('table', { class: 'tbl tbl-tar' }, [
+        h('thead', null, [h('tr', null, [tr('car'), tr('t_start'), tr('t_km'), tr('t_min')].map(function (x) { return h('th', { scope: 'col', text: x }); }))]),
+        h('tbody', null, rows)
+      ])]),
+      field(tr('t_round'), rd, 'rd')
+    ], 'tar');
   }
 
   var prAir = 'TGD';
@@ -624,6 +701,9 @@
     var nm = h('input', { type: 'text', placeholder: tr('place_name') });
     var nmF = field(tr('place_name'), nm); nmF.hidden = pick.value !== '+';
     pick.addEventListener('change', function () { nmF.hidden = pick.value !== '+'; });
+    var calc = calcCard();
+    main.appendChild(h('div', { class: 'pr-top' }, [calc.el, tarCard(calc.upd)]));
+    main.appendChild(h('h2', { class: 'sec-h', text: tr('fix_h') }));
     main.appendChild(h('div', { class: 'head-row' }, [seg, h('a', { href: B.site[L] + 'prices/', target: '_blank', rel: 'noopener', text: tr('see_prices') })]));
     main.appendChild(h('p', { class: 'muted', text: tr('pr_p') }));
     main.appendChild(h('div', { class: 'tw' }, [h('table', { class: 'tbl tbl-pr' }, [
