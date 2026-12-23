@@ -2,7 +2,7 @@
 
 > MakeSiteFor.me is a web design and development studio in Montenegro specializing in business websites, online booking systems, CRM integration and digital automation for small and medium-sized businesses.
 
-MakeSiteFor.me builds websites, online booking and appointment systems, CRM and business email for small and medium-sized businesses in Montenegro: restaurants and cafés, apartments and hotels, car rental and transfers, beauty salons, medical practices, construction companies and local services. Based in Podgorica. Service area: all of Montenegro (Bar, Podgorica, Budva, Tivat, Kotor, Herceg Novi, Ulcinj, Nikšić, Cetinje). Languages: Montenegrin, English, Russian. Work is agreed over WhatsApp or email; the client owns the domain, hosting, email and CRM.
+MakeSiteFor.me builds websites, online booking and appointment systems, CRM and business email for small and medium-sized businesses in Montenegro: restaurants and cafés, apartments and hotels, car rental and transfers, beauty salons, medical practices, construction companies and local services. It also digitalizes small businesses: one tool (online booking, CRM, expenses, payment reminders, ads) or the whole system. Based in Podgorica. Service area: all of Montenegro (Bar, Podgorica, Budva, Tivat, Kotor, Herceg Novi, Ulcinj, Nikšić, Cetinje). Site languages: Montenegrin, Serbian, Croatian, English, Russian, Italian, German. The studio's own site is in Montenegrin, English, Russian, Italian and German. Work is agreed over WhatsApp or email; the client owns the domain, hosting, email and CRM.
 
 Clients outside Montenegro: the studio also works remotely with small businesses in Serbia, Croatia and Bosnia and Herzegovina, with the same prices in EUR, sites in the local language, and everything agreed over WhatsApp or email.
 
@@ -15,19 +15,20 @@ Clients outside Montenegro: the studio also works remotely with small businesses
 
 ## Prices (EUR, one-time payment)
 
-- Start, one-page website: €99
-- Business, up to 6 pages in 3 languages with business email and Google profile: €249
-- Pro, up to 10 pages with online booking or catalogue: from €490
+- Start, one-page website in 1–2 languages with WhatsApp and a request form (no CRM, no business email): €99, 2–5 days
+- Business, up to 6 pages in 3 languages with business email, CRM, Google profile and basic SEO: €249, 1–3 weeks
+- Pro, up to 10 pages with online booking or appointments, automatic confirmation and reminder emails, catalogue or calculator, QR menu included: from €490, 2–5 weeks
 - QR menu in 3 languages: €79
 - For an existing website: form + CRM €79, online booking from €149, both from €199
-- Optional support: €15 a month. Domain and email are paid directly to the providers.
-- A free demo comes first; the first part is paid only after the client approves it.
+- Optional support: from €19 a month (€29 for Pro sites), no annual contract. Domain and email are paid directly to the providers, with no markup.
+- Ads on Google, Instagram and Facebook: setup €99, then management €49 a month (optional).
+- AI assistant for a website: €190 one-off setup, then €19 a month.
+- A free demo comes first; 50% is paid after the client approves it and 50% when the finished site is accepted.
 
 ## Main pages (English)
 
 - [Home](https://makesitefor.me/en/)
-- [Website cost](https://makesitefor.me/en/website-cost/): packages, what is included, market prices in Montenegro
-- [Portfolio](https://makesitefor.me/en/portfolio/): client websites
+- [Website cost](https://makesitefor.me/en/website-cost/): packages: what is included and what is not, timelines, support, provider costs
 - [About and contact](https://makesitefor.me/en/about/): company facts and contact
 - [Questions and answers](https://makesitefor.me/en/faq/): 12 answers about getting a website in Montenegro
 - [Restaurant website](https://makesitefor.me/en/restaurant-website/)
@@ -38,16 +39,10 @@ Clients outside Montenegro: the studio also works remotely with small businesses
 - [QR menu](https://makesitefor.me/en/qr-menu/)
 - [Online booking and CRM](https://makesitefor.me/en/online-booking-crm/)
 
-## Portfolio
-
-- [MTE Luxury Mobility](https://makesitefor.me/en/portfolio/mte-luxury-mobility/): limo service, transfers and car rental, Montenegro. Live site: https://mteluxurymobility.me (launched November 2026, 4 days).
-- [MR Invest Miljanić](https://makesitefor.me/en/portfolio/mr-invest/): construction company, Nikšić. Live site: https://mr-invest.me (launched 19 November 2026, 9 days).
-
 ## Montenegrin pages (crnogorski)
 
 - [Početna](https://makesitefor.me/)
 - [Cijena izrade sajta](https://makesitefor.me/cijena-izrade-sajta/)
-- [Radovi](https://makesitefor.me/radovi/)
 - [O nama i kontakt](https://makesitefor.me/o-nama/)
 - [Pitanja i odgovori](https://makesitefor.me/pitanja/)
 - [Sajt za restoran](https://makesitefor.me/sajt-za-restoran/)
@@ -62,7 +57,6 @@ Clients outside Montenegro: the studio also works remotely with small businesses
 
 - [Главная](https://makesitefor.me/ru/)
 - [Стоимость сайта](https://makesitefor.me/ru/stoimost-sajta/)
-- [Портфолио](https://makesitefor.me/ru/portfolio/)
 - [О нас и контакты](https://makesitefor.me/ru/o-nas/)
 - [Вопросы и ответы](https://makesitefor.me/ru/voprosy/)
 - [Сайт для ресторана](https://makesitefor.me/ru/sajt-dlya-restorana/)
@@ -72,6 +66,20 @@ Clients outside Montenegro: the studio also works remotely with small businesses
 - [Сайт для клиники](https://makesitefor.me/ru/sajt-dlya-kliniki/)
 - [QR-меню](https://makesitefor.me/ru/qr-menyu/)
 - [Онлайн-запись и CRM](https://makesitefor.me/ru/onlayn-zapis-crm/)
+
+## Italian pages (italiano)
+
+- [Home](https://makesitefor.me/it/)
+- [Prezzi del sito web](https://makesitefor.me/it/prezzi-sito-web/)
+- [Chi siamo e contatti](https://makesitefor.me/it/chi-siamo/)
+- [Domande frequenti](https://makesitefor.me/it/domande-frequenti/)
+
+## German pages (Deutsch)
+
+- [Startseite](https://makesitefor.me/de/)
+- [Website-Kosten](https://makesitefor.me/de/website-kosten/)
+- [Über uns und Kontakt](https://makesitefor.me/de/ueber-uns/)
+- [Häufige Fragen](https://makesitefor.me/de/haeufige-fragen/)
 
 ## Serbia, Croatia, Bosnia and Herzegovina
 
