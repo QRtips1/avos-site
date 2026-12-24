@@ -2,11 +2,11 @@
 
 > MakeSiteFor.me is a small web studio from Podgorica, Montenegro. It builds business websites, online booking, CRM and business email, and digitalizes small businesses (one tool or the whole system), in Montenegro, Serbia, Croatia and Bosnia and Herzegovina, with sites in Montenegrin, Serbian, Croatian, English, Russian, Italian and German.
 
-## Website prices and what each package includes
+## How much a website costs: prices and what each package includes
 
 URL: https://makesitefor.me/en/website-cost/
 
-A website costs from €99 to €490 and up. Below, for each package: what’s included, what isn’t and how long it takes. You pay for the build once.
+A one-page website costs from €99, a company website in three languages from €249, and a website with online booking from €490. Below, for each package: what’s included, what isn’t and how long it takes. You pay for the build once.
 
 Send a request
 
@@ -14,7 +14,7 @@ Free demo first · you pay only once you approve it
 
 ### Package prices
 
-Prices are final for the scope described. If you need more, we tell you the price before we start. Timelines start from the day we have your answers and photos.
+The “from” price covers the scope described in each package. If you need more pages, languages or features, we quote the exact price before we start. Timelines start from the day we have your answers and photos.
 
 #### Start
 
@@ -56,7 +56,7 @@ from €249
 
 1–3 weeks
 
-A full company website that people find on Google and trust.
+A company website in three languages, set up for Google search.
 
 #### Good for
 
@@ -80,7 +80,7 @@ Restaurants, apartments, salons, clinics and any business with several services.
 
 #### Why choose it
 
-Customers see all your services and prices in their language, find you in search and on the map, and write to an email with your company name. Your business looks trustworthy.
+Your site and Google profile are set up for your services and town, and customers see all your services and prices in their language. Your emails come from your company address, not from gmail.
 
 Choose Business
 
@@ -111,7 +111,7 @@ Apartments, car rental, salons, clinics and restaurants: any business where cust
 
 #### Why choose it
 
-You stop losing customers who wanted to book while you were asleep or busy. Less messaging, fewer no-shows, all bookings in one calendar.
+Customers book on their own, even at night and at weekends, without waiting for your reply. Confirmations and reminders go out automatically, and all bookings are in one calendar.
 
 Choose Pro
 
@@ -179,11 +179,11 @@ You do. The domain, hosting, email and CRM accounts are registered in your name 
 
 **Who updates the site after launch?**
 
-Small edits, such as prices, photos or texts, are covered by support from €19 a month. If you prefer, we show you how to make them yourself, and any other developer can take the site over.
+We do, if you take support (from €19 a month): we change prices, photos and texts when you ask. We can also show you how to do it yourself, and any other developer can take the site over.
 
 **I already have a website. Can you add just a form or booking?**
 
-Yes. A form with a CRM is €79, online booking from €149. See how online booking and the CRM work.
+Yes. A form with a CRM is €79, online booking from €149, both together from €199. You don’t need a new website for this. How online booking and the CRM work.
 
 ## QR menu for restaurants and cafés
 
@@ -218,7 +218,7 @@ Whatever you have: a photo of the paper menu is enough.
 
 #### We prepare it
 
-We type it up, translate it into English and Russian and add photos and labels.
+We type it up, translate it into the missing languages and add photos and labels.
 
 - 03
 
@@ -234,7 +234,7 @@ You get the QR code and a print-ready table card design.
 
 ### What's not included
 
-Ordering and paying through the menu, and printing the cards (the card design is included).
+Ordering and paying through the menu. Printing the table cards isn’t included either: we prepare the print-ready design, and any print shop can print it.
 
 A website for your venue with table booking is a separate service: restaurant website. The Pro package includes the QR menu for free.
 
@@ -256,15 +256,123 @@ No. The QR menu is a one-time payment of €79. No monthly fee.
 
 URL: https://makesitefor.me/en/restaurant-website/
 
-Tourists and locals choose where to eat on their phones. We build you a website in three languages with your menu, photos and table booking, and bookings arrive in your WhatsApp.
+Tourists and locals look for a place to eat on their phones. We build you a website in three languages with your menu, photos and table booking, and bookings arrive in your WhatsApp.
 
 Send a request
 
 Free demo first · you pay only once you approve it
 
+### What's on the website
+
+- Menu in three languages; a QR menu for the tables for €79 or in Pro
+- Table requests: date, time and number of guests
+- Requests arrive in WhatsApp, Telegram or by email
+- All requests in one list (CRM)
+- Google map, opening hours and photos
+- Texts in Montenegrin, English and Russian
+
+### Why a restaurant needs a website
+
+Without a websiteThe phone rings while you're busy with guests.
+
+With a websiteGuests leave a booking themselves, and you confirm it when you have a moment.
+
+Without a websiteA guest asks about the menu and prices on Instagram and waits for a reply.
+
+With a websiteThe menu with prices is on the site around the clock, in the guest’s language.
+
+Without a websiteTourists can't find you on Google or can't read the menu.
+
+With a websiteA site in three languages and a Google profile with the map and opening hours.
+
+### Price
+
+For a restaurant we recommend Business plus the QR menu. If you want a booking calendar and automatic messages to guests, take Pro: the QR menu is included.
+
+#### Business
+
+recommended
+
+from €249
+
+1–3 weeks
+
+A company website in three languages, set up for Google search.
+
+#### Good for
+
+A restaurant, konoba, café or bar.
+
+#### Included
+
+- Design and texts, a WhatsApp button and request form, the domain in your name, €0 hosting and a site passport
+- Up to 6 pages: for example home, menu, photos, about the venue and contact
+- 3 languages: Montenegrin, English and Russian
+- Business email, up to 3 addresses: name@yourcompany.me or .com
+- CRM: every request in one list, so you see who already got a reply
+- Google profile and your spot on the map
+- Basic SEO: each page set up for your services and city
+- Adding the site to Google Search (Search Console)
+
+#### Not included
+
+- Online booking, catalogue and automatic emails to customers (in Pro)
+- Ads (optional, separate)
+
+#### Why choose it
+
+Your site and Google profile are set up for your services and town, and customers see all your services and prices in their language. Your emails come from your company address, not from gmail.
+
+Choose Business
+
+#### QR menu
+
+€79
+
+A menu in three languages for cafés and restaurants, with no monthly fee.
+
+- Up to 80 items, ME · EN · RU
+- We type up and translate the menu
+- You change prices yourself
+- QR code and table card design
+From first message to launch: 3–7 days
+
+More about the QR menuChoose
+
+#### Pro
+
+from €490
+
+2–5 weeks
+
+A site that takes bookings and appointments by itself, even at night and at weekends.
+
+#### Good for
+
+A restaurant where guests book a table themselves and get a confirmation and a reminder.
+
+#### Included
+
+- Everything in Business, up to 10 pages
+- Online table booking: guests pick the date, time and party size themselves, and the booking appears in your calendar at once
+- Automatic emails to the customer: a confirmation right after booking and a reminder the day before
+- A dish catalogue or a banquet price calculator by number of guests
+- QR menu at no extra cost
+
+#### Not included
+
+- Online card payments and SMS or WhatsApp reminders (added separately, priced upfront)
+- Ads (optional, separate)
+
+#### Why choose it
+
+Customers book on their own, even at night and at weekends, without waiting for your reply. Confirmations and reminders go out automatically, and all bookings are in one calendar.
+
+Choose Pro
+
 ### Everything for your restaurant: from QR menu to dish costs
 
-Pick individual tools or order the whole system; you don't need a new website for it. This is separate from the packages, and you get the price before we start.
+Pick individual tools or the whole system; you don’t need a new website for it. If a tool isn’t in your package, you get the price before we start.
 
 #### Guests and orders
 
@@ -302,147 +410,39 @@ Pick individual tools or order the whole system; you don't need a new website fo
 - Where guests come from and what ads bring
 - Profit after all costs
 
-### What's on the website
-
-- Menu with a QR code in three languages
-- Table booking request in 30 seconds
-- Bookings arrive in WhatsApp, Telegram or by email
-- All bookings in one list (CRM)
-- Google map, opening hours and photos
-- Texts in Montenegrin, English and Russian
-
-### Why a restaurant needs a website
-
-Without a websiteThe phone rings while you're busy with guests.
-
-With a websiteGuests leave a booking themselves, and you confirm it when you have a moment.
-
-Without a websiteAn Instagram message at 23:40 waits until morning.
-
-With a websiteThe form on the site works 24/7, and the request lands in your WhatsApp right away.
-
-Without a websiteTourists can't find you on Google or can't read the menu.
-
-With a websiteA site in three languages and a Google profile with the map and opening hours.
-
 ### How we work
 
-All we need from you is what you want. We handle everything technical.
+All we need from you is answers to a few questions and photos. We do everything else.
 
 - 01
 
 #### You message us
 
-WhatsApp or the form on our site. One sentence is enough. We agree everything in writing, so the details stay in the chat and we can always go back to them.
+One message on WhatsApp or through the form: what you do and in which town.
 
 - 02
 
 #### You answer a few questions
 
-We ask 10–15 simple questions by message: what you do, who your customers are, where requests should go. You know the price and timeline before we start.
+10–15 simple questions by message. Then we give you the price and timeline.
 
 - 03
 
 #### Free first version
 
-We send you a link to the site. You look at it on your phone and share your ideas and edits. You pay 50% only once you approve the result, and the other 50% when the site is finished and you accept it.
+We send a link to the demo, you look at it on your phone and send your edits. You pay 50% once you approve the demo and the other 50% when you accept the finished site.
 
 - 04
 
 #### Launch
 
-We register the domain, business email and all accounts in your name and set everything up. Logins and passwords come to you in the site passport: all you do is change the passwords.
-
-### Price
-
-For a restaurant we recommend Business plus the QR menu. If you want a booking calendar and automatic messages to guests, take Pro: the QR menu is included.
-
-#### Business
-
-recommended
-
-from €249
-
-1–3 weeks
-
-A full company website that people find on Google and trust.
-
-#### Good for
-
-Restaurants, apartments, salons, clinics and any business with several services.
-
-#### Included
-
-- Everything in Start
-- Up to 6 pages: for example home, services, prices, photos, about and contact
-- 3 languages: Montenegrin, English and Russian
-- Business email, up to 3 addresses: name@yourcompany.me or .com
-- CRM: every request in one list, so you see who already got a reply
-- Google profile and your spot on the map
-- Basic SEO: each page set up for your services and city
-- Adding the site to Google Search (Search Console)
-
-#### Not included
-
-- Online booking, catalogue and automatic emails to customers (in Pro)
-- Ads (optional, separate)
-
-#### Why choose it
-
-Customers see all your services and prices in their language, find you in search and on the map, and write to an email with your company name. Your business looks trustworthy.
-
-Choose Business
-
-#### QR menu
-
-€79
-
-A menu in three languages for cafés and restaurants, with no monthly fee.
-
-- Up to 80 items, ME · EN · RU
-- We type up and translate the menu
-- You change prices yourself
-- QR code and table card design
-From first message to launch: 3–7 days
-
-More about the QR menuChoose
-
-#### Pro
-
-from €490
-
-2–5 weeks
-
-A site that takes bookings and appointments by itself, even at night and at weekends.
-
-#### Good for
-
-Apartments, car rental, salons, clinics and restaurants: any business where customers book or make appointments.
-
-#### Included
-
-- Everything in Business, up to 10 pages
-- Online booking or appointments: customers pick a free date and time themselves, and the booking appears in your calendar at once, with no back-and-forth and no double bookings
-- Automatic emails to the customer: a confirmation right after booking and a reminder the day before
-- Catalogue or calculator: for example cars with a daily price, or a quote for a service
-- QR menu at no extra cost
-
-#### Not included
-
-- Online card payments and SMS or WhatsApp reminders (added separately, priced upfront)
-- Ads (optional, separate)
-
-#### Why choose it
-
-You stop losing customers who wanted to book while you were asleep or busy. Less messaging, fewer no-shows, all bookings in one calendar.
-
-Choose Pro
+The domain, email and all accounts are registered in your name. Logins and passwords come to you in the site passport.
 
 ### Frequently asked questions
 
 **I have Instagram. Do I need a website too?**
 
-Instagram is good for photos, but a tourist searching Google for a restaurant sees websites and the map. A website and a Google profile put you there, with the menu and opening hours in their language.
+Instagram is good for photos, but tourists look for restaurants on Google and on the map. A website and a Google profile put you there, with your menu and opening hours in their language.
 
 **Who answers the bookings?**
 
@@ -456,49 +456,11 @@ We write the texts in every language of your site from your answers. Photos can 
 
 URL: https://makesitefor.me/en/hotel-apartment-website/
 
-With your own website guests contact you directly, with no platform commission. We build a site in three languages with photos, prices and a request form, and the request with dates and number of guests lands in your WhatsApp.
+With your own website, guests book directly with you, without Booking or Airbnb commission. We build a site in three languages with photos, prices and a request form, and requests with dates and number of guests arrive in your WhatsApp.
 
 Send a request
 
 Free demo first · you pay only once you approve it
-
-### Everything for your apartments or hotel: from booking to profit
-
-Pick individual tools or order the whole system; you don't need a new website for it. This is separate from the packages, and you get the price before we start.
-
-#### Guests and bookings
-
-- Direct bookings on your site, no platform commission
-- Calendar sync with Booking and Airbnb
-- Online payment and card deposits
-- Online check-in, door codes, guest messages
-- Guest registration and tourist tax
-- Extras: transfer, breakfast, late check-out
-- Google Maps, reviews and ads
-
-#### Money
-
-- Income and expenses per property
-- What's left of each booking after fees
-- Payment calendar and reminders: utilities, taxes, insurance
-- Seasonal prices and minimum stay
-- Export for your accountant
-
-#### Team and tasks
-
-- Today's arrivals and departures
-- Cleaning schedule and room readiness
-- Tasks for staff and repair people
-- Partners: laundry, repairs, transfers
-
-#### Owner analytics
-
-- Occupancy by property and month versus plan
-- Average nightly rate and revenue per room
-- Share of direct bookings and commissions paid
-- Where guests come from and what ads bring
-- Free dates for the season ahead
-- Profit per property after costs
 
 ### What's on the website
 
@@ -507,43 +469,15 @@ Pick individual tools or order the whole system; you don't need a new website fo
 - Prices and terms of stay
 - Location on the map and how to get there
 - Request: dates, guests and contact → WhatsApp, Telegram or email
-- All requests in one list (CRM)
-- Three languages: Montenegrin, English and Russian
+- All requests in one list (CRM), in Business and Pro
+- Up to three languages: Montenegrin, English and Russian
 - Availability calendar, in the Pro package
 
 ### Booking.com and your own site together
 
-A website doesn't replace Booking.com or Airbnb. A guest who found you there, or comes back, can write to you directly through your site, and you pay no commission on that stay.
+A website doesn’t replace Booking.com or Airbnb; it works alongside them. You can give returning guests a link to your site for their next trip, and you pay no platform commission on a direct booking.
 
-For a single apartment one page is enough: the Start package, from €99.
-
-### How we work
-
-All we need from you is what you want. We handle everything technical.
-
-- 01
-
-#### You message us
-
-WhatsApp or the form on our site. One sentence is enough. We agree everything in writing, so the details stay in the chat and we can always go back to them.
-
-- 02
-
-#### You answer a few questions
-
-We ask 10–15 simple questions by message: what you do, who your customers are, where requests should go. You know the price and timeline before we start.
-
-- 03
-
-#### Free first version
-
-We send you a link to the site. You look at it on your phone and share your ideas and edits. You pay 50% only once you approve the result, and the other 50% when the site is finished and you accept it.
-
-- 04
-
-#### Launch
-
-We register the domain, business email and all accounts in your name and set everything up. Logins and passwords come to you in the site passport: all you do is change the passwords.
+If you rent out a single apartment, one page is enough: the Start package, from €99.
 
 ### Price
 
@@ -559,7 +493,7 @@ One page from which customers message you on WhatsApp right away.
 
 #### Good for
 
-A tradesperson, a small café, a car service or a new business that needs to get online fast.
+A single apartment or studio.
 
 #### Included
 
@@ -589,16 +523,16 @@ from €249
 
 1–3 weeks
 
-A full company website that people find on Google and trust.
+A company website in three languages, set up for Google search.
 
 #### Good for
 
-Restaurants, apartments, salons, clinics and any business with several services.
+A villa, a small hotel or an owner of several apartments.
 
 #### Included
 
 - Everything in Start
-- Up to 6 pages: for example home, services, prices, photos, about and contact
+- Up to 6 pages: for example home, apartments, photos, prices, getting here and contact
 - 3 languages: Montenegrin, English and Russian
 - Business email, up to 3 addresses: name@yourcompany.me or .com
 - CRM: every request in one list, so you see who already got a reply
@@ -613,7 +547,7 @@ Restaurants, apartments, salons, clinics and any business with several services.
 
 #### Why choose it
 
-Customers see all your services and prices in their language, find you in search and on the map, and write to an email with your company name. Your business looks trustworthy.
+Your site and Google profile are set up for your services and town, and customers see all your services and prices in their language. Your emails come from your company address, not from gmail.
 
 Choose Business
 
@@ -627,15 +561,14 @@ A site that takes bookings and appointments by itself, even at night and at week
 
 #### Good for
 
-Apartments, car rental, salons, clinics and restaurants: any business where customers book or make appointments.
+Apartments and hotels that want a calendar of free dates and bookings without back-and-forth messages.
 
 #### Included
 
 - Everything in Business, up to 10 pages
-- Online booking or appointments: customers pick a free date and time themselves, and the booking appears in your calendar at once, with no back-and-forth and no double bookings
+- Online booking: guests pick free check-in and check-out dates themselves, and the booking appears in your calendar at once, with no back-and-forth and no double bookings
 - Automatic emails to the customer: a confirmation right after booking and a reminder the day before
-- Catalogue or calculator: for example cars with a daily price, or a quote for a service
-- QR menu at no extra cost
+- A catalogue of rooms and apartments, or the price for the chosen dates
 
 #### Not included
 
@@ -644,9 +577,75 @@ Apartments, car rental, salons, clinics and restaurants: any business where cust
 
 #### Why choose it
 
-You stop losing customers who wanted to book while you were asleep or busy. Less messaging, fewer no-shows, all bookings in one calendar.
+Customers book on their own, even at night and at weekends, without waiting for your reply. Confirmations and reminders go out automatically, and all bookings are in one calendar.
 
 Choose Pro
+
+### Everything for your apartments or hotel: from booking to profit
+
+Pick individual tools or the whole system; you don’t need a new website for it. If a tool isn’t in your package, you get the price before we start.
+
+#### Guests and bookings
+
+- Direct bookings on your site, no platform commission
+- Calendar sync with Booking and Airbnb
+- Online payment and card deposits
+- Online check-in, door codes, guest messages
+- Guest details for registration and tourist tax calculation
+- Extras: transfer, breakfast, late check-out
+- Google Maps, reviews and ads
+
+#### Money
+
+- Income and expenses per property
+- What's left of each booking after fees
+- Payment calendar and reminders: utilities, taxes, insurance
+- Seasonal prices and minimum stay
+- Export for your accountant
+
+#### Team and tasks
+
+- Today's arrivals and departures
+- Cleaning schedule and room readiness
+- Tasks for staff and repair people
+- Partners: laundry, repairs, transfers
+
+#### Owner analytics
+
+- Occupancy by property and month versus plan
+- Average nightly rate and revenue per room
+- Share of direct bookings and commissions paid
+- Where guests come from and what ads bring
+- Free dates for the season ahead
+- Profit per property after costs
+
+### How we work
+
+All we need from you is answers to a few questions and photos. We do everything else.
+
+- 01
+
+#### You message us
+
+One message on WhatsApp or through the form: what you do and in which town.
+
+- 02
+
+#### You answer a few questions
+
+10–15 simple questions by message. Then we give you the price and timeline.
+
+- 03
+
+#### Free first version
+
+We send a link to the demo, you look at it on your phone and send your edits. You pay 50% once you approve the demo and the other 50% when you accept the finished site.
+
+- 04
+
+#### Launch
+
+The domain, email and all accounts are registered in your name. Logins and passwords come to you in the site passport.
 
 ### Frequently asked questions
 
@@ -666,13 +665,94 @@ Yes. Small edits are covered by support from €19 a month, and if you like, we'
 
 URL: https://makesitefor.me/en/rent-a-car-website/
 
-Tourists choose a car on their phone, before the trip or on arrival. We build you a website with your cars and prices in several languages, and booking requests reach you instantly.
+Tourists choose a car on their phone, before the trip or at the airport. We build you a website with your cars and prices in several languages, and booking requests arrive in your WhatsApp or email right away.
 
 Send a request
 
+Free demo first · you pay only once you approve it
+
+### What's on the website
+
+- Cars with photos, prices and terms
+- Rental price calculator, in the Pro package
+- Request: dates, pick-up place and car → WhatsApp, Telegram or email
+- Pick-up at the airport and in town
+- English, Montenegrin, Russian and other languages
+- All requests in one list (CRM)
+
+### Price
+
+A site with your cars and a request form is the Business package. A car catalogue, price calculator and online booking are in Pro.
+
+#### Business
+
+recommended
+
+from €249
+
+1–3 weeks
+
+A company website in three languages, set up for Google search.
+
+#### Good for
+
+A small car rental or transfer service.
+
+#### Included
+
+- Design and texts, a WhatsApp button and request form, the domain in your name, €0 hosting and a site passport
+- Up to 6 pages: for example home, cars, rental terms, transfers and contact
+- 3 languages: Montenegrin, English and Russian
+- Business email, up to 3 addresses: name@yourcompany.me or .com
+- CRM: every request in one list, so you see who already got a reply
+- Google profile and your spot on the map
+- Basic SEO: each page set up for your services and city
+- Adding the site to Google Search (Search Console)
+
+#### Not included
+
+- Online booking, catalogue and automatic emails to customers (in Pro)
+- Ads (optional, separate)
+
+#### Why choose it
+
+Your site and Google profile are set up for your services and town, and customers see all your services and prices in their language. Your emails come from your company address, not from gmail.
+
+Choose Business
+
+#### Pro
+
+from €490
+
+2–5 weeks
+
+A site that takes bookings and appointments by itself, even at night and at weekends.
+
+#### Good for
+
+A rental where customers choose the car and dates and book online themselves.
+
+#### Included
+
+- Everything in Business, up to 10 pages
+- Online booking: customers pick the car and dates themselves, and the booking appears in your calendar at once, with no back-and-forth and no double bookings
+- Automatic emails to the customer: a confirmation right after booking and a reminder the day before
+- A car catalogue with daily prices or a rental price calculator
+
+#### Not included
+
+- Online card payments and SMS or WhatsApp reminders (added separately, priced upfront)
+- Ads (optional, separate)
+
+#### Why choose it
+
+Customers book on their own, even at night and at weekends, without waiting for your reply. Confirmations and reminders go out automatically, and all bookings are in one calendar.
+
+Choose Pro
+
 ### Everything for car rental and transfers: bookings, fleet, profit
 
-Pick individual tools or order the whole system; you don't need a new website for it. This is separate from the packages, and you get the price before we start.
+Pick individual tools or the whole system; you don’t need a new website for it. If a tool isn’t in your package, you get the price before we start.
 
 #### Customers and bookings
 
@@ -708,95 +788,43 @@ Pick individual tools or order the whole system; you don't need a new website fo
 - Available cars by date and class
 - Monthly revenue versus plan
 
-### What's on the website
+### How we work
 
-- Cars with photos, prices and terms
-- Price calculator: the price shows instantly
-- Request: dates, pick-up place and car → WhatsApp, Telegram or email
-- Pick-up at the airport and in town
-- English, Montenegrin, Russian and other languages
-- All requests in one list (CRM)
+All we need from you is answers to a few questions and photos. We do everything else.
 
-### Price
+- 01
 
-A site with your cars and a request form is the Business package. A car catalogue, price calculator and online booking are in Pro.
+#### You message us
 
-#### Business
+One message on WhatsApp or through the form: what you do and in which town.
 
-recommended
+- 02
 
-from €249
+#### You answer a few questions
 
-1–3 weeks
+10–15 simple questions by message. Then we give you the price and timeline.
 
-A full company website that people find on Google and trust.
+- 03
 
-#### Good for
+#### Free first version
 
-Restaurants, apartments, salons, clinics and any business with several services.
+We send a link to the demo, you look at it on your phone and send your edits. You pay 50% once you approve the demo and the other 50% when you accept the finished site.
 
-#### Included
+- 04
 
-- Everything in Start
-- Up to 6 pages: for example home, services, prices, photos, about and contact
-- 3 languages: Montenegrin, English and Russian
-- Business email, up to 3 addresses: name@yourcompany.me or .com
-- CRM: every request in one list, so you see who already got a reply
-- Google profile and your spot on the map
-- Basic SEO: each page set up for your services and city
-- Adding the site to Google Search (Search Console)
+#### Launch
 
-#### Not included
-
-- Online booking, catalogue and automatic emails to customers (in Pro)
-- Ads (optional, separate)
-
-#### Why choose it
-
-Customers see all your services and prices in their language, find you in search and on the map, and write to an email with your company name. Your business looks trustworthy.
-
-Choose Business
-
-#### Pro
-
-from €490
-
-2–5 weeks
-
-A site that takes bookings and appointments by itself, even at night and at weekends.
-
-#### Good for
-
-Apartments, car rental, salons, clinics and restaurants: any business where customers book or make appointments.
-
-#### Included
-
-- Everything in Business, up to 10 pages
-- Online booking or appointments: customers pick a free date and time themselves, and the booking appears in your calendar at once, with no back-and-forth and no double bookings
-- Automatic emails to the customer: a confirmation right after booking and a reminder the day before
-- Catalogue or calculator: for example cars with a daily price, or a quote for a service
-- QR menu at no extra cost
-
-#### Not included
-
-- Online card payments and SMS or WhatsApp reminders (added separately, priced upfront)
-- Ads (optional, separate)
-
-#### Why choose it
-
-You stop losing customers who wanted to book while you were asleep or busy. Less messaging, fewer no-shows, all bookings in one calendar.
-
-Choose Pro
+The domain, email and all accounts are registered in your name. Logins and passwords come to you in the site passport.
 
 ### Frequently asked questions
 
 **How fast can it be ready?**
 
-Usually: Business 1–3 weeks, Pro 2–5 weeks. It's faster if you send all the information and photos at once.
+Usually Business takes 1–3 weeks and Pro 2–5 weeks. It is faster if you send the list of cars, prices and photos at once.
 
 **Can I change cars and prices myself?**
 
-Yes: the owner changes cars and prices on their own. We agree the exact scope and price before we start.
+Yes. We set up a simple panel where you add cars and change seasonal prices yourself. We quote it in advance, together with the price of the site.
 
 **Who owns the website?**
 
@@ -810,11 +838,97 @@ Clients want to book right away, even when the salon is closed. We build you a s
 
 Send a request
 
-Online booking from €149 · on your current site or with a new one
+Online booking from €149 for your current site · a new site with booking from €248
+
+### What's on the website
+
+- Services with prices and duration
+- Online booking: service and free slot
+- Confirmation and a reminder the day before, by email
+- Appointments in your calendar on your phone, no double bookings
+- You change opening hours, breaks and services yourself
+- Photos of your work and a link to Instagram
+- Location on the map and how to get there
+- Montenegrin, English and Russian: for locals, foreign residents and tourists
+
+### Why a salon needs online booking
+
+Without online bookingThe phone rings while you're with a client.
+
+With online bookingClients book a slot themselves, without calling.
+
+Without online booking“Do you have anything tomorrow?” on Instagram waits until evening.
+
+With online bookingFree slots are visible right away, 24/7.
+
+Without online bookingA client forgets the appointment and doesn't show up.
+
+With online bookingA reminder goes out the day before.
+
+### Price
+
+If you already have a website, we add online booking from €149. If you only have Instagram, we build the site too and tell you the exact price before we start.
+
+#### Online booking
+
+from €149
+
+For an existing website: customers pick a free slot themselves, no calls.
+
+- Calendar of free slots on your website
+- Confirmation and a reminder the day before, by email
+- All bookings in your calendar on your phone, no double bookings
+- You change opening hours, breaks and services yourself
+Timeline: 3–7 days
+
+Choose
+
+#### Everything together
+
+from €199
+
+Form, calendar and CRM linked into one system.
+
+- Online booking and a request form on your site
+- Requests and bookings land in the same CRM
+- A card for every customer: phone, visits, spend, notes
+Timeline: 5–10 days
+
+Choose
+
+#### Pro
+
+from €490
+
+2–5 weeks
+
+A site that takes bookings and appointments by itself, even at night and at weekends.
+
+#### Good for
+
+A salon, barbershop or spa that wants a new website with online booking built in.
+
+#### Included
+
+- A site of up to 10 pages in three languages, business email, CRM and a Google profile
+- Online booking: clients pick the service and a free time themselves, and the appointment appears in your calendar at once
+- Automatic emails to the customer: a confirmation right after booking and a reminder the day before
+- Price list with treatment times and a choice of specialist
+
+#### Not included
+
+- Online card payments and SMS or WhatsApp reminders (added separately, priced upfront)
+- Ads (optional, separate)
+
+#### Why choose it
+
+Clients book themselves, even at night and at weekends, without waiting for your reply. Confirmations and reminders go out automatically, and all appointments are in one calendar.
+
+Choose Pro
 
 ### Everything for your salon: from booking to staff pay
 
-Pick individual tools or order the whole system; you don't need a new website for it. This is separate from the packages, and you get the price before we start.
+Pick individual tools or the whole system; you don’t need a new website for it. If a tool isn’t in your package, you get the price before we start.
 
 #### Clients and booking
 
@@ -850,120 +964,33 @@ Pick individual tools or order the whole system; you don't need a new website fo
 - Where new clients come from
 - Revenue and profit versus plan
 
-### What's on the website
-
-- Services with prices and duration
-- Online booking: service and free slot
-- Confirmation and a reminder the day before, by email
-- Appointments in your calendar on your phone, no double bookings
-- You change opening hours, breaks and services yourself
-- Photos of your work and a link to Instagram
-- Location on the map and how to get there
-- Montenegrin, English and Russian, for visitors on the coast
-
-### Why a salon needs online booking
-
-Without a websiteThe phone rings while you're with a client.
-
-With a websiteClients book a slot themselves, without calling.
-
-Without a website“Do you have anything tomorrow?” on Instagram waits until evening.
-
-With a websiteFree slots are visible right away, 24/7.
-
-Without a websiteA client forgets the appointment and doesn't show up.
-
-With a websiteA reminder goes out the day before.
-
 ### How we work
 
-All we need from you is what you want. We handle everything technical.
+All we need from you is answers to a few questions and photos. We do everything else.
 
 - 01
 
 #### You message us
 
-WhatsApp or the form on our site. One sentence is enough. We agree everything in writing, so the details stay in the chat and we can always go back to them.
+One message on WhatsApp or through the form: what you do and in which town.
 
 - 02
 
 #### You answer a few questions
 
-We ask 10–15 simple questions by message: what you do, who your customers are, where requests should go. You know the price and timeline before we start.
+10–15 simple questions by message. Then we give you the price and timeline.
 
 - 03
 
 #### Free first version
 
-We send you a link to the site. You look at it on your phone and share your ideas and edits. You pay 50% only once you approve the result, and the other 50% when the site is finished and you accept it.
+We send a link to the demo, you look at it on your phone and send your edits. You pay 50% once you approve the demo and the other 50% when you accept the finished site.
 
 - 04
 
 #### Launch
 
-We register the domain, business email and all accounts in your name and set everything up. Logins and passwords come to you in the site passport: all you do is change the passwords.
-
-### Price
-
-If you already have a website, we add online booking from €149. If you only have Instagram, we build the site too and tell you the exact price before we start.
-
-#### Online booking
-
-from €149
-
-For an existing website: customers pick a free slot themselves, no calls.
-
-- Calendar of free slots on your website
-- Confirmation and a reminder the day before, by email
-- All bookings in your calendar on your phone, no double bookings
-- You change opening hours, breaks and services yourself
-Timeline: 3–7 days
-
-Choose
-
-#### Everything together
-
-from €199
-
-Form, calendar and CRM linked into one system.
-
-- Everything from Form + CRM and Online booking
-- Requests and bookings land in the same CRM
-- A card for every customer: phone, visits, spend, notes
-Timeline: 5–10 days
-
-Choose
-
-#### Pro
-
-from €490
-
-2–5 weeks
-
-A site that takes bookings and appointments by itself, even at night and at weekends.
-
-#### Good for
-
-Apartments, car rental, salons, clinics and restaurants: any business where customers book or make appointments.
-
-#### Included
-
-- Everything in Business, up to 10 pages
-- Online booking or appointments: customers pick a free date and time themselves, and the booking appears in your calendar at once, with no back-and-forth and no double bookings
-- Automatic emails to the customer: a confirmation right after booking and a reminder the day before
-- Catalogue or calculator: for example cars with a daily price, or a quote for a service
-- QR menu at no extra cost
-
-#### Not included
-
-- Online card payments and SMS or WhatsApp reminders (added separately, priced upfront)
-- Ads (optional, separate)
-
-#### Why choose it
-
-You stop losing customers who wanted to book while you were asleep or busy. Less messaging, fewer no-shows, all bookings in one calendar.
-
-Choose Pro
+The domain, email and all accounts are registered in your name. Logins and passwords come to you in the site passport.
 
 ### Frequently asked questions
 
@@ -973,7 +1000,7 @@ On the site the client picks a service and a free slot and leaves a name and con
 
 **I only have Instagram. Do I need a website?**
 
-Booking doesn't need a big website. One page with services, prices and booking is enough; put the link in your Instagram bio and on Google Maps.
+You don’t need a big website for bookings. One page with services, prices and booking is enough: the Start package (from €99) plus online booking (from €149). Put the link in your Instagram profile and on Google Maps.
 
 **Do I pay every month?**
 
@@ -989,9 +1016,105 @@ Send a request
 
 Free demo first · you pay only once you approve it
 
+### What's on the website
+
+- Services and price list
+- Doctors and team, with photos and specialisations
+- Online appointment booking or an appointment request
+- Opening hours, location on the map and how to get there
+- Montenegrin, English and Russian, for foreign patients and tourists
+- All requests in one list (CRM)
+
+### Patient data
+
+The website doesn't ask for diagnoses or medical records. The form asks only for what an appointment needs: name, phone or email and the preferred time. Health data stays in your practice's own system.
+
+### Price
+
+A practice website in three languages is the Business package. If patients should pick a free slot themselves, take Pro; for an existing site we add booking from €149.
+
+#### Business
+
+recommended
+
+from €249
+
+1–3 weeks
+
+A company website in three languages, set up for Google search.
+
+#### Good for
+
+A private clinic, dental practice, doctor’s office or physiotherapy.
+
+#### Included
+
+- Design and texts, a WhatsApp button and request form, the domain in your name, €0 hosting and a site passport
+- Up to 6 pages: for example home, services and prices, doctors, about the clinic and contact
+- 3 languages: Montenegrin, English and Russian
+- Business email, up to 3 addresses: name@yourcompany.me or .com
+- CRM: every request in one list, so you see who already got a reply
+- Google profile and your spot on the map
+- Basic SEO: each page set up for your services and city
+- Adding the site to Google Search (Search Console)
+
+#### Not included
+
+- Online booking, catalogue and automatic emails to customers (in Pro)
+- Ads (optional, separate)
+
+#### Why choose it
+
+Your site and Google profile are set up for your services and town, and customers see all your services and prices in their language. Your emails come from your company address, not from gmail.
+
+Choose Business
+
+#### Pro
+
+from €490
+
+2–5 weeks
+
+A site that takes bookings and appointments by itself, even at night and at weekends.
+
+#### Good for
+
+A clinic where patients book a free slot with a doctor themselves.
+
+#### Included
+
+- Everything in Business, up to 10 pages
+- Online booking: patients pick the service, the doctor and a free time themselves, and the appointment appears in your calendar at once
+- Automatic emails to the customer: a confirmation right after booking and a reminder the day before
+
+#### Not included
+
+- Online card payments and SMS or WhatsApp reminders (added separately, priced upfront)
+- Ads (optional, separate)
+
+#### Why choose it
+
+Patients book themselves, even at night and at weekends, without waiting for the front desk. Confirmations and reminders go out automatically, and all appointments are in one calendar.
+
+Choose Pro
+
+#### Online booking
+
+from €149
+
+For an existing website: customers pick a free slot themselves, no calls.
+
+- Calendar of free slots on your website
+- Confirmation and a reminder the day before, by email
+- All bookings in your calendar on your phone, no double bookings
+- You change opening hours, breaks and services yourself
+Timeline: 3–7 days
+
+Choose
+
 ### Everything for your clinic: from booking to room utilisation
 
-Pick individual tools or order the whole system; you don't need a new website for it. This is separate from the packages, and you get the price before we start.
+Pick individual tools or the whole system; you don’t need a new website for it. If a tool isn’t in your package, you get the price before we start.
 
 #### Patients and appointments
 
@@ -1001,7 +1124,7 @@ Pick individual tools or order the whole system; you don't need a new website fo
 - Online prepayment and payment for services
 - Website with doctors, services and prices
 - Google Maps, reviews and ads
-- Electronic records and test results online
+- Patient portal through your medical records system
 
 #### Money
 
@@ -1028,131 +1151,33 @@ Pick individual tools or order the whole system; you don't need a new website fo
 - Where new patients come from
 - Revenue and profit versus plan
 
-### What's on the website
-
-- Services and price list
-- Doctors and team, with photos and specialisations
-- Online appointment booking or an appointment request
-- Opening hours, location on the map and how to get there
-- Montenegrin, English and Russian, for foreign patients and tourists
-- All requests in one list (CRM)
-
-### Patient data
-
-The website doesn't ask for diagnoses or medical records. The form asks only for what an appointment needs: name, phone or email and the preferred time. Health data stays in your practice's own system.
-
 ### How we work
 
-All we need from you is what you want. We handle everything technical.
+All we need from you is answers to a few questions and photos. We do everything else.
 
 - 01
 
 #### You message us
 
-WhatsApp or the form on our site. One sentence is enough. We agree everything in writing, so the details stay in the chat and we can always go back to them.
+One message on WhatsApp or through the form: what you do and in which town.
 
 - 02
 
 #### You answer a few questions
 
-We ask 10–15 simple questions by message: what you do, who your customers are, where requests should go. You know the price and timeline before we start.
+10–15 simple questions by message. Then we give you the price and timeline.
 
 - 03
 
 #### Free first version
 
-We send you a link to the site. You look at it on your phone and share your ideas and edits. You pay 50% only once you approve the result, and the other 50% when the site is finished and you accept it.
+We send a link to the demo, you look at it on your phone and send your edits. You pay 50% once you approve the demo and the other 50% when you accept the finished site.
 
 - 04
 
 #### Launch
 
-We register the domain, business email and all accounts in your name and set everything up. Logins and passwords come to you in the site passport: all you do is change the passwords.
-
-### Price
-
-A practice website in three languages is the Business package. If patients should pick a free slot themselves, take Pro; for an existing site we add booking from €149.
-
-#### Business
-
-recommended
-
-from €249
-
-1–3 weeks
-
-A full company website that people find on Google and trust.
-
-#### Good for
-
-Restaurants, apartments, salons, clinics and any business with several services.
-
-#### Included
-
-- Everything in Start
-- Up to 6 pages: for example home, services, prices, photos, about and contact
-- 3 languages: Montenegrin, English and Russian
-- Business email, up to 3 addresses: name@yourcompany.me or .com
-- CRM: every request in one list, so you see who already got a reply
-- Google profile and your spot on the map
-- Basic SEO: each page set up for your services and city
-- Adding the site to Google Search (Search Console)
-
-#### Not included
-
-- Online booking, catalogue and automatic emails to customers (in Pro)
-- Ads (optional, separate)
-
-#### Why choose it
-
-Customers see all your services and prices in their language, find you in search and on the map, and write to an email with your company name. Your business looks trustworthy.
-
-Choose Business
-
-#### Pro
-
-from €490
-
-2–5 weeks
-
-A site that takes bookings and appointments by itself, even at night and at weekends.
-
-#### Good for
-
-Apartments, car rental, salons, clinics and restaurants: any business where customers book or make appointments.
-
-#### Included
-
-- Everything in Business, up to 10 pages
-- Online booking or appointments: customers pick a free date and time themselves, and the booking appears in your calendar at once, with no back-and-forth and no double bookings
-- Automatic emails to the customer: a confirmation right after booking and a reminder the day before
-- Catalogue or calculator: for example cars with a daily price, or a quote for a service
-- QR menu at no extra cost
-
-#### Not included
-
-- Online card payments and SMS or WhatsApp reminders (added separately, priced upfront)
-- Ads (optional, separate)
-
-#### Why choose it
-
-You stop losing customers who wanted to book while you were asleep or busy. Less messaging, fewer no-shows, all bookings in one calendar.
-
-Choose Pro
-
-#### Online booking
-
-from €149
-
-For an existing website: customers pick a free slot themselves, no calls.
-
-- Calendar of free slots on your website
-- Confirmation and a reminder the day before, by email
-- All bookings in your calendar on your phone, no double bookings
-- You change opening hours, breaks and services yourself
-Timeline: 3–7 days
-
-Choose
+The domain, email and all accounts are registered in your name. Logins and passwords come to you in the site passport.
 
 ### Frequently asked questions
 
@@ -1168,13 +1193,13 @@ You don't have to, but patients look for them. You can publish prices for the ma
 
 You do. The domain, hosting, email and CRM are registered in your name and on your email address, and we only have the access you give us. At the end you get a site passport.
 
-## Every request and booking in one place
+## Online booking and CRM for your website
 
 URL: https://makesitefor.me/en/online-booking-crm/
 
-For businesses that already have a website. Customers book or send a request themselves, you get a message right away, and everything sits in one list on your phone.
+For businesses that already have a website. Customers book a free slot or send a request themselves. You get a message right away, and all requests and bookings are kept in one list on your phone.
 
-from €79 · one-time payment, no monthly fee
+form with CRM €79 · online booking from €149 · no monthly fee
 
 Send a request
 
@@ -1182,11 +1207,11 @@ Send a request
 - 23:40You get a message right away on WhatsApp, Telegram or by email
 - MorningThe booking is already in your calendar and the customer in your CRM
 
-### Less chaos in messages, more booked customers
+### Less messaging, more booked customers
 
-#### No request gets lost
+#### Requests don’t get lost in chats
 
-A request from your website reaches you instantly and stays on the list with a status until you deal with it. Requests from calls and messages you add by hand.
+A request from the website reaches you right away and goes into one shared list. For each one you can see whether you have replied. Requests from calls and messages you add by hand.
 
 #### Fewer calls and chats
 
@@ -1224,7 +1249,7 @@ Requests from your site reach you instantly and none get lost.
 - Request form on your website
 - Each request arrives instantly in Telegram, WhatsApp or by email
 - CRM: a list of all requests and customers, with a status
-- Setup and 20 minutes of training
+- Setup and a short step-by-step guide
 Timeline: 1–3 days
 
 Choose
@@ -1254,12 +1279,11 @@ Form, calendar and CRM linked into one system.
 - Everything from Form + CRM and Online booking
 - Requests and bookings land in the same CRM
 - A card for every customer: phone, visits, spend, notes
-- See who your regulars are and who to invite back
 Timeline: 5–10 days
 
 Choose
 
-Why “from”: €149 and €199 cover one calendar (one staff member or one room) and up to 10 services. For more staff or locations we quote the price before we start. You pay once, no monthly fee. Not included: SMS and WhatsApp reminders and online payment.
+The “from” price covers one calendar (one staff member or room) and up to 10 services. For more staff or locations we quote the exact price in advance. You pay once, with no monthly fee. SMS and WhatsApp reminders and online payment are added separately.
 
 ### Common questions
 
@@ -1277,7 +1301,7 @@ No. You pay once. If you want us to change services, prices and opening hours fo
 
 **Can I change opening hours, breaks and services myself?**
 
-Yes. In 20 minutes we show you how, from your phone or computer.
+Yes. We send you a short step-by-step guide: it takes about 20 minutes to learn on your phone or computer. If anything is unclear, we answer by message.
 
 **Can messages go to Viber or SMS?**
 
@@ -1287,11 +1311,11 @@ Notifications reach you on WhatsApp, Telegram or by email. Reminders to customer
 
 Form + CRM: 1–3 days. Online booking: 3–7 days. Everything together: 5–10 days. We show you a test version first and switch it on only after you approve it.
 
-## Answers your customers 24/7. Even while you sleep.
+## AI assistant for your website: answers customers 24/7
 
 URL: https://makesitefor.me/en/ai-assistant/
 
-An assistant on your website answers questions about prices, availability and services within seconds, in the customer's language. When a customer wants to book, it takes their name and phone number and sends you a ready request.
+A chat on your website answers questions about services, prices and terms within seconds, in the customer’s language, even at night. When a customer is ready to book, the assistant takes their name, phone number and details and sends you a ready request.
 
 €190 setup + €19 a month. Setup is €99 for clients with our website. What's included
 
@@ -1303,27 +1327,27 @@ You're chatting with the company's assistant. You can always ask for a person to
 
 Hi! Do you have a car for Saturday? Pick-up at Tivat airport.23:41
 
-Good evening! For Saturday we have a VW Golf (€30 a day) and a Škoda Octavia (€35 a day). Pick-up at Tivat airport is free. How many days do you need it for?23:41
+Good evening! We have a VW Golf (from €30 a day) and a Škoda Octavia (from €35 a day), and delivery to Tivat airport is free. How many days do you need the car for?23:41
 
-The Golf, 3 days. I'm Mark, +382 67 123 456.23:42
+The Golf, 3 days from Saturday. I’m Mark, +382 67 ··· ···.23:42
 
-Thank you, Mark! I've sent your request to the owner, you'll get a confirmation by 9:00 am.23:42
+Thank you, Mark! I’ve passed your request to the owner: he will check that the Golf is free on those dates and message you.23:42
 
 ### What the assistant gives you
 
 Fewer missed customers and less of your time spent on the same questions.
 
-#### No question left unanswered
+#### An answer at any hour
 
 Customers write in the evening, at weekends and while you're busy. The assistant answers right away, not tomorrow morning.
 
-#### Customers don't go to a competitor
+#### A quick answer while they’re choosing
 
-Someone who gets an answer within seconds doesn't message the next company on the list.
+Someone who gets an answer within seconds is less likely to message the next company on the list.
 
 #### In the customer's language
 
-Tourists ask in English, Russian, German or Turkish. The assistant replies in the same language, no translator needed.
+Tourists ask in English, Russian, German or Turkish. The assistant replies in the same language.
 
 #### Fewer repeat questions for you
 
@@ -1335,7 +1359,7 @@ When a customer wants to book or order, the assistant takes their name, phone nu
 
 #### Under your control
 
-It answers only from your data and never makes up prices. When it isn't sure, it says it will check with you. You can read every conversation.
+It is set up to answer only from your data and takes prices from your price list. If the answer isn’t there, it says so, takes the customer’s contact and passes the question to you. You can read every conversation.
 
 ### How we set up the assistant
 
@@ -1351,13 +1375,13 @@ Prices, services, terms and the questions customers ask most often. A link to yo
 
 #### We set it up and test it
 
-We train the assistant on your data only and test it on dozens of real questions.
+We train the assistant on your data only and test it on the typical questions your customers ask.
 
 - 03
 
 #### You try it free
 
-We send you a link: ask it anything and send us your ideas and edits. You pay only once you approve it.
+We send you a link: you ask the assistant anything and tell us what to fix. You pay only once you approve it.
 
 - 04
 
@@ -1375,9 +1399,9 @@ We put it on your website and show you where to read the conversations. When pri
 - Construction and service firms
 - Shops
 
-### One-off setup and a small monthly fee
+### Price: one-off setup plus a monthly fee for running it
 
-You know the price before we start. You try first, then pay.
+These are two parts of one price. You try the assistant free first and pay only once you approve it.
 
 #### Setup
 
@@ -1390,25 +1414,25 @@ one-off · €99 for clients with our website
 - We test it on dozens of real questions
 - Requests arrive in Telegram or by email
 - Free trial before you pay
-Choose
+Order the assistant
 
-#### Monthly
+#### Running the assistant
 
 €19
 
-or €190 for a whole year · cancel any time
+a month · or €190 for a whole year · cancel any time
 
 - The assistant works 24/7
 - All conversations saved for you
 - Price and info updates whenever they change
 - Monthly summary: what customers ask most
-Choose
+Order the assistant
 
 ### Common questions about the assistant
 
 **Can the assistant get it wrong or make up a price?**
 
-It answers only from the information you gave us. If a question goes beyond that, it doesn't guess: it says it will check with you and takes the customer's contact. In the first week we read the conversations together and fine-tune the answers.
+Mistakes are possible, as with any assistant, so we set it up to answer only from the information you gave us. If a question goes beyond that, it says it will check with you and takes the customer’s contact. In the first week we read the conversations together and fix anything inaccurate.
 
 **Do I need a new website?**
 
@@ -1434,7 +1458,7 @@ Running the AI service, keeping the conversations and updating your prices and d
 
 URL: https://makesitefor.me/en/about/
 
-We do more than websites: we digitalize businesses. Order one tool, such as online booking or expense tracking, or the whole digital system: customers, sales, team tasks, partners, website, ads, income and expenses in one place.
+MakeSiteFor.me is a web studio in Podgorica. We build websites and set up the tools a small business runs on: online booking, customer records, team tasks, income and expenses. Take one tool or connect them all into one system.
 
 Send a request
 
@@ -1448,13 +1472,13 @@ Each tool can be added on its own. Together, a booking from the website lands in
 
 #### Website and enquiries
 
-A website in the languages you need, easy to find on Google, where customers book or order straight away.
+A website in the languages you need that people find on Google. From it, customers message you, book an appointment or make a reservation.
 
 - 02
 
 #### Google and maps
 
-Your Google Maps profile with photos, hours and directions, plus a review request after each visit.
+A Google Maps profile with photos, opening hours and directions. We can also set it up so customers get a review link after a visit.
 
 - 03
 
@@ -1466,7 +1490,7 @@ We set up and run your Google, Instagram and Facebook ads, and show spend, enqui
 
 #### Customer records (CRM)
 
-Enquiries from the website, WhatsApp, Viber and Instagram in one place, with each customer's history, orders and payments.
+Requests from your website go into the CRM automatically, together with each customer’s history, orders and payments. Connecting WhatsApp, Viber and Instagram is agreed separately.
 
 - 05
 
@@ -1502,7 +1526,7 @@ A calendar of rent, taxes, salaries and supplier bills, with reminders in advanc
 
 #### Analytics and plan
 
-The owner's dashboard: revenue, costs, profit, progress against plan and whether cash covers upcoming payments.
+An owner’s screen: revenue, expenses, profit, progress against the plan and the cash left for upcoming payments.
 
 - 11
 
@@ -1528,7 +1552,7 @@ Based in Podgorica. We take on projects from Montenegro, Serbia, Croatia and Bos
 
 **Languages**
 
-English, Montenegrin, Serbian, Croatian and Russian, for the websites and for working with you.
+We talk to you in English, Montenegrin, Serbian, Croatian or Russian. We also build websites in Italian and German.
 
 **Prices**
 
@@ -1536,17 +1560,13 @@ Start from €99, Business from €249, Pro from €490, QR menu €79, online b
 
 **Timelines**
 
-First version from 2 days. Business usually 1–3 weeks, Pro 2–5 weeks.
+Start 2–5 days, Business 1–3 weeks, Pro 2–5 weeks, from the day we have your answers and photos.
 
 ### Our terms
 
-#### Price before we start
+#### Price agreed in advance
 
 You know the price and timeline before we begin. You pay for the build once, with no subscription.
-
-#### Free demo first
-
-You pay the first part only once you approve the demo, and the second when you accept the finished site.
 
 #### You are the owner
 
@@ -1554,41 +1574,41 @@ The domain, hosting, email and CRM are registered in your name and on your email
 
 #### We write the texts
 
-In English, Montenegrin, Serbian, Croatian and Russian, from your answers. Photos can come from your phone.
+In every language of your site, from your answers. Photos can come from your phone.
 
 ### How we work
 
-All we need from you is what you want. We handle everything technical.
+All we need from you is answers to a few questions and photos. We do everything else.
 
 - 01
 
 #### You message us
 
-WhatsApp or the form on our site. One sentence is enough. We agree everything in writing, so the details stay in the chat and we can always go back to them.
+One message on WhatsApp or through the form: what you do and in which town.
 
 - 02
 
 #### You answer a few questions
 
-We ask 10–15 simple questions by message: what you do, who your customers are, where requests should go. You know the price and timeline before we start.
+10–15 simple questions by message. Then we give you the price and timeline.
 
 - 03
 
 #### Free first version
 
-We send you a link to the site. You look at it on your phone and share your ideas and edits. You pay 50% only once you approve the result, and the other 50% when the site is finished and you accept it.
+We send a link to the demo, you look at it on your phone and send your edits. You pay 50% once you approve the demo and the other 50% when you accept the finished site.
 
 - 04
 
 #### Launch
 
-We register the domain, business email and all accounts in your name and set everything up. Logins and passwords come to you in the site passport: all you do is change the passwords.
+The domain, email and all accounts are registered in your name. Logins and passwords come to you in the site passport.
 
 ### Frequently asked questions
 
 **Do you have an office?**
 
-We work from Podgorica but don't have an office for client visits, so you don't pay for an office or managers. We agree everything over WhatsApp or email: one message is enough to start.
+No. We work from Podgorica without an office for client visits, so you don’t pay for rent or managers. We agree everything over WhatsApp or email: one message is enough to start.
 
 **How do we start?**
 
@@ -1602,7 +1622,7 @@ Yes. We add a form with a CRM (€79), online booking (from €149) or both toge
 
 URL: https://makesitefor.me/en/faq/
 
-Short, clear answers to the questions business owners ask us most often before ordering a website. Where we give prices, they are our own prices or public market prices, with the source.
+Short answers to the questions business owners ask most often before ordering a website. Market prices come from the public price lists of studios and freelancers; our own prices are shown separately.
 
 Send a request
 
@@ -1620,7 +1640,7 @@ With us: a one-page website from €99, a site of up to 6 pages in three languag
 
 #### Where can I order a business website in Montenegro?
 
-You have three options: a freelancer, a larger agency or a small studio. A freelancer is the cheapest but often does everything alone and is harder to replace. An agency has a bigger team and a higher price. A small studio sits in between: a lower price, but still a complete package with texts, domain, email and support.
+You have three options: a freelancer, a larger agency or a small studio. A freelancer is usually cheaper than an agency but often does everything alone and is harder to replace. An agency has a bigger team and a higher price. A small studio sits in between: cheaper than an agency, and it still writes your texts, registers the domain in your name and launches the site.
 
 Whoever you choose, ask for real work, a fixed price before the start, and the domain and accounts in your own name. You can see our work on the page.
 
@@ -1628,13 +1648,13 @@ Whoever you choose, ask for real work, a fixed price before the start, and the d
 
 A one-page site: 2–5 days. A site of up to 6 pages in three languages: 1–3 weeks. A site with online booking, a catalogue or a calculator: 2–5 weeks. Timelines start from the day we have your answers and photos.
 
-Most of the time goes into waiting for texts, prices and photos. If you send them at once it goes faster.
+Most of the time goes into waiting for answers, prices and photos. If you send them at once, the work goes much faster.
 
 #### How do I choose a web design studio in Montenegro?
 
 Check five things:
 
-- real websites the studio has built, with links;
+- examples of the studio’s work;
 - an exact price and timeline before the start;
 - the domain, hosting and email in your name, not the studio's;
 - the site in your customers' languages (in Montenegro usually Montenegrin and English, often Russian too);
@@ -1657,7 +1677,7 @@ You need a list of services with duration and price, plus opening hours and brea
 
 #### How do I add my business to Google Maps?
 
-1) Go to business.google.com and sign in with your business Google account. 2) Enter the exact business name and choose the main category. 3) If customers come to you, enter the address; if you go to customers, choose a service area and hide the address. 4) Add the phone, website and opening hours. 5) Verify the business: Google most often asks for a short video of the location or the business. Review can take several days.
+1) Go to business.google.com and sign in with your business Google account. 2) Enter the exact business name and choose the main category. 3) If customers come to you, enter the address; if you go to customers, choose a service area and hide the address. 4) Add the phone, website and opening hours. 5) Verify the business: Google most often asks you to film a short video of your sign, the premises and you at work. Review can take several days.
 
 After verification add real photos and services, and reply to reviews. We set up the Google profile in the Business and Pro packages.
 
@@ -1669,11 +1689,11 @@ Important: register the domain in your own name and email, and turn on auto-rene
 
 #### How do I start using a CRM in a small business?
 
-Start with one thing: every request from the website, WhatsApp and Instagram goes into one list, and each has a status (new, replied, agreed). For a small business the free plans of well-known CRM systems are enough. What matters more than the software is that requests arrive automatically and someone checks the list every day. We add a form with a CRM to an existing site for €79. Online booking and CRM.
+Start with one thing: all requests sit in one list, and each has a status (new, replied, agreed). Requests from your website arrive there automatically, and you add messages from WhatsApp and Instagram by hand. For a small business the free plans of well-known CRM systems are enough. What matters more than the software is that requests arrive automatically and someone checks the list every day. We add a form with a CRM to an existing site for €79. Online booking and CRM.
 
 #### Which languages does a website in Montenegro need?
 
-Montenegrin for local customers. English is a must for tourists and foreigners. Russian helps with Russian-speaking guests and residents, especially on the coast. For hotels and car rentals, German or the languages of guests you already have are useful too.
+Montenegrin for local customers. English is a must for tourists and foreigners. Russian helps with Russian-speaking guests and residents, especially on the coast. Hotels and car rentals often need German too, plus the languages your regular guests speak.
 
 Each language should have its own page address, so Google shows it to people searching in that language.
 
