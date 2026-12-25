@@ -34,7 +34,7 @@ A tradesperson, a small café, a car service or a new business that needs to get
 - 1–2 languages of your choice
 - We write the texts and tell you which photos to take
 - WhatsApp button and form: requests reach your WhatsApp, Telegram or email instantly
-- Domain in your name and hosting for €0 a month
+- Domain in your name (about €15–30 a year) and hosting for €0 a month
 - Site passport: every login stays with you
 
 #### Not included
@@ -99,7 +99,7 @@ Apartments, car rental, salons, clinics and restaurants: any business where cust
 #### Included
 
 - Everything in Business, up to 10 pages
-- Online booking or appointments: customers pick a free date and time themselves, and the booking appears in your calendar at once, with no back-and-forth and no double bookings
+- Online booking or appointments: customers pick a free date and time themselves, and the booking appears in your calendar at once with no back-and-forth; a taken slot is no longer offered on the site
 - Automatic emails to the customer: a confirmation right after booking and a reminder the day before
 - Catalogue or calculator: for example cars with a daily price, or a quote for a service
 - QR menu at no extra cost
@@ -501,7 +501,7 @@ A single apartment or studio.
 - 1–2 languages of your choice
 - We write the texts and tell you which photos to take
 - WhatsApp button and form: requests reach your WhatsApp, Telegram or email instantly
-- Domain in your name and hosting for €0 a month
+- Domain in your name (about €15–30 a year) and hosting for €0 a month
 - Site passport: every login stays with you
 
 #### Not included
@@ -566,7 +566,7 @@ Apartments and hotels that want a calendar of free dates and bookings without ba
 #### Included
 
 - Everything in Business, up to 10 pages
-- Online booking: guests pick free check-in and check-out dates themselves, and the booking appears in your calendar at once, with no back-and-forth and no double bookings
+- Online booking: guests pick free check-in and check-out dates themselves, and the booking appears in your calendar at once with no back-and-forth; booked dates are no longer offered on the site
 - Automatic emails to the customer: a confirmation right after booking and a reminder the day before
 - A catalogue of rooms and apartments, or the price for the chosen dates
 
@@ -735,7 +735,7 @@ A rental where customers choose the car and dates and book online themselves.
 #### Included
 
 - Everything in Business, up to 10 pages
-- Online booking: customers pick the car and dates themselves, and the booking appears in your calendar at once, with no back-and-forth and no double bookings
+- Online booking: customers pick the car and dates themselves, and the booking appears in your calendar at once with no back-and-forth; a car booked for those dates is no longer offered
 - Automatic emails to the customer: a confirmation right after booking and a reminder the day before
 - A car catalogue with daily prices or a rental price calculator
 
