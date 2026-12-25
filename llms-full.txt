@@ -671,6 +671,14 @@ Send a request
 
 Free demo first · you pay only once you approve it
 
+### Example: MTE Luxury Mobility
+
+A site in 4 languages with online booking and an instant price. Logo, transfers from 4 airports, CRM and an admin panel on the phone.
+
+From first message to launch: 4 days
+
+mteluxurymobility.me
+
 ### What's on the website
 
 - Cars with photos, prices and terms
@@ -1562,6 +1570,10 @@ Start from €99, Business from €249, Pro from €490, QR menu €79, online b
 
 Start 2–5 days, Business 1–3 weeks, Pro 2–5 weeks, from the day we have your answers and photos.
 
+**Work**
+
+MTE Luxury Mobility (limo service and car rental), MR Invest Miljanić (construction company, Nikšić).
+
 ### Our terms
 
 #### Price agreed in advance
@@ -1642,7 +1654,7 @@ With us: a one-page website from €99, a site of up to 6 pages in three languag
 
 You have three options: a freelancer, a larger agency or a small studio. A freelancer is usually cheaper than an agency but often does everything alone and is harder to replace. An agency has a bigger team and a higher price. A small studio sits in between: cheaper than an agency, and it still writes your texts, registers the domain in your name and launches the site.
 
-Whoever you choose, ask for real work, a fixed price before the start, and the domain and accounts in your own name. You can see our work on the page.
+Whoever you choose, ask for real work, a fixed price before the start, and the domain and accounts in your own name. You can see our work on the portfolio page.
 
 #### How long does it take to build a website?
 
